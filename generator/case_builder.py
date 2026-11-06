@@ -26,7 +26,7 @@ from generator.modules.safety import generate_safety
 from generator.modules.rations import generate_rations
 
 from generator.scenarios import apply_scenario
-from generator.traps import apply_trap
+from generator.traps import apply_trap, apply_global_challenges
 
 
 def build_case(case_no, group_seed=GROUP_NUMBER):
@@ -80,7 +80,9 @@ def build_case(case_no, group_seed=GROUP_NUMBER):
             node_count * (node_count - 1) // 2,
         )
 
-        if scenario == 4:
+        if scenario == 1:
+            edge_count = min(maximum_edges, max(minimum_edges, math.ceil(1.1 * node_count)))
+        elif scenario == 4:
             edge_count = min(
                 maximum_edges,
                 max(minimum_edges, math.ceil(1.75 * node_count)),
@@ -242,7 +244,19 @@ def build_case(case_no, group_seed=GROUP_NUMBER):
     if case_no >= 46:
         case_data = apply_trap(case_no, case_data)
 
-        # Scenario and trap modifications can change the radio log.
+    # Delta Flood's average degree is 2.2-3.2. Case 48 also has a planted
+    # expensive shortcut; add unrelated edges away from its endpoints.
+    if scenario == 1 and case_no == 48:
+        existing = {tuple(sorted((r["u"], r["v"]))) for r in case_data["roads"]}
+        target = math.ceil(1.1 * len(locations))
+        candidates = [(u, v) for u in range(3, len(locations)) for v in range(u + 1, len(locations)) if (u, v) not in existing]
+        road_rng.shuffle(candidates)
+        for u, v in candidates[:max(0, target - len(existing))]:
+            case_data["roads"].append({"road_no": len(case_data["roads"]), "u": u, "v": v, "minutes": road_rng.randint(10, 120), "cable": road_rng.randint(1, 100)})
+
+    case_data = apply_global_challenges(case_no, case_data)
+
+    # Scenario and trap modifications can change the radio log.
     # Recalculate all overlapping pattern counts from the final log.
     final_log = join_radio_log(case_data["radio_log"])
 

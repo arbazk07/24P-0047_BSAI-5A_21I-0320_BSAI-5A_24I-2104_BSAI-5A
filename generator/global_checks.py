@@ -92,4 +92,36 @@ def check_global_variety(cases):
     errors.extend(check_unique_cases(cases))
     errors.extend(check_safety_density(cases))
 
+    greedy_cases = 0
+    for case in cases:
+        if case["cases"]["tier"] != "S":
+            continue
+        capacity = case["cases"]["capacity"]
+        dp = [0] * (capacity + 1)
+        for crate in case["crates"]:
+            for room in range(capacity, crate["weight"] - 1, -1):
+                dp[room] = max(dp[room], dp[room-crate["weight"]] + crate["value"])
+        remaining = capacity
+        greedy = 0
+        for crate in sorted(case["crates"], key=lambda row: row["value"] / row["weight"], reverse=True):
+            if crate["weight"] <= remaining:
+                greedy += crate["value"]
+                remaining -= crate["weight"]
+        greedy_cases += greedy < dp[capacity]
+    if greedy_cases < 5:
+        errors.append(f"Only {greedy_cases} Tier S cases defeat value/kg greedy")
+
+    route_cases = 0
+    for case in cases:
+        if not 5 <= case["cases"]["case_no"] <= 9:
+            continue
+        edges = {frozenset((row["u"], row["v"])): row for row in case["roads"]}
+        direct = edges.get(frozenset((0, 2)))
+        first = edges.get(frozenset((0, 1)))
+        second = edges.get(frozenset((1, 2)))
+        if direct and first and second and direct["minutes"] >= 1.5 * (first["minutes"] + second["minutes"]):
+            route_cases += 1
+    if route_cases < 5:
+        errors.append(f"Only {route_cases} Tier S cases have an expensive fewest-road route")
+
     return errors

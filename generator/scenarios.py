@@ -37,7 +37,8 @@ def apply_scenario(case_data, scenario):
             crates[index]["cat"] = 2 + (index % 2)
 
         for index, alarm in enumerate(incidents):
-            alarm["priority"] = 1 if index == 0 else 7 + (index % 4)
+            # Preserve case-specific random variation while raising the mean.
+            alarm["priority"] = 1 if index == 0 else max(7, alarm["priority"])
 
     elif scenario == 3:
         required = math.ceil(0.25 * len(locations))
@@ -85,18 +86,10 @@ def apply_scenario(case_data, scenario):
         locations[-1]["type"] = "S"
         case_data["cases"]["target_2"] = locations[-1]["loc_id"]
 
-        # Make the middle bridge a closure and ensure no duplicate road.
-        bridge_road = len(roads) // 2
-        waves = [
-            item for item in waves
-            if item["road_no"] != bridge_road
-        ]
-
-        if not waves:
-            raise ValueError("Cannot create a closure wave")
-
-        waves[0]["road_no"] = bridge_road
-        case_data["waves"] = waves
+        # Any closed edge in this path disconnects the far end. Keep the
+        # originally generated waves intact so each wave remains populated.
+        if len({item["wave_no"] for item in waves}) < 3:
+            raise ValueError("Scenario 5 requires at least three nonempty waves")
 
     elif scenario == 6:
         required = math.ceil(0.55 * len(crates))

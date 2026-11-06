@@ -78,7 +78,7 @@ def get_case_sizes(case_no, rng):
         sizes["crates"] = rng.randint(1500, 3000)
 
     elif case_no == 47:
-        sizes["crates"] = rng.randint(12, 60)
+        sizes["crates"] = 12
 
     elif case_no == 48:
         sizes["locations"] = rng.randint(1500, 3000)

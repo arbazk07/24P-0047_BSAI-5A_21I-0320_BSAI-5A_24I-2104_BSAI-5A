@@ -1,0 +1,104 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3512 >>
+stream
+BT
+/F1 7 Tf
+40 752 Td
+10 TL
+(LIFELINE Algorithm Selection Proposal) Tj T*
+(Page 1: Algorithm modules) Tj T*
+(Module | Problem, inputs, outputs, objective and variables | Candidates and complexity | Primary /) Tj T*
+(baseline | Assumptions and failure cases) Tj T*
+(A. Cargo | 0/1 crate weights/values and capacity; choose binary crate variables to maximize value. |) Tj T*
+(Knapsack DP O\(nW\); exhaustive O\(2^n\); value/kg greedy O\(n log n\). | 0/1 DP / value/kg greedy. | DP is) Tj T*
+(pseudo-polynomial in capacity; greedy is not exact and is challenged by 19-47.) Tj T*
+(B. Roads | Weighted undirected graph, source and targets; return minimum travel-time paths and reachable) Tj T*
+(status. | Dijkstra O\(\(V+E\)logV\); BFS O\(V+E\) for hop count; Bellman-Ford O\(VE\). | Dijkstra / BFS) Tj T*
+(fewest-road route. | Nonnegative travel times; closures may disconnect targets. BFS optimizes hops, not) Tj T*
+(time.) Tj T*
+(C. Windows | Service intervals and values; choose compatible intervals to maximize count or value. |) Tj T*
+(Greedy interval scheduling O\(n log n\); weighted interval DP O\(n log n\). | Weighted interval DP /) Tj T*
+(earliest-finish greedy. | Compatibility uses finish <= next start. Greedy does not maximize value.) Tj T*
+(D. Alarms | Alarm tick/priority stream; repeatedly emit the highest-priority available alarm. | Max-heap) Tj T*
+(O\(log n\) per update; linear scan O\(n\) per selection. | Max-heap / scan. | Tie-breaking must be) Tj T*
+(deterministic; a heap does not resolve equal-priority policy.) Tj T*
+(E. Radio | Text parts, patterns and two reports; count overlapping matches and compare reports within an) Tj T*
+(edit bound. | KMP O\(n+m\) per pattern; naive O\(nm\); edit-distance DP O\(ab\). | KMP plus edit-distance DP /) Tj T*
+(naive matching. | Match across part boundaries by joining parts; full edit DP costs memory O\(ab\).) Tj T*
+(F. Cable | Weighted graph; connect required locations with minimum total cable. | Kruskal O\(E log E\);) Tj T*
+(Prim O\(E log V\) with a heap. | Kruskal / Prim. | Requires an undirected graph; disconnected graphs yield) Tj T*
+(a forest, not a spanning tree.) Tj T*
+(G. Pipeline/drums | Matrix dimensions and rod prices; minimize multiplication cost and maximize cut) Tj T*
+(revenue. | Matrix-chain DP O\(n^3\); rod-cutting DP O\(L^2\); exhaustive partitions exponential. | Both) Tj T*
+(dynamic programs / recursive enumeration on small inputs. | Matrix dimensions must align; rod model) Tj T*
+(assumes integer cuts and no additional cutting cost.) Tj T*
+(H. Tours, cover, safety | Site coordinates, sensor graph, 3-SAT clauses; minimize tour length/cover size) Tj T*
+(and find a satisfying assignment. | Held-Karp O\(n^2 2^n\), nearest neighbor O\(n^2\); vertex-cover subset) Tj T*
+(search O\(2^V E\), greedy O\(E\); DPLL exponential worst case. | Exact small-instance DP/search, then) Tj T*
+(nearest-neighbor or greedy baselines. | Heuristics do not certify optimality. Large L/X tours need) Tj T*
+(approximation or local search; this is an explicit Phase 2 decision.) Tj T*
+(I. Serials | Eight-digit crate serials; order/compare numbers or find closest pair under the assignment's) Tj T*
+(metric. | Sort-and-scan O\(n log n\); all-pairs O\(n^2\); grade-school multiplication O\(d^2\). | Sort-and-scan) Tj T*
+(/ all-pairs baseline. | The current Phase 1 workbook stores serials but the assignment must specify) Tj T*
+(whether the task is closest pair, multiplication, or another operation before implementing module I.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1522 >>
+stream
+BT
+/F1 7 Tf
+40 752 Td
+10 TL
+(Page 2: Work division) Tj T*
+(Member \(roll number, section\) | Iteration 1 contribution recorded in project | Proposed Iteration 2) Tj T*
+(responsibility) Tj T*
+(Arbaz Khan \(24P-0047\), BSAI-5A | Repository history records the group?s project setup, deterministic) Tj T*
+(seeds, generator modules, tests and integration. Individual allocation is not recorded. | Integrate) Tj T*
+(algorithm modules, reproducibility, final benchmarking and submission coordination.) Tj T*
+(Izen Ali \(21I-0320\), BSAI-5A | Repository history records the group?s completed generator and test suite;) Tj T*
+(it does not attribute individual files or tasks. | Cargo, routing, scheduling and alarm implementations) Tj T*
+(with test cases and complexity measurements.) Tj T*
+(Umar Jamil \(24I-2104\), BSAI-5A | Repository history records the group?s completed generator and test) Tj T*
+(suite; it does not attribute individual files or tasks. | Tour, cable, pipeline/drum, safety and ration) Tj T*
+(algorithms with baselines and result analysis.) Tj T*
+(Iteration 1 commits are all attributed to the same GitHub account, so the project cannot support a) Tj T*
+(truthful person-by-person contribution split. Confirm and replace these team-level summaries with each) Tj T*
+(member?s actual work before submission. Iteration 2 responsibilities above are proposals. The exact) Tj T*
+(definition of serial-number module I and the accepted approach for large L/X tours require instructor) Tj T*
+(clarification.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000003811 00000 n 
+0000003937 00000 n 
+0000005511 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5581
+%%EOF

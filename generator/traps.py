@@ -1,4 +1,7 @@
 
+import math
+
+
 def apply_trap(case_no, case_data):
     crates = case_data["crates"]
 
@@ -23,15 +26,13 @@ def apply_trap(case_no, case_data):
         if len(crates) < 12:
             raise ValueError("Trap 47 requires at least 12 crates")
 
-        case_data["cases"]["capacity"] = 50
-
         for crate in crates:
             crate["weight"] = 20
             crate["value"] = 10
 
-        crates[0].update({"weight": 25, "value": 99})
-        crates[1].update({"weight": 26, "value": 100})
-        crates[2].update({"weight": 50, "value": 170})
+        crates[0].update({"weight": 10, "value": 50})
+        crates[1].update({"weight": 20, "value": 100})
+        case_data["cases"]["capacity"] = max(1, (sum(x["weight"] for x in crates) + 9) // 10)
 
     elif case_no == 48:
         # Add an expensive one-road shortcut from node 0 to node 2.
@@ -77,4 +78,39 @@ def apply_trap(case_no, case_data):
                 pattern["pattern"] = "A" * length
                 pattern["count"] = max(0, total - length + 1)
 
+    return case_data
+
+
+def apply_global_challenges(case_no, case_data):
+    """Plant five small-instance cargo and weighted-routing counterexamples."""
+    if case_no < 5:
+        crates = case_data["crates"]
+        for crate in crates:
+            crate["weight"], crate["value"] = 20, 10
+        crates[0].update({"weight": 10, "value": 50})
+        crates[1].update({"weight": 20, "value": 100})
+        total = sum(crate["weight"] for crate in crates)
+        case_data["cases"]["capacity"] = max(1, (total + 9) // 10)
+
+    if 5 <= case_no <= 9:
+        roads = case_data["roads"]
+        for u, v, minutes in ((0, 1, 1), (1, 2, 1), (0, 2, 60)):
+            existing = next((r for r in roads if {r["u"], r["v"]} == {u, v}), None)
+            if existing:
+                existing["minutes"] = minutes
+            else:
+                roads.append({"road_no": max((r["road_no"] for r in roads), default=-1) + 1, "u": u, "v": v, "minutes": minutes, "cable": 100})
+        case_data["locations"][2]["type"] = "S"
+        case_data["cases"]["target_0"] = 2
+        # Scenario 4 has a density floor; add unrelated roads without
+        # changing the planted routes between locations 0, 1 and 2.
+        if case_data["cases"]["scenario"] == 4:
+            n = len(case_data["locations"])
+            used = {tuple(sorted((r["u"],r["v"]))) for r in roads}
+            for u in range(3, n):
+                for v in range(u + 1, n):
+                    if len(roads) >= math.ceil(1.75*n): break
+                    if (u,v) not in used:
+                        used.add((u,v)); roads.append({"road_no": max(r["road_no"] for r in roads)+1, "u":u,"v":v,"minutes":20,"cable":100})
+                if len(roads) >= math.ceil(1.75*n): break
     return case_data
