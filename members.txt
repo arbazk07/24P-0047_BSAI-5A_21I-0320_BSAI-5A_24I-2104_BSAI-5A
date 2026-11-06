@@ -1,0 +1,17 @@
+PROJECT: LIFELINE
+GROUP NUMBER: 19
+SECTION: BSAI-5A
+
+MEMBERS:
+
+1. Arbaz Khan
+   Roll Number: 24P-0047
+   Section: BSAI-5A
+
+2. Izen Ali
+   Roll Number: 21I-0320
+   Section: BSAI-5A
+
+3. Umar Jamil
+   Roll Number: 24I-2104
+   Section: BSAI-5A
