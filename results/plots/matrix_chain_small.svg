@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+<rect width="760" height="470" fill="white"/>
+<text x="320.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">G: matrix chain small</text>
+<line x1="90" y1="360" x2="550" y2="360" stroke="#111"/>
+<line x1="90" y1="50" x2="90" y2="360" stroke="#111"/>
+<line x1="86" y1="360.0" x2="550" y2="360.0" stroke="#e5e7eb"/>
+<text x="82" y="364.0" text-anchor="end" font-size="11">1e-6</text>
+<line x1="86" y1="315.7142857142857" x2="550" y2="315.7142857142857" stroke="#e5e7eb"/>
+<text x="82" y="319.7142857142857" text-anchor="end" font-size="11">1e-5</text>
+<line x1="86" y1="271.42857142857144" x2="550" y2="271.42857142857144" stroke="#e5e7eb"/>
+<text x="82" y="275.42857142857144" text-anchor="end" font-size="11">1e-4</text>
+<line x1="86" y1="227.14285714285714" x2="550" y2="227.14285714285714" stroke="#e5e7eb"/>
+<text x="82" y="231.14285714285714" text-anchor="end" font-size="11">1e-3</text>
+<line x1="86" y1="182.85714285714286" x2="550" y2="182.85714285714286" stroke="#e5e7eb"/>
+<text x="82" y="186.85714285714286" text-anchor="end" font-size="11">1e-2</text>
+<line x1="86" y1="138.57142857142856" x2="550" y2="138.57142857142856" stroke="#e5e7eb"/>
+<text x="82" y="142.57142857142856" text-anchor="end" font-size="11">1e-1</text>
+<line x1="86" y1="94.28571428571428" x2="550" y2="94.28571428571428" stroke="#e5e7eb"/>
+<text x="82" y="98.28571428571428" text-anchor="end" font-size="11">1e0</text>
+<line x1="86" y1="50.0" x2="550" y2="50.0" stroke="#e5e7eb"/>
+<text x="82" y="54.0" text-anchor="end" font-size="11">1e1</text>
+<line x1="90.0" y1="360" x2="90.0" y2="364" stroke="#111"/>
+<text x="90.0" y="378" text-anchor="middle" font-size="11">4</text>
+<line x1="166.66666666666666" y1="360" x2="166.66666666666666" y2="364" stroke="#111"/>
+<text x="166.66666666666666" y="378" text-anchor="middle" font-size="11">6</text>
+<line x1="243.33333333333331" y1="360" x2="243.33333333333331" y2="364" stroke="#111"/>
+<text x="243.33333333333331" y="378" text-anchor="middle" font-size="11">8</text>
+<line x1="358.33333333333337" y1="360" x2="358.33333333333337" y2="364" stroke="#111"/>
+<text x="358.33333333333337" y="378" text-anchor="middle" font-size="11">11</text>
+<line x1="550.0" y1="360" x2="550.0" y2="364" stroke="#111"/>
+<text x="550.0" y="378" text-anchor="middle" font-size="11">16</text>
+<text x="320.0" y="400" text-anchor="middle" font-size="13">matrices n (linear axis)</text>
+<text transform="translate(22,205.0) rotate(-90)" text-anchor="middle" font-size="13">median time, seconds (log scale)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="90.0,325.9 166.7,311.9 243.3,300.3 358.3,287.4 550.0,268.4"/>
+<circle cx="90.0" cy="325.9" r="4" fill="#2563eb"/>
+<circle cx="166.7" cy="311.9" r="4" fill="#2563eb"/>
+<circle cx="243.3" cy="300.3" r="4" fill="#2563eb"/>
+<circle cx="358.3" cy="287.4" r="4" fill="#2563eb"/>
+<circle cx="550.0" cy="268.4" r="4" fill="#2563eb"/>
+<line x1="565" y1="70" x2="590" y2="70" stroke="#2563eb" stroke-width="3"/>
+<text x="596" y="74" font-size="12">matrix_chain_dp (primary)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="90.0,316.5 166.7,277.1 243.3,234.5 358.3,171.1 550.0,65.3"/>
+<circle cx="90.0" cy="316.5" r="4" fill="#d97706"/>
+<circle cx="166.7" cy="277.1" r="4" fill="#d97706"/>
+<circle cx="243.3" cy="234.5" r="4" fill="#d97706"/>
+<circle cx="358.3" cy="171.1" r="4" fill="#d97706"/>
+<circle cx="550.0" cy="65.3" r="4" fill="#d97706"/>
+<line x1="565" y1="92" x2="590" y2="92" stroke="#d97706" stroke-width="3"/>
+<text x="596" y="96" font-size="12">plain_recursion (baseline)</text>
+<text x="90" y="424" font-size="11" fill="#333">Module G, matrix_chain_small: median of 5 timed runs after one warm-up, master_release_v1 (pooled consecutive</text>
+<text x="90" y="439" font-size="11" fill="#333">master cases from 1-25).</text>
+</svg>

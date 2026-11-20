@@ -26,12 +26,14 @@ def matrix_chain_order(values):
     count = len(dimensions) - 1
     costs = [[0] * count for _ in range(count)]
     split = [[None] * count for _ in range(count)]
+    ops = 0
 
     for chain_length in range(2, count + 1):
         for start in range(count - chain_length + 1):
             end = start + chain_length - 1
             costs[start][end] = float("inf")
             for middle in range(start, end):
+                ops += 1
                 candidate = (
                     costs[start][middle]
                     + costs[middle + 1][end]
@@ -51,6 +53,7 @@ def matrix_chain_order(values):
         "cost": costs[0][count - 1],
         "matrix_count": count,
         "order": parenthesization(0, count - 1),
+        "ops": ops,
     }
 
 
@@ -69,6 +72,27 @@ def matrix_chain_naive_cost(values):
         )
 
     return solve(0, len(dimensions) - 2)
+
+
+def matrix_chain_memo_free_ops(values, deadline=None):
+    """Exponential baseline (plain recursion) with an operation count."""
+    dimensions = _dimensions(values)
+    calls = 0
+
+    def solve(start, end):
+        nonlocal calls
+        calls += 1
+        if deadline:
+            deadline.tick()
+        if start == end:
+            return 0
+        return min(
+            solve(start, middle) + solve(middle + 1, end)
+            + dimensions[start] * dimensions[middle + 1] * dimensions[end + 1]
+            for middle in range(start, end)
+        )
+
+    return {"cost": solve(0, len(dimensions) - 2), "ops": calls}
 
 
 def _price_lookup(price_rows):
@@ -96,7 +120,9 @@ def rod_cut(price_rows, length=None):
 
     revenue = [0] * (target + 1)
     first_cut = [0] * (target + 1)
+    ops = 0
     for current in range(1, target + 1):
+        ops += current
         options = [(prices[cut] + revenue[current - cut], cut) for cut in range(1, current + 1)]
         best_revenue = max(value for value, _ in options)
         # Prefer the shorter first cut on ties for reproducible plans.
@@ -110,7 +136,7 @@ def rod_cut(price_rows, length=None):
         cut = first_cut[remaining]
         cuts.append(cut)
         remaining -= cut
-    return {"revenue": revenue[target], "length": target, "cuts": cuts}
+    return {"revenue": revenue[target], "length": target, "cuts": cuts, "ops": ops}
 
 
 def rod_cut_naive_revenue(price_rows, length):
@@ -126,3 +152,19 @@ def rod_cut_naive_revenue(price_rows, length):
 
     return solve(length)
 
+
+def rod_cut_naive_ops(price_rows, length, deadline=None):
+    """Exponential baseline (plain recursion) with an operation count."""
+    prices = _price_lookup(price_rows)
+    calls = 0
+
+    def solve(current):
+        nonlocal calls
+        calls += 1
+        if deadline:
+            deadline.tick()
+        if current == 0:
+            return 0
+        return max(prices[cut] + solve(current - cut) for cut in range(1, current + 1))
+
+    return {"revenue": solve(length), "ops": calls}

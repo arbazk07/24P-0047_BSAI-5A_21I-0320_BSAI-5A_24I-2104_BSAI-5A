@@ -36,4 +36,3 @@ def test_window_ids_are_unique():
     windows = generate_windows(random.Random(19), 20, 1)
     ids = [x["window_id"] for x in windows]
     assert len(ids) == len(set(ids))
-

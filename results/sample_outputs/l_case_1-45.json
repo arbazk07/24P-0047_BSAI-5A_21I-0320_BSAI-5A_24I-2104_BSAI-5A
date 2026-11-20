@@ -1,0 +1,298 @@
+{
+  "A_cargo": {
+    "baseline_value": 52649,
+    "crates": 795,
+    "value": 52649,
+    "weight": 5938
+  },
+  "B_routes": {
+    "reachable": 1132,
+    "targets": [
+      {
+        "cost": 124,
+        "fewest_roads": 6,
+        "fewest_roads_cost": 190,
+        "roads": 6,
+        "target": 590
+      },
+      {
+        "cost": 123,
+        "fewest_roads": 6,
+        "fewest_roads_cost": 185,
+        "roads": 7,
+        "target": 264
+      },
+      {
+        "cost": 99,
+        "fewest_roads": 5,
+        "fewest_roads_cost": 194,
+        "roads": 6,
+        "target": 898
+      }
+    ]
+  },
+  "C_windows": {
+    "baseline_count": 65,
+    "baseline_value": 2859,
+    "best_value": 3930,
+    "max_count": 65
+  },
+  "D_alarms": {
+    "count": 3900,
+    "first_released": [
+      3,
+      2,
+      7,
+      4,
+      10,
+      11,
+      15,
+      14,
+      9,
+      16
+    ],
+    "heap_ops": 197515,
+    "priority_weighted_wait": 7773081,
+    "scan_ops": 4095267
+  },
+  "E_radio": {
+    "edit_bound": 108,
+    "edit_distance": 95,
+    "edit_script_head": [
+      [
+        "delete",
+        0,
+        "I",
+        ""
+      ],
+      [
+        "delete",
+        4,
+        "X",
+        ""
+      ],
+      [
+        "delete",
+        5,
+        "C",
+        ""
+      ],
+      [
+        "insert",
+        11,
+        "",
+        "S"
+      ],
+      [
+        "replace",
+        12,
+        "1",
+        "D"
+      ],
+      [
+        "insert",
+        20,
+        "",
+        "P"
+      ],
+      [
+        "replace",
+        21,
+        "7",
+        "8"
+      ],
+      [
+        "replace",
+        22,
+        "2",
+        "S"
+      ],
+      [
+        "delete",
+        24,
+        "G",
+        ""
+      ],
+      [
+        "delete",
+        34,
+        "Z",
+        ""
+      ]
+    ],
+    "fixed_length_bits": 545556,
+    "huffman_bits": 448367,
+    "patterns": [
+      {
+        "declared": 48,
+        "first_positions": [
+          1733,
+          3699,
+          6380,
+          10272,
+          13593
+        ],
+        "found": 48,
+        "pattern_no": 0
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          45777
+        ],
+        "found": 1,
+        "pattern_no": 1
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          40732
+        ],
+        "found": 1,
+        "pattern_no": 2
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          51619
+        ],
+        "found": 1,
+        "pattern_no": 3
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          36382
+        ],
+        "found": 1,
+        "pattern_no": 4
+      },
+      {
+        "declared": 0,
+        "first_positions": [],
+        "found": 0,
+        "pattern_no": 5
+      }
+    ],
+    "symbols": 90926
+  },
+  "F_cable": {
+    "cost": 32081,
+    "reachable": 1132,
+    "roads": 1131
+  },
+  "G_chain_cut": {
+    "chain_cost": 1073654,
+    "chain_order": "((A1 \u00d7 (A2 \u00d7 (A3 \u00d7 (A4 \u00d7 (A5 \u00d7 (A6 \u00d7 (A7 \u00d7 (A8 \u00d7 (A9 \u00d7 (A10 \u00d7 (A11 \u00d7 (A12 \u00d7 (A13 \u00d7 (A14 \u00d7 (A15 \u00d7 (A16 \u00d7 (A17 \u00d7 (A18 \u00d7 (A19 \u00d7 (A20 \u00d7 (A21 \u00d7 (A22 \u00d7 (A23 \u00d7 (A24 \u00d7 (A25 \u00d7 (A26 \u00d7 (A27 \u00d7 (A28 \u00d7 (A29 \u00d7 (A30 \u00d7 (A31 \u00d7 (A32 \u00d7 (A33 \u00d7 (A34 \u00d7 (A35 \u00d7 (A36 \u00d7 (A37 \u00d7 (A38 \u00d7 (A39 \u00d7 (A40 \u00d7 (A41 \u00d7 (A42 \u00d7 (A43 \u00d7 (A44 \u00d7 (A45 \u00d7 (A46 \u00d7 (A47 \u00d7 (A48 \u00d7 (A49 \u00d7 (A50 \u00d7 (A51 \u00d7 (A52 \u00d7 (A53 \u00d7 (A54 \u00d7 (A55 \u00d7 (A56 \u00d7 (A57 \u00d7 (A58 \u00d7 (A...",
+    "drum_cuts": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "drum_revenue": 13546
+  },
+  "H_hard": {
+    "cover": {
+      "baseline_greedy_size": 96,
+      "k": 108,
+      "method": "max_degree_greedy",
+      "optimal": false,
+      "size": 96
+    },
+    "rations": {
+      "baseline_feasible": false,
+      "feasible": true,
+      "items": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    "safety": {
+      "satisfiable": true,
+      "search_nodes": 18
+    },
+    "tour": {
+      "baseline_nn_length": 26264,
+      "length": 22668,
+      "method": "nearest_neighbor+2opt",
+      "optimal": false
+    }
+  },
+  "I_sites_numbers": {
+    "closest_sites": [
+      321,
+      428
+    ],
+    "digits": [
+      5832,
+      5832
+    ],
+    "product_digits": 11664,
+    "product_head": "1997626524828904488093341671439969689426",
+    "squared_distance": 2
+  },
+  "case_id": "1-45",
+  "claims_check": {},
+  "dataset": "master_release_v1",
+  "provenance": {
+    "group_no": "1",
+    "orig_case_id": "1-45"
+  },
+  "scenario": 4,
+  "tier": "L",
+  "timings_ns": {
+    "A_knapsack": 1232184000,
+    "A_ratio_greedy": 11344600,
+    "B_bfs": 4582900,
+    "B_dijkstra": 6555900,
+    "C_dp_count": 10954600,
+    "C_dp_value": 11514300,
+    "C_earliest_finish": 8213900,
+    "D_heap": 22835000,
+    "D_scan": 578073800,
+    "E_edit_script": 34939200,
+    "E_huffman": 4688400,
+    "F_kruskal": 7713900,
+    "F_prim": 9052600,
+    "G_matrix_chain": 203735300,
+    "G_rod_cut": 98489800,
+    "H_cover": 1364507800,
+    "H_dpll": 1426000,
+    "H_subset_sum": 525200,
+    "H_tour": 364222400,
+    "I_closest_pair": 3697700,
+    "I_karatsuba": 300584700
+  },
+  "warnings": [
+    "fewest-roads route to target 590 costs 190 versus 124",
+    "fewest-roads route to target 264 costs 185 versus 123",
+    "fewest-roads route to target 898 costs 194 versus 99",
+    "tour uses nearest_neighbor+2opt (heuristic, not certified optimal)",
+    "sensor cover search exceeded its budget; greedy cover is a heuristic",
+    "descending-value ration greedy misses the exact target"
+  ]
+}

@@ -114,4 +114,3 @@ def apply_global_challenges(case_no, case_data):
                         used.add((u,v)); roads.append({"road_no": max(r["road_no"] for r in roads)+1, "u":u,"v":v,"minutes":20,"cable":100})
                 if len(roads) >= math.ceil(1.75*n): break
     return case_data
-

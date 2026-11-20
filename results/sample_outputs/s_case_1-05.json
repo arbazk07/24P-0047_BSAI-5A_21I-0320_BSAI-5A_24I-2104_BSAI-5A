@@ -1,0 +1,240 @@
+{
+  "A_cargo": {
+    "baseline_value": 460,
+    "crates": 8,
+    "value": 460,
+    "weight": 78
+  },
+  "B_routes": {
+    "reachable": 11,
+    "targets": [
+      {
+        "cost": 26,
+        "fewest_roads": 1,
+        "fewest_roads_cost": 26,
+        "roads": 1,
+        "target": 4
+      },
+      {
+        "cost": 30,
+        "fewest_roads": 2,
+        "fewest_roads_cost": 76,
+        "roads": 3,
+        "target": 8
+      },
+      {
+        "cost": 24,
+        "fewest_roads": 2,
+        "fewest_roads_cost": 25,
+        "roads": 3,
+        "target": 3
+      }
+    ]
+  },
+  "C_windows": {
+    "baseline_count": 5,
+    "baseline_value": 263,
+    "best_value": 299,
+    "max_count": 5
+  },
+  "D_alarms": {
+    "count": 16,
+    "first_released": [
+      1,
+      7,
+      4,
+      9,
+      11,
+      12,
+      2,
+      14,
+      6,
+      8
+    ],
+    "heap_ops": 187,
+    "priority_weighted_wait": 162,
+    "scan_ops": 143
+  },
+  "E_radio": {
+    "edit_bound": 4,
+    "edit_distance": 4,
+    "edit_script_head": [
+      [
+        "insert",
+        10,
+        "",
+        "P"
+      ],
+      [
+        "replace",
+        10,
+        "4",
+        "U"
+      ],
+      [
+        "replace",
+        14,
+        "T",
+        "Q"
+      ],
+      [
+        "replace",
+        18,
+        "4",
+        "Z"
+      ]
+    ],
+    "fixed_length_bits": 2550,
+    "huffman_bits": 1410,
+    "patterns": [
+      {
+        "declared": 1,
+        "first_positions": [
+          385
+        ],
+        "found": 1,
+        "pattern_no": 0
+      },
+      {
+        "declared": 2,
+        "first_positions": [
+          122,
+          284
+        ],
+        "found": 2,
+        "pattern_no": 1
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          75
+        ],
+        "found": 1,
+        "pattern_no": 2
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          116
+        ],
+        "found": 1,
+        "pattern_no": 3
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          300
+        ],
+        "found": 1,
+        "pattern_no": 4
+      },
+      {
+        "declared": 0,
+        "first_positions": [],
+        "found": 0,
+        "pattern_no": 5
+      }
+    ],
+    "symbols": 425
+  },
+  "F_cable": {
+    "cost": 375,
+    "reachable": 11,
+    "roads": 10
+  },
+  "G_chain_cut": {
+    "chain_cost": 135051,
+    "chain_order": "(A1 \u00d7 ((A2 \u00d7 (A3 \u00d7 A4)) \u00d7 ((A5 \u00d7 A6) \u00d7 A7)))",
+    "drum_cuts": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "drum_revenue": 67
+  },
+  "H_hard": {
+    "cover": {
+      "baseline_greedy_size": 2,
+      "k": 2,
+      "method": "bounded_search",
+      "optimal": true,
+      "size": 2
+    },
+    "rations": {
+      "baseline_feasible": false,
+      "feasible": true,
+      "items": [
+        0,
+        14
+      ]
+    },
+    "safety": {
+      "satisfiable": true,
+      "search_nodes": 4
+    },
+    "tour": {
+      "baseline_nn_length": 2250,
+      "length": 2062,
+      "method": "held_karp",
+      "optimal": true
+    }
+  },
+  "I_sites_numbers": {
+    "closest_sites": [
+      0,
+      3
+    ],
+    "digits": [
+      56,
+      56
+    ],
+    "product_digits": 112,
+    "product_head": "8887805156595450382323863083870171195693",
+    "squared_distance": 13061
+  },
+  "case_id": "1-05",
+  "claims_check": {
+    "cargo_opt": true,
+    "cover_min": true,
+    "drum_opt": true,
+    "tour_opt": true,
+    "window_count_opt": true,
+    "window_value_opt": true
+  },
+  "dataset": "master_release_v1",
+  "provenance": {
+    "group_no": "1",
+    "orig_case_id": "1-05"
+  },
+  "scenario": 6,
+  "tier": "S",
+  "timings_ns": {
+    "A_knapsack": 156700,
+    "A_ratio_greedy": 61900,
+    "B_bfs": 29200,
+    "B_dijkstra": 45300,
+    "C_dp_count": 25000,
+    "C_dp_value": 31800,
+    "C_earliest_finish": 17700,
+    "D_heap": 47100,
+    "D_scan": 40600,
+    "E_edit_script": 70300,
+    "E_huffman": 169100,
+    "F_kruskal": 55600,
+    "F_prim": 40400,
+    "G_matrix_chain": 36900,
+    "G_rod_cut": 22100,
+    "H_cover": 55700,
+    "H_dpll": 115300,
+    "H_subset_sum": 44700,
+    "H_tour": 53100,
+    "I_closest_pair": 36300,
+    "I_karatsuba": 198200
+  },
+  "warnings": [
+    "fewest-roads route to target 8 costs 76 versus 30",
+    "fewest-roads route to target 3 costs 25 versus 24",
+    "descending-value ration greedy misses the exact target"
+  ]
+}

@@ -59,4 +59,3 @@ def test_modules_have_independent_seeds():
     sequence2 = [rng2.randint(1, 100) for _ in range(10)]
 
     assert sequence1 != sequence2
-

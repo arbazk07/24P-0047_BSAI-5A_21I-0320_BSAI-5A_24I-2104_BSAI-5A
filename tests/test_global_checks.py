@@ -20,4 +20,3 @@ def test_global_checks_detect_wrong_case_count():
 def test_global_checks_accept_empty_safety_density_list():
     # No M/L cases means there are no density violations to report.
     assert check_safety_density([]) == []
-

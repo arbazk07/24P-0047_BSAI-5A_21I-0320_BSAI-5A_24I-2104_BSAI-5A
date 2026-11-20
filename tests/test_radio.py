@@ -46,4 +46,3 @@ def test_reports_respect_edit_bound():
     distance = edit_distance(result["report_a"], result["report_b"])
 
     assert distance <= result["edit_bound"]
-

@@ -1,0 +1,39 @@
+{
+  "case_count": 7,
+  "case_ids": [
+    "1-05",
+    "1-25",
+    "1-45",
+    "2-47",
+    "4-46",
+    "6-49",
+    "8-48"
+  ],
+  "checksums_verified": true,
+  "claim_mismatch_count": 0,
+  "dataset": "master_release_v1",
+  "module_report": "module_report.ndjson",
+  "release": "LIFELINE master dataset, release v1 (2026-11-12)",
+  "release_cases": 3622,
+  "release_groups": 75,
+  "sample_outputs": [
+    "l_case_1-45.json",
+    "m_case_1-25.json",
+    "s_case_1-05.json",
+    "x_case_2-47.json"
+  ],
+  "selection": {
+    "case_ids": [
+      "1-05",
+      "1-25",
+      "1-45",
+      "2-47",
+      "4-46",
+      "6-49",
+      "8-48"
+    ],
+    "limit": null
+  },
+  "source_file": "master_release_v1.zip",
+  "warning_count": 27
+}

@@ -87,4 +87,3 @@ def get_case_sizes(case_no, rng):
         sizes["radio_symbols"] = rng.randint(50000, 100000)
 
     return sizes
-

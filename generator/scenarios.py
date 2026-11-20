@@ -112,4 +112,3 @@ def apply_scenario(case_data, scenario):
                 cursor += size
 
     return case_data
-

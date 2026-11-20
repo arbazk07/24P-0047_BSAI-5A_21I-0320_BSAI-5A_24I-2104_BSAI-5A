@@ -153,4 +153,3 @@ def test_invalid_scenario_is_rejected():
             count=12,
             scenario=7
         )
-

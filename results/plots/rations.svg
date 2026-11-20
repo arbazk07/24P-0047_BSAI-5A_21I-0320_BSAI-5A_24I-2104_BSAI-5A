@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+<rect width="760" height="470" fill="white"/>
+<text x="320.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">H: rations</text>
+<line x1="90" y1="360" x2="550" y2="360" stroke="#111"/>
+<line x1="90" y1="50" x2="90" y2="360" stroke="#111"/>
+<line x1="86" y1="360.0" x2="550" y2="360.0" stroke="#e5e7eb"/>
+<text x="82" y="364.0" text-anchor="end" font-size="11">1e-5</text>
+<line x1="86" y1="282.5" x2="550" y2="282.5" stroke="#e5e7eb"/>
+<text x="82" y="286.5" text-anchor="end" font-size="11">1e-4</text>
+<line x1="86" y1="205.0" x2="550" y2="205.0" stroke="#e5e7eb"/>
+<text x="82" y="209.0" text-anchor="end" font-size="11">1e-3</text>
+<line x1="86" y1="127.5" x2="550" y2="127.5" stroke="#e5e7eb"/>
+<text x="82" y="131.5" text-anchor="end" font-size="11">1e-2</text>
+<line x1="86" y1="50.0" x2="550" y2="50.0" stroke="#e5e7eb"/>
+<text x="82" y="54.0" text-anchor="end" font-size="11">1e-1</text>
+<line x1="90.0" y1="360" x2="90.0" y2="364" stroke="#111"/>
+<text x="90.0" y="378" text-anchor="middle" font-size="11">20</text>
+<line x1="241.17635977460645" y1="360" x2="241.17635977460645" y2="364" stroke="#111"/>
+<text x="241.17635977460645" y="378" text-anchor="middle" font-size="11">50</text>
+<line x1="324.79484191186714" y1="360" x2="324.79484191186714" y2="364" stroke="#111"/>
+<text x="324.79484191186714" y="378" text-anchor="middle" font-size="11">83</text>
+<line x1="448.8064761880493" y1="360" x2="448.8064761880493" y2="364" stroke="#111"/>
+<text x="448.8064761880493" y="378" text-anchor="middle" font-size="11">176</text>
+<line x1="550.0" y1="360" x2="550.0" y2="364" stroke="#111"/>
+<text x="550.0" y="378" text-anchor="middle" font-size="11">325</text>
+<text x="320.0" y="400" text-anchor="middle" font-size="13">ration items n (pooled) (log scale)</text>
+<text transform="translate(22,205.0) rotate(-90)" text-anchor="middle" font-size="13">median time, seconds (log scale)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="90.0,323.6 241.2,289.6 324.8,257.4 448.8,123.2 550.0,54.5"/>
+<circle cx="90.0" cy="323.6" r="4" fill="#2563eb"/>
+<circle cx="241.2" cy="289.6" r="4" fill="#2563eb"/>
+<circle cx="324.8" cy="257.4" r="4" fill="#2563eb"/>
+<circle cx="448.8" cy="123.2" r="4" fill="#2563eb"/>
+<circle cx="550.0" cy="54.5" r="4" fill="#2563eb"/>
+<line x1="565" y1="70" x2="590" y2="70" stroke="#2563eb" stroke-width="3"/>
+<text x="596" y="74" font-size="12">subset_sum_dp (primary)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="90.0,333.0 241.2,295.3 324.8,275.4 448.8,244.6 550.0,222.3"/>
+<circle cx="90.0" cy="333.0" r="4" fill="#d97706"/>
+<circle cx="241.2" cy="295.3" r="4" fill="#d97706"/>
+<circle cx="324.8" cy="275.4" r="4" fill="#d97706"/>
+<circle cx="448.8" cy="244.6" r="4" fill="#d97706"/>
+<circle cx="550.0" cy="222.3" r="4" fill="#d97706"/>
+<line x1="565" y1="92" x2="590" y2="92" stroke="#d97706" stroke-width="3"/>
+<text x="596" y="96" font-size="12">descending_value_greedy (baseline)</text>
+<text x="90" y="424" font-size="11" fill="#333">Module H, rations: median of 5 timed runs after one warm-up, master_release_v1 (pooled consecutive master cases</text>
+<text x="90" y="439" font-size="11" fill="#333">from 1-25).</text>
+</svg>

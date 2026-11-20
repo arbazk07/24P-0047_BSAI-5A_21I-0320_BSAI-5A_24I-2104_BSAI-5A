@@ -76,4 +76,3 @@ def validate_waves(roads, waves):
     maximum = max(1, len(roads) // 4)
 
     return all(size <= maximum for size in wave_sizes.values())
-

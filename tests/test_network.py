@@ -96,4 +96,3 @@ def test_invalid_road_count():
 
     with pytest.raises(ValueError):
         generate_roads(locations, rng, edge_count=3)
-

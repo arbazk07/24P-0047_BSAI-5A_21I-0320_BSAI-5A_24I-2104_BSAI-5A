@@ -144,4 +144,3 @@ def generate_radio_reports(rng, report_length=20, edit_bound=None):
         "report_b": report_b,
         "edit_bound": edit_bound,
     }
-

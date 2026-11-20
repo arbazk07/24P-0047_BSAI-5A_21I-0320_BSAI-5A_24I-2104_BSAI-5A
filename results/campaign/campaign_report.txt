@@ -1,0 +1,374 @@
+=== Seven-day campaign, case 1-05 (tier S, scenario 6) ===
+Day 1 Normal: destination 4, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 11
+  route: trip cost 50 (out 26 over 1 roads) vs fewest-roads 50 (gap 0)
+  load: value 460 (8 crates, 78 kg) vs ratio greedy 460 (gap 0)
+  windows: best value 231 (4 windows), most windows 4; greedy 4 windows worth 175
+  alarms: 16 released one per tick, weighted wait 162 (FIFO 329); heap ops 187 vs scan ops 143
+  cable: 10 roads, cost 375 over 11 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 8, closed wave 0 (4 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip made; reachable locations 11
+  route: trip cost 308 (out 155 over 4 roads) vs fewest-roads 330 (gap 22)
+  load: value 593 (8 crates, 78 kg) vs ratio greedy 593 (gap 0)
+  windows: best value 216 (3 windows), most windows 3; greedy 3 windows worth 100
+  alarms: 17 released one per tick, weighted wait 224 (FIFO 428); heap ops 223 vs scan ops 169
+  cable: 10 roads, cost 407 over 11 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 3, closed wave 1 (4 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 11
+  route: trip cost 47 (out 24 over 3 roads) vs fewest-roads 49 (gap 2)
+  load: value 460 (8 crates, 78 kg) vs ratio greedy 460 (gap 0)
+  windows: best value 241 (4 windows), most windows 4; greedy 4 windows worth 175
+  alarms: 16 released one per tick, weighted wait 162 (FIFO 329); heap ops 187 vs scan ops 143
+  cable: 10 roads, cost 448 over 11 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 4, closed wave 2 (3 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip made; reachable locations 11
+  route: trip cost 52 (out 28 over 1 roads) vs fewest-roads 52 (gap 0)
+  load: value 460 (8 crates, 78 kg) vs ratio greedy 460 (gap 0)
+  windows: best value 263 (5 windows), most windows 5; greedy 5 windows worth 263
+  alarms: 16 released one per tick, weighted wait 162 (FIFO 329); heap ops 187 vs scan ops 143
+  cable: 10 roads, cost 377 over 11 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 8, closed wave 0 (4 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 11
+  route: trip cost 206 (out 104 over 4 roads) vs fewest-roads 220 (gap 14)
+  load: value 980 (8 crates, 79 kg) vs ratio greedy 980 (gap 0)
+  windows: best value 299 (5 windows), most windows 5; greedy 5 windows worth 299
+  alarms: 17 released one per tick, weighted wait 225 (FIFO 433); heap ops 223 vs scan ops 169
+  cable: 10 roads, cost 407 over 11 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 3, closed wave all (11 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 4
+  windows: best value 231 (4 windows), most windows 4; greedy 4 windows worth 175
+  alarms: 16 released one per tick, weighted wait 162 (FIFO 329); heap ops 187 vs scan ops 143
+  cable: 3 roads, cost 174 over 4 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 4, closed wave all (11 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 4
+  route: trip cost 26 (out 26 over 1 roads) vs fewest-roads 26 (gap 0)
+  windows: best value 216 (3 windows), most windows 3; greedy 3 windows worth 100
+  alarms: 16 released one per tick, weighted wait 162 (FIFO 329); heap ops 187 vs scan ops 143
+  cable: 3 roads, cost 174 over 4 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 6 made / 1 skipped; value 2953 vs greedy 2953; route cost 689 vs fewest-roads 727; window value 1697 vs greedy 1287
+
+=== Seven-day campaign, case 1-25 (tier M, scenario 2) ===
+Day 1 Normal: destination 44, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 57
+  route: trip cost 213 (out 107 over 4 roads) vs fewest-roads 213 (gap 0)
+  load: value 2366 (30 crates, 226 kg) vs ratio greedy 2342 (gap 24)
+  windows: best value 925 (13 windows), most windows 13; greedy 13 windows worth 792
+  alarms: 726 released one per tick, weighted wait 372158 (FIFO 658599); heap ops 25622 vs scan ops 111980
+  cable: 56 roads, cost 2496 over 57 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 21, closed wave 0 (12 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip made; reachable locations 43
+  route: trip cost 198 (out 101 over 3 roads) vs fewest-roads 198 (gap 0)
+  load: value 3477 (28 crates, 226 kg) vs ratio greedy 3463 (gap 14)
+  windows: best value 927 (12 windows), most windows 12; greedy 12 windows worth 773
+  alarms: 727 released one per tick, weighted wait 374348 (FIFO 663833); heap ops 25775 vs scan ops 112793
+  cable: 42 roads, cost 2054 over 43 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 26, closed wave 1 (4 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 53
+  route: trip cost 106 (out 56 over 1 roads) vs fewest-roads 106 (gap 0)
+  load: value 2717 (30 crates, 226 kg) vs ratio greedy 2694 (gap 23)
+  windows: best value 748 (11 windows), most windows 11; greedy 11 windows worth 653
+  alarms: 726 released one per tick, weighted wait 372158 (FIFO 658599); heap ops 25622 vs scan ops 111980
+  cable: 52 roads, cost 2260 over 53 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 44, closed wave 2 (3 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip made; reachable locations 53
+  route: trip cost 229 (out 115 over 4 roads) vs fewest-roads 229 (gap 0)
+  load: value 2366 (30 crates, 226 kg) vs ratio greedy 2342 (gap 24)
+  windows: best value 947 (12 windows), most windows 13; greedy 13 windows worth 826
+  alarms: 726 released one per tick, weighted wait 372158 (FIFO 658599); heap ops 25622 vs scan ops 111980
+  cable: 52 roads, cost 2271 over 53 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 21, closed wave 3 (6 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 53
+  windows: best value 924 (13 windows), most windows 13; greedy 13 windows worth 812
+  alarms: 727 released one per tick, weighted wait 374349 (FIFO 663836); heap ops 25778 vs scan ops 112792
+  cable: 52 roads, cost 2488 over 53 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 26, closed wave all (30 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 15
+  route: trip cost 106 (out 56 over 1 roads) vs fewest-roads 106 (gap 0)
+  load: value 2366 (30 crates, 226 kg) vs ratio greedy 2342 (gap 24)
+  windows: best value 925 (13 windows), most windows 13; greedy 13 windows worth 792
+  alarms: 726 released one per tick, weighted wait 372158 (FIFO 658599); heap ops 25622 vs scan ops 111980
+  cable: 14 roads, cost 758 over 15 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 44, closed wave all (30 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 15
+  route: trip cost 107 (out 107 over 4 roads) vs fewest-roads 107 (gap 0)
+  windows: best value 927 (12 windows), most windows 12; greedy 12 windows worth 773
+  alarms: 726 released one per tick, weighted wait 372158 (FIFO 658599); heap ops 25622 vs scan ops 111980
+  cable: 14 roads, cost 758 over 15 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 6 made / 1 skipped; value 13292 vs greedy 13183; route cost 959 vs fewest-roads 959; window value 6323 vs greedy 5421
+
+=== Seven-day campaign, case 1-45 (tier L, scenario 4) ===
+Day 1 Normal: destination 590, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 1132
+  route: trip cost 247 (out 124 over 6 roads) vs fewest-roads 379 (gap 132)
+  load: value 52649 (795 crates, 5938 kg) vs ratio greedy 52649 (gap 0)
+  windows: best value 3637 (54 windows), most windows 61; greedy 61 windows worth 2724
+  alarms: 3900 released one per tick, weighted wait 7773081 (FIFO 17847802); heap ops 197515 vs scan ops 4095267
+  cable: 1131 roads, cost 32081 over 1132 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 264, closed wave 0 (145 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip made; reachable locations 1127
+  route: trip cost 352 (out 177 over 7 roads) vs fewest-roads 538 (gap 186)
+  load: value 64048 (797 crates, 5938 kg) vs ratio greedy 64048 (gap 0)
+  windows: best value 3475 (51 windows), most windows 56; greedy 56 windows worth 2590
+  alarms: 3901 released one per tick, weighted wait 7788790 (FIFO 17869272); heap ops 197749 vs scan ops 4101104
+  cable: 1126 roads, cost 33857 over 1127 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 898, closed wave 1 (50 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 1127
+  route: trip cost 196 (out 99 over 6 roads) vs fewest-roads 386 (gap 190)
+  load: value 62065 (793 crates, 5938 kg) vs ratio greedy 62065 (gap 0)
+  windows: best value 3504 (49 windows), most windows 56; greedy 56 windows worth 2350
+  alarms: 3900 released one per tick, weighted wait 7773081 (FIFO 17847802); heap ops 197515 vs scan ops 4095267
+  cable: 1126 roads, cost 32343 over 1127 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 590, closed wave 2 (425 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip made; reachable locations 1115
+  route: trip cost 447 (out 224 over 9 roads) vs fewest-roads 528 (gap 81)
+  load: value 52649 (795 crates, 5938 kg) vs ratio greedy 52649 (gap 0)
+  windows: best value 3603 (54 windows), most windows 58; greedy 58 windows worth 2344
+  alarms: 3900 released one per tick, weighted wait 7773081 (FIFO 17847802); heap ops 197515 vs scan ops 4095267
+  cable: 1114 roads, cost 36653 over 1115 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 264, closed wave 3 (232 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 1122
+  route: trip cost 302 (out 152 over 6 roads) vs fewest-roads 302 (gap 0)
+  load: value 77031 (791 crates, 5938 kg) vs ratio greedy 77031 (gap 0)
+  windows: best value 3608 (58 windows), most windows 61; greedy 61 windows worth 2730
+  alarms: 3901 released one per tick, weighted wait 7788791 (FIFO 17869276); heap ops 197749 vs scan ops 4101104
+  cable: 1121 roads, cost 34220 over 1122 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 898, closed wave all (928 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 1047
+  route: trip cost 400 (out 201 over 8 roads) vs fewest-roads 431 (gap 31)
+  load: value 52649 (795 crates, 5938 kg) vs ratio greedy 52649 (gap 0)
+  windows: best value 3637 (54 windows), most windows 61; greedy 61 windows worth 2724
+  alarms: 3900 released one per tick, weighted wait 7773081 (FIFO 17847802); heap ops 197515 vs scan ops 4095267
+  cable: 1046 roads, cost 41527 over 1047 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 590, closed wave all (928 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 1047
+  route: trip cost 237 (out 237 over 6 roads) vs fewest-roads 237 (gap 0)
+  windows: best value 3475 (51 windows), most windows 56; greedy 56 windows worth 2590
+  alarms: 3900 released one per tick, weighted wait 7773081 (FIFO 17847802); heap ops 197515 vs scan ops 4095267
+  cable: 1046 roads, cost 41527 over 1047 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 7 made / 0 skipped; value 361091 vs greedy 361091; route cost 2181 vs fewest-roads 2801; window value 24939 vs greedy 18052
+
+=== Seven-day campaign, case 2-47 (tier X, scenario 6) ===
+Day 1 Normal: destination 531, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 634
+  route: trip cost 374 (out 187 over 8 roads) vs fewest-roads 408 (gap 34)
+  load: value 136 (2 crates, 24 kg) vs ratio greedy 75 (gap 61)
+  windows: best value 3899 (56 windows), most windows 63; greedy 63 windows worth 2810
+  alarms: 2130 released one per tick, weighted wait 1498826 (FIFO 4193395); heap ops 98573 vs scan ops 924703
+  cable: 633 roads, cost 24105 over 634 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 567, closed wave 0 (98 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip made; reachable locations 617
+  route: trip cost 700 (out 352 over 8 roads) vs fewest-roads 700 (gap 0)
+  load: value 136 (2 crates, 24 kg) vs ratio greedy 75 (gap 61)
+  windows: best value 3486 (49 windows), most windows 58; greedy 58 windows worth 2302
+  alarms: 2131 released one per tick, weighted wait 1502849 (FIFO 4205161); heap ops 98540 vs scan ops 927269
+  cable: 616 roads, cost 25550 over 617 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 519, closed wave 1 (98 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 623
+  route: trip cost 326 (out 165 over 5 roads) vs fewest-roads 326 (gap 0)
+  load: value 136 (2 crates, 24 kg) vs ratio greedy 75 (gap 61)
+  windows: best value 3723 (52 windows), most windows 59; greedy 59 windows worth 2620
+  alarms: 2130 released one per tick, weighted wait 1498826 (FIFO 4193395); heap ops 98573 vs scan ops 924703
+  cable: 622 roads, cost 25998 over 623 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 531, closed wave 2 (98 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip made; reachable locations 626
+  route: trip cost 436 (out 218 over 8 roads) vs fewest-roads 436 (gap 0)
+  load: value 136 (2 crates, 24 kg) vs ratio greedy 75 (gap 61)
+  windows: best value 3754 (61 windows), most windows 65; greedy 65 windows worth 2901
+  alarms: 2130 released one per tick, weighted wait 1498826 (FIFO 4193395); heap ops 98573 vs scan ops 924703
+  cable: 625 roads, cost 26242 over 626 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 567, closed wave 0 (98 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 617
+  route: trip cost 484 (out 244 over 8 roads) vs fewest-roads 484 (gap 0)
+  load: value 272 (2 crates, 24 kg) vs ratio greedy 225 (gap 47)
+  windows: best value 3624 (52 windows), most windows 61; greedy 61 windows worth 2487
+  alarms: 2131 released one per tick, weighted wait 1502849 (FIFO 4205163); heap ops 98540 vs scan ops 927269
+  cable: 616 roads, cost 25550 over 617 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 519, closed wave all (294 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 495
+  route: trip cost 570 (out 287 over 13 roads) vs fewest-roads 673 (gap 103)
+  load: value 136 (2 crates, 24 kg) vs ratio greedy 75 (gap 61)
+  windows: best value 3899 (56 windows), most windows 63; greedy 63 windows worth 2810
+  alarms: 2130 released one per tick, weighted wait 1498826 (FIFO 4193395); heap ops 98573 vs scan ops 924703
+  cable: 494 roads, cost 23419 over 495 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 531, closed wave all (294 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 495
+  route: trip cost 290 (out 290 over 13 roads) vs fewest-roads 290 (gap 0)
+  windows: best value 3486 (49 windows), most windows 58; greedy 58 windows worth 2302
+  alarms: 2130 released one per tick, weighted wait 1498826 (FIFO 4193395); heap ops 98573 vs scan ops 924703
+  cable: 494 roads, cost 23419 over 495 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 7 made / 0 skipped; value 952 vs greedy 600; route cost 3180 vs fewest-roads 3317; window value 25871 vs greedy 18232
+
+=== Seven-day campaign, case 4-46 (tier X, scenario 5) ===
+Day 1 Normal: destination 560, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 683
+  route: trip cost 6476 (out 3239 over 230 roads) vs fewest-roads 6898 (gap 422)
+  load: value 69653 (855 crates, 4103 kg) vs ratio greedy 69653 (gap 0)
+  windows: best value 1525 (55 windows), most windows 66; greedy 66 windows worth 979
+  alarms: 4513 released one per tick, weighted wait 8367031 (FIFO 18243420); heap ops 232510 vs scan ops 4075153
+  cable: 682 roads, cost 26442 over 683 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 118, closed wave 0 (6 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 545
+  windows: best value 1488 (48 windows), most windows 65; greedy 65 windows worth 974
+  alarms: 4514 released one per tick, weighted wait 8383141 (FIFO 18268145); heap ops 232662 vs scan ops 4081274
+  cable: 544 roads, cost 20579 over 545 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 434, closed wave 1 (6 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 405
+  windows: best value 1579 (53 windows), most windows 67; greedy 67 windows worth 1008
+  alarms: 4513 released one per tick, weighted wait 8367031 (FIFO 18243420); heap ops 232510 vs scan ops 4075153
+  cable: 404 roads, cost 15634 over 405 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 560, closed wave 2 (11 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip skipped: destination unreachable; reachable locations 179
+  windows: best value 1476 (53 windows), most windows 66; greedy 66 windows worth 979
+  alarms: 4513 released one per tick, weighted wait 8367031 (FIFO 18243420); heap ops 232510 vs scan ops 4075153
+  cable: 178 roads, cost 6244 over 179 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 118, closed wave 3 (1 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 682
+  route: trip cost 10476 (out 5238 over 374 roads) vs fewest-roads 11122 (gap 646)
+  load: value 100060 (820 crates, 4105 kg) vs ratio greedy 100039 (gap 21)
+  windows: best value 1464 (48 windows), most windows 64; greedy 64 windows worth 831
+  alarms: 4514 released one per tick, weighted wait 8383141 (FIFO 18268147); heap ops 232662 vs scan ops 4081274
+  cable: 681 roads, cost 26404 over 682 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 434, closed wave all (24 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 179
+  windows: best value 1525 (55 windows), most windows 66; greedy 66 windows worth 979
+  alarms: 4513 released one per tick, weighted wait 8367031 (FIFO 18243420); heap ops 232510 vs scan ops 4075153
+  cable: 178 roads, cost 6244 over 179 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 560, closed wave all (24 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 179
+  windows: best value 1488 (48 windows), most windows 65; greedy 65 windows worth 974
+  alarms: 4513 released one per tick, weighted wait 8367031 (FIFO 18243420); heap ops 232510 vs scan ops 4075153
+  cable: 178 roads, cost 6244 over 179 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 2 made / 5 skipped; value 169713 vs greedy 169692; route cost 16952 vs fewest-roads 18020; window value 10545 vs greedy 6724
+
+=== Seven-day campaign, case 6-49 (tier X, scenario 2) ===
+Day 1 Normal: destination 1, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 823
+  route: trip cost 94 (out 50 over 1 roads) vs fewest-roads 94 (gap 0)
+  load: value 13646 (203 crates, 1111 kg) vs ratio greedy 13637 (gap 9)
+  windows: best value 3632 (53 windows), most windows 55; greedy 55 windows worth 2913
+  alarms: 2974 released one per tick, weighted wait 8851616 (FIFO 15110898); heap ops 151840 vs scan ops 2953677
+  cable: 822 roads, cost 30653 over 823 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 2, closed wave 0 (262 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 2
+  windows: best value 3732 (53 windows), most windows 54; greedy 54 windows worth 2894
+  alarms: 2975 released one per tick, weighted wait 8868968 (FIFO 15131228); heap ops 152569 vs scan ops 2958138
+  cable: 1 roads, cost 61 over 2 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 6, closed wave 1 (262 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 648
+  route: trip cost 993 (out 497 over 15 roads) vs fewest-roads 993 (gap 0)
+  load: value 15599 (197 crates, 1111 kg) vs ratio greedy 15584 (gap 15)
+  windows: best value 3821 (54 windows), most windows 55; greedy 55 windows worth 3099
+  alarms: 2974 released one per tick, weighted wait 8851616 (FIFO 15110898); heap ops 151840 vs scan ops 2953677
+  cable: 647 roads, cost 29022 over 648 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 1, closed wave 2 (262 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip skipped: destination unreachable; reachable locations 1
+  windows: best value 3491 (49 windows), most windows 50; greedy 50 windows worth 2585
+  alarms: 2974 released one per tick, weighted wait 8851616 (FIFO 15110898); heap ops 151840 vs scan ops 2953677
+  cable: 0 roads, cost 0 over 1 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 2, closed wave 0 (262 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 2
+  windows: best value 3595 (52 windows), most windows 53; greedy 53 windows worth 2637
+  alarms: 2975 released one per tick, weighted wait 8868968 (FIFO 15131230); heap ops 152569 vs scan ops 2958138
+  cable: 1 roads, cost 61 over 2 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 6, closed wave all (786 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 1
+  windows: best value 3632 (53 windows), most windows 55; greedy 55 windows worth 2913
+  alarms: 2974 released one per tick, weighted wait 8851616 (FIFO 15110898); heap ops 151840 vs scan ops 2953677
+  cable: 0 roads, cost 0 over 1 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 1, closed wave all (786 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 1
+  windows: best value 3732 (53 windows), most windows 54; greedy 54 windows worth 2894
+  alarms: 2974 released one per tick, weighted wait 8851616 (FIFO 15110898); heap ops 151840 vs scan ops 2953677
+  cable: 0 roads, cost 0 over 1 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 2 made / 5 skipped; value 29245 vs greedy 29221; route cost 1087 vs fewest-roads 1087; window value 25635 vs greedy 19935
+
+=== Seven-day campaign, case 8-48 (tier X, scenario 1) ===
+Day 1 Normal: destination 3, closed wave None (0 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip made; reachable locations 2476
+  route: trip cost 6 (out 3 over 3 roads) vs fewest-roads 120 (gap 114)
+  load: value 46893 (714 crates, 6233 kg) vs ratio greedy 46881 (gap 12)
+  windows: best value 3273 (54 windows), most windows 55; greedy 55 windows worth 2862
+  alarms: 2061 released one per tick, weighted wait 977251 (FIFO 3011858); heap ops 91618 vs scan ops 625082
+  cable: 2475 roads, cost 122823 over 2476 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 2 Storm: destination 2406, closed wave 0 (81 roads), multipliers {'3': 2}, minutes x1.5=True, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 4
+  windows: best value 3191 (49 windows), most windows 55; greedy 55 windows worth 2629
+  alarms: 2062 released one per tick, weighted wait 979321 (FIFO 3023464); heap ops 91928 vs scan ops 627317
+  cable: 3 roads, cost 170 over 4 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 3 Food shortage: destination 774, closed wave 1 (394 roads), multipliers {'0': 2}, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 9
+  windows: best value 3075 (44 windows), most windows 50; greedy 50 windows worth 2440
+  alarms: 2061 released one per tick, weighted wait 977251 (FIFO 3011858); heap ops 91618 vs scan ops 625082
+  cable: 8 roads, cost 416 over 9 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 4 Dangerous area: destination 3, closed wave 2 (405 roads), multipliers -, minutes x1.5=False, penalties doubled=True
+  outcome: trip made; reachable locations 21
+  route: trip cost 6 (out 3 over 3 roads) vs fewest-roads 120 (gap 114)
+  load: value 46893 (714 crates, 6233 kg) vs ratio greedy 46881 (gap 12)
+  windows: best value 3105 (46 windows), most windows 49; greedy 49 windows worth 2399
+  alarms: 2061 released one per tick, weighted wait 977251 (FIFO 3011858); heap ops 91618 vs scan ops 625082
+  cable: 20 roads, cost 1030 over 21 reachable locations
+  checked: route uses only open roads from HQ to destination; cheapest route never costs more than the fewest-roads route; loads respect the capacity; exact load >= greedy load; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 5 Medical emergency: destination 2406, closed wave 3 (405 roads), multipliers {'2': 3}, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 15
+  windows: best value 3230 (46 windows), most windows 52; greedy 52 windows worth 2604
+  alarms: 2062 released one per tick, weighted wait 979321 (FIFO 3023465); heap ops 91928 vs scan ops 627317
+  cable: 14 roads, cost 731 over 15 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 6 Flood: destination 774, closed wave all (1285 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 2
+  windows: best value 3273 (54 windows), most windows 55; greedy 55 windows worth 2862
+  alarms: 2061 released one per tick, weighted wait 977251 (FIFO 3011858); heap ops 91618 vs scan ops 625082
+  cable: 1 roads, cost 73 over 2 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Day 7 Evacuation: destination 3, closed wave all (1285 roads), multipliers -, minutes x1.5=False, penalties doubled=False
+  outcome: trip skipped: destination unreachable; reachable locations 2
+  windows: best value 3191 (49 windows), most windows 55; greedy 55 windows worth 2629
+  alarms: 2061 released one per tick, weighted wait 977251 (FIFO 3011858); heap ops 91618 vs scan ops 625082
+  cable: 1 roads, cost 73 over 2 reachable locations
+  checked: route uses only open roads from HQ to destination; windows are pairwise compatible and available today; one alarm per tick, identical urgency order from heap and scan; cable connects every reachable location (Kruskal = Prim)
+Totals: trips 2 made / 5 skipped; value 93786 vs greedy 93762; route cost 12 vs fewest-roads 240; window value 22338 vs greedy 18425

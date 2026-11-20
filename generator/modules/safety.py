@@ -86,4 +86,3 @@ def validate_safety(rules, planted_rows, variable_count):
             return False
 
     return True
-

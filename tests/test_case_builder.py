@@ -53,4 +53,3 @@ def test_trap_49_has_repeated_log():
 
     assert len(text) >= 50000
     assert set(text) == {"A"}
-

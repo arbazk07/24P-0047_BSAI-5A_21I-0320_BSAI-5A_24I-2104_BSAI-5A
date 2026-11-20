@@ -1,0 +1,104 @@
+{
+  "case_ids": [
+    "1-05",
+    "1-25",
+    "1-45",
+    "2-47",
+    "4-46",
+    "6-49",
+    "8-48"
+  ],
+  "checksums_verified": true,
+  "dataset": "master_release_v1",
+  "release": "LIFELINE master dataset, release v1 (2026-11-12)",
+  "release_cases": 3622,
+  "release_groups": 75,
+  "seed": 19,
+  "source_file": "master_release_v1.zip",
+  "totals": {
+    "1-05": {
+      "alarm_weighted_wait": 1259,
+      "baseline_route_cost": 727,
+      "baseline_value_delivered": 2953,
+      "baseline_window_value": 1287,
+      "fifo_alarm_weighted_wait": 2506,
+      "route_cost": 689,
+      "trips_made": 6,
+      "trips_skipped": 1,
+      "value_delivered": 2953,
+      "window_value": 1697
+    },
+    "1-25": {
+      "alarm_weighted_wait": 2609487,
+      "baseline_route_cost": 959,
+      "baseline_value_delivered": 13183,
+      "baseline_window_value": 5421,
+      "fifo_alarm_weighted_wait": 4620664,
+      "route_cost": 959,
+      "trips_made": 6,
+      "trips_skipped": 1,
+      "value_delivered": 13292,
+      "window_value": 6323
+    },
+    "1-45": {
+      "alarm_weighted_wait": 54442986,
+      "baseline_route_cost": 2801,
+      "baseline_value_delivered": 361091,
+      "baseline_window_value": 18052,
+      "fifo_alarm_weighted_wait": 124977558,
+      "route_cost": 2181,
+      "trips_made": 7,
+      "trips_skipped": 0,
+      "value_delivered": 361091,
+      "window_value": 24939
+    },
+    "2-47": {
+      "alarm_weighted_wait": 10499828,
+      "baseline_route_cost": 3317,
+      "baseline_value_delivered": 600,
+      "baseline_window_value": 18232,
+      "fifo_alarm_weighted_wait": 29377299,
+      "route_cost": 3180,
+      "trips_made": 7,
+      "trips_skipped": 0,
+      "value_delivered": 952,
+      "window_value": 25871
+    },
+    "4-46": {
+      "alarm_weighted_wait": 58601437,
+      "baseline_route_cost": 18020,
+      "baseline_value_delivered": 169692,
+      "baseline_window_value": 6724,
+      "fifo_alarm_weighted_wait": 127753392,
+      "route_cost": 16952,
+      "trips_made": 2,
+      "trips_skipped": 5,
+      "value_delivered": 169713,
+      "window_value": 10545
+    },
+    "6-49": {
+      "alarm_weighted_wait": 61996016,
+      "baseline_route_cost": 1087,
+      "baseline_value_delivered": 29221,
+      "baseline_window_value": 19935,
+      "fifo_alarm_weighted_wait": 105816948,
+      "route_cost": 1087,
+      "trips_made": 2,
+      "trips_skipped": 5,
+      "value_delivered": 29245,
+      "window_value": 25635
+    },
+    "8-48": {
+      "alarm_weighted_wait": 6844897,
+      "baseline_route_cost": 240,
+      "baseline_value_delivered": 93762,
+      "baseline_window_value": 18425,
+      "fifo_alarm_weighted_wait": 21106219,
+      "route_cost": 12,
+      "trips_made": 2,
+      "trips_skipped": 5,
+      "value_delivered": 93786,
+      "window_value": 22338
+    }
+  }
+}

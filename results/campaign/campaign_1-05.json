@@ -1,0 +1,563 @@
+{
+  "case_id": "1-05",
+  "dataset": "master_release_v1",
+  "days": [
+    {
+      "alarms": {
+        "added_alarm": null,
+        "count": 16,
+        "fifo_priority_weighted_wait": 329,
+        "first_released": [
+          1,
+          7,
+          4,
+          9,
+          11
+        ],
+        "heap_ops": 187,
+        "last_release_tick": 15,
+        "max_wait": 12,
+        "priority_weighted_wait": 162,
+        "scan_ops": 143
+      },
+      "cable": {
+        "cost": 375,
+        "reachable": 11,
+        "roads": 10
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "loads respect the capacity; exact load >= greedy load",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 1,
+      "event": "Normal",
+      "input": {
+        "alarms": 16,
+        "closed_roads": 0,
+        "closed_wave": null,
+        "destination": 4,
+        "minutes_x1_5": false,
+        "penalties_doubled": false,
+        "unavailable_windows": 2,
+        "value_multipliers": {}
+      },
+      "loading": {
+        "baseline_crates": 8,
+        "baseline_share_of_optimum": 1.0,
+        "baseline_value": 460,
+        "crates": 8,
+        "value": 460,
+        "value_gap": 0,
+        "weight": 78
+      },
+      "outcome": "trip made",
+      "route": {
+        "back_cost": 24,
+        "baseline_fewest_roads_trip_cost": 50,
+        "baseline_out_roads": 1,
+        "cost_gap": 0,
+        "out_cost": 26,
+        "out_roads": 1,
+        "path_head": [
+          0,
+          4
+        ],
+        "reachable_locations": 11,
+        "trip_cost": 50
+      },
+      "windows": {
+        "available": 11,
+        "baseline_greedy_count": 4,
+        "baseline_greedy_value": 175,
+        "best_value": 231,
+        "best_value_count": 4,
+        "max_count": 4,
+        "value_gap": 56
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": {
+          "alarm_id": 17,
+          "priority": 9,
+          "tick": 0
+        },
+        "count": 17,
+        "fifo_priority_weighted_wait": 428,
+        "first_released": [
+          1,
+          17,
+          7,
+          9,
+          11
+        ],
+        "heap_ops": 223,
+        "last_release_tick": 16,
+        "max_wait": 13,
+        "priority_weighted_wait": 224,
+        "scan_ops": 169
+      },
+      "cable": {
+        "cost": 407,
+        "reachable": 11,
+        "roads": 10
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "loads respect the capacity; exact load >= greedy load",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 2,
+      "event": "Storm",
+      "input": {
+        "alarms": 17,
+        "closed_roads": 4,
+        "closed_wave": 0,
+        "destination": 8,
+        "minutes_x1_5": true,
+        "penalties_doubled": false,
+        "unavailable_windows": 3,
+        "value_multipliers": {
+          "3": 2
+        }
+      },
+      "loading": {
+        "baseline_crates": 8,
+        "baseline_share_of_optimum": 1.0,
+        "baseline_value": 593,
+        "crates": 8,
+        "value": 593,
+        "value_gap": 0,
+        "weight": 78
+      },
+      "outcome": "trip made",
+      "route": {
+        "back_cost": 153,
+        "baseline_fewest_roads_trip_cost": 330,
+        "baseline_out_roads": 4,
+        "cost_gap": 22,
+        "out_cost": 155,
+        "out_roads": 4,
+        "path_head": [
+          0,
+          1,
+          6,
+          5,
+          8
+        ],
+        "reachable_locations": 11,
+        "trip_cost": 308
+      },
+      "windows": {
+        "available": 10,
+        "baseline_greedy_count": 3,
+        "baseline_greedy_value": 100,
+        "best_value": 216,
+        "best_value_count": 3,
+        "max_count": 3,
+        "value_gap": 116
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": null,
+        "count": 16,
+        "fifo_priority_weighted_wait": 329,
+        "first_released": [
+          1,
+          7,
+          4,
+          9,
+          11
+        ],
+        "heap_ops": 187,
+        "last_release_tick": 15,
+        "max_wait": 12,
+        "priority_weighted_wait": 162,
+        "scan_ops": 143
+      },
+      "cable": {
+        "cost": 448,
+        "reachable": 11,
+        "roads": 10
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "loads respect the capacity; exact load >= greedy load",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 3,
+      "event": "Food shortage",
+      "input": {
+        "alarms": 16,
+        "closed_roads": 4,
+        "closed_wave": 1,
+        "destination": 3,
+        "minutes_x1_5": false,
+        "penalties_doubled": false,
+        "unavailable_windows": 3,
+        "value_multipliers": {
+          "0": 2
+        }
+      },
+      "loading": {
+        "baseline_crates": 8,
+        "baseline_share_of_optimum": 1.0,
+        "baseline_value": 460,
+        "crates": 8,
+        "value": 460,
+        "value_gap": 0,
+        "weight": 78
+      },
+      "outcome": "trip made",
+      "route": {
+        "back_cost": 23,
+        "baseline_fewest_roads_trip_cost": 49,
+        "baseline_out_roads": 2,
+        "cost_gap": 2,
+        "out_cost": 24,
+        "out_roads": 3,
+        "path_head": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "reachable_locations": 11,
+        "trip_cost": 47
+      },
+      "windows": {
+        "available": 10,
+        "baseline_greedy_count": 4,
+        "baseline_greedy_value": 175,
+        "best_value": 241,
+        "best_value_count": 4,
+        "max_count": 4,
+        "value_gap": 66
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": null,
+        "count": 16,
+        "fifo_priority_weighted_wait": 329,
+        "first_released": [
+          1,
+          7,
+          4,
+          9,
+          11
+        ],
+        "heap_ops": 187,
+        "last_release_tick": 15,
+        "max_wait": 12,
+        "priority_weighted_wait": 162,
+        "scan_ops": 143
+      },
+      "cable": {
+        "cost": 377,
+        "reachable": 11,
+        "roads": 10
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "loads respect the capacity; exact load >= greedy load",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 4,
+      "event": "Dangerous area",
+      "input": {
+        "alarms": 16,
+        "closed_roads": 3,
+        "closed_wave": 2,
+        "destination": 4,
+        "minutes_x1_5": false,
+        "penalties_doubled": true,
+        "unavailable_windows": 3,
+        "value_multipliers": {}
+      },
+      "loading": {
+        "baseline_crates": 8,
+        "baseline_share_of_optimum": 1.0,
+        "baseline_value": 460,
+        "crates": 8,
+        "value": 460,
+        "value_gap": 0,
+        "weight": 78
+      },
+      "outcome": "trip made",
+      "route": {
+        "back_cost": 24,
+        "baseline_fewest_roads_trip_cost": 52,
+        "baseline_out_roads": 1,
+        "cost_gap": 0,
+        "out_cost": 28,
+        "out_roads": 1,
+        "path_head": [
+          0,
+          4
+        ],
+        "reachable_locations": 11,
+        "trip_cost": 52
+      },
+      "windows": {
+        "available": 10,
+        "baseline_greedy_count": 5,
+        "baseline_greedy_value": 263,
+        "best_value": 263,
+        "best_value_count": 5,
+        "max_count": 5,
+        "value_gap": 0
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": {
+          "alarm_id": 17,
+          "priority": 10,
+          "tick": 0
+        },
+        "count": 17,
+        "fifo_priority_weighted_wait": 433,
+        "first_released": [
+          1,
+          17,
+          7,
+          9,
+          11
+        ],
+        "heap_ops": 223,
+        "last_release_tick": 16,
+        "max_wait": 13,
+        "priority_weighted_wait": 225,
+        "scan_ops": 169
+      },
+      "cable": {
+        "cost": 407,
+        "reachable": 11,
+        "roads": 10
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "loads respect the capacity; exact load >= greedy load",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 5,
+      "event": "Medical emergency",
+      "input": {
+        "alarms": 17,
+        "closed_roads": 4,
+        "closed_wave": 0,
+        "destination": 8,
+        "minutes_x1_5": false,
+        "penalties_doubled": false,
+        "unavailable_windows": 2,
+        "value_multipliers": {
+          "2": 3
+        }
+      },
+      "loading": {
+        "baseline_crates": 8,
+        "baseline_share_of_optimum": 1.0,
+        "baseline_value": 980,
+        "crates": 8,
+        "value": 980,
+        "value_gap": 0,
+        "weight": 79
+      },
+      "outcome": "trip made",
+      "route": {
+        "back_cost": 102,
+        "baseline_fewest_roads_trip_cost": 220,
+        "baseline_out_roads": 4,
+        "cost_gap": 14,
+        "out_cost": 104,
+        "out_roads": 4,
+        "path_head": [
+          0,
+          1,
+          6,
+          5,
+          8
+        ],
+        "reachable_locations": 11,
+        "trip_cost": 206
+      },
+      "windows": {
+        "available": 11,
+        "baseline_greedy_count": 5,
+        "baseline_greedy_value": 299,
+        "best_value": 299,
+        "best_value_count": 5,
+        "max_count": 5,
+        "value_gap": 0
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": null,
+        "count": 16,
+        "fifo_priority_weighted_wait": 329,
+        "first_released": [
+          1,
+          7,
+          4,
+          9,
+          11
+        ],
+        "heap_ops": 187,
+        "last_release_tick": 15,
+        "max_wait": 12,
+        "priority_weighted_wait": 162,
+        "scan_ops": 143
+      },
+      "cable": {
+        "cost": 174,
+        "reachable": 4,
+        "roads": 3
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 6,
+      "event": "Flood",
+      "input": {
+        "alarms": 16,
+        "closed_roads": 11,
+        "closed_wave": "all",
+        "destination": 3,
+        "minutes_x1_5": false,
+        "penalties_doubled": false,
+        "unavailable_windows": 2,
+        "value_multipliers": {}
+      },
+      "loading": null,
+      "outcome": "trip skipped: destination unreachable",
+      "route": {
+        "back_cost": null,
+        "baseline_fewest_roads_trip_cost": null,
+        "baseline_out_roads": null,
+        "cost_gap": null,
+        "out_cost": null,
+        "out_roads": 0,
+        "path_head": [],
+        "reachable_locations": 4,
+        "trip_cost": null
+      },
+      "windows": {
+        "available": 11,
+        "baseline_greedy_count": 4,
+        "baseline_greedy_value": 175,
+        "best_value": 231,
+        "best_value_count": 4,
+        "max_count": 4,
+        "value_gap": 56
+      }
+    },
+    {
+      "alarms": {
+        "added_alarm": null,
+        "count": 16,
+        "fifo_priority_weighted_wait": 329,
+        "first_released": [
+          1,
+          7,
+          4,
+          9,
+          11
+        ],
+        "heap_ops": 187,
+        "last_release_tick": 15,
+        "max_wait": 12,
+        "priority_weighted_wait": 162,
+        "scan_ops": 143
+      },
+      "cable": {
+        "cost": 174,
+        "reachable": 4,
+        "roads": 3
+      },
+      "constraints_checked": [
+        "route uses only open roads from HQ to destination",
+        "cheapest route never costs more than the fewest-roads route",
+        "windows are pairwise compatible and available today",
+        "one alarm per tick, identical urgency order from heap and scan",
+        "cable connects every reachable location (Kruskal = Prim)"
+      ],
+      "day": 7,
+      "event": "Evacuation",
+      "input": {
+        "alarms": 16,
+        "closed_roads": 11,
+        "closed_wave": "all",
+        "destination": 4,
+        "minutes_x1_5": false,
+        "penalties_doubled": false,
+        "unavailable_windows": 3,
+        "value_multipliers": {}
+      },
+      "loading": null,
+      "outcome": "trip made",
+      "route": {
+        "back_cost": null,
+        "baseline_fewest_roads_trip_cost": 26,
+        "baseline_out_roads": 1,
+        "cost_gap": 0,
+        "out_cost": 26,
+        "out_roads": 1,
+        "path_head": [
+          0,
+          4
+        ],
+        "reachable_locations": 4,
+        "trip_cost": 26
+      },
+      "windows": {
+        "available": 10,
+        "baseline_greedy_count": 3,
+        "baseline_greedy_value": 100,
+        "best_value": 216,
+        "best_value_count": 3,
+        "max_count": 3,
+        "value_gap": 116
+      }
+    }
+  ],
+  "provenance": {
+    "group_no": "1",
+    "orig_case_id": "1-05"
+  },
+  "scenario": 6,
+  "tier": "S",
+  "totals": {
+    "alarm_weighted_wait": 1259,
+    "baseline_route_cost": 727,
+    "baseline_value_delivered": 2953,
+    "baseline_window_value": 1287,
+    "fifo_alarm_weighted_wait": 2506,
+    "route_cost": 689,
+    "trips_made": 6,
+    "trips_skipped": 1,
+    "value_delivered": 2953,
+    "window_value": 1697
+  }
+}

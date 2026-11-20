@@ -2,7 +2,7 @@ import pytest
 
 from src.decisions.operations import (
     assignment_satisfies,
-    exact_vertex_cover,
+    bounded_vertex_cover,
     greedy_rations,
     greedy_vertex_cover,
     held_karp_tour,
@@ -34,24 +34,25 @@ def test_tour_heuristic_is_valid_and_large_solver_selects_it():
     result = nearest_neighbor_tour(sites)
     assert not result["optimal"]
     assert set(result["order"]) == set(range(5))
-    assert solve_tour(sites, exact_limit=3)["method"] == "nearest_neighbor"
+    assert solve_tour(sites, exact_limit=3)["method"] == "nearest_neighbor+2opt"
     with pytest.raises(ValueError):
         tour_length(sites, [0, 0, 1, 2, 3])
 
 
 def test_exact_and_greedy_vertex_cover_cover_every_edge():
     edges = [{"u": 0, "v": 1}, {"u": 1, "v": 2}, {"u": 2, "v": 0}]
-    exact = exact_vertex_cover(edges, 3)
+    exact = bounded_vertex_cover(edges, 3, k=3)
     greedy = greedy_vertex_cover(edges, 3)
     assert exact["size"] == 2 and exact["optimal"]
     assert is_vertex_cover(edges, exact["nodes"])
     assert is_vertex_cover(edges, greedy["nodes"])
-    assert solve_vertex_cover(edges, 3)["method"] == "exact_enumeration"
+    assert solve_vertex_cover(edges, 3, k=2)["method"] == "bounded_search"
+    assert bounded_vertex_cover(edges, 3, k=1)["within_k"] is False  # "or none"
 
 
 def test_vertex_cover_rejects_bad_edges():
     with pytest.raises(ValueError):
-        exact_vertex_cover([{ "u": 0, "v": 3}], 3)
+        bounded_vertex_cover([{ "u": 0, "v": 3}], 3, k=1)
 
 
 def test_dpll_solves_rules_and_reports_unsatisfiable_formula():
@@ -82,4 +83,3 @@ def test_subset_sum_beats_greedy_counterexample():
 def test_ration_dp_rejects_invalid_rows():
     with pytest.raises(ValueError):
         subset_sum_rations([{"item": 0, "value": 0}], 0)
-

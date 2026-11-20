@@ -1,194 +1,171 @@
-case_id,tier,module,algorithm,run,elapsed_ms,peak_kib,objective,baseline_objective,exact,notes
-19-00,S,cargo,knapsack_dp,1,1.205300,1.438,150,,True,
-19-00,S,cargo,knapsack_dp,2,0.128400,1.406,150,,True,
-19-00,S,cargo,knapsack_dp,3,0.145100,1.406,150,,True,
-19-00,S,cargo,value_per_weight_greedy,1,0.299700,1.219,150,150,False,
-19-00,S,cargo,value_per_weight_greedy,2,0.025900,1.078,150,150,False,
-19-00,S,cargo,value_per_weight_greedy,3,0.022400,1.031,150,150,False,
-19-00,S,routing,dijkstra,1,0.213800,3.477,,,True,minimum travel time
-19-00,S,routing,dijkstra,2,0.167900,3.422,,,True,minimum travel time
-19-00,S,routing,dijkstra,3,0.164100,3.422,,,True,minimum travel time
-19-00,S,routing,bfs_fewest_roads,1,0.143400,4.164,,,False,minimum road count
-19-00,S,routing,bfs_fewest_roads,2,0.130100,4.164,,,False,minimum road count
-19-00,S,routing,bfs_fewest_roads,3,0.218800,4.164,,,False,minimum road count
-19-00,S,windows,weighted_interval_dp,1,0.047800,1.758,404,,True,
-19-00,S,windows,weighted_interval_dp,2,0.037800,1.758,404,,True,
-19-00,S,windows,weighted_interval_dp,3,0.034700,1.758,404,,True,
-19-00,S,windows,earliest_finish_greedy,1,0.010200,0.289,8,404,False,"maximizes count, not value"
-19-00,S,windows,earliest_finish_greedy,2,0.007300,0.289,8,404,False,"maximizes count, not value"
-19-00,S,windows,earliest_finish_greedy,3,0.006200,0.289,8,404,False,"maximizes count, not value"
-19-00,S,radio,kmp,1,0.047800,0.195,2,,True,
-19-00,S,radio,kmp,2,0.040100,0.195,2,,True,
-19-00,S,radio,kmp,3,0.037900,0.195,2,,True,
-19-00,S,radio,edit_distance_dp,1,0.118900,0.695,1,,True,
-19-00,S,radio,edit_distance_dp,2,0.105100,0.695,1,,True,
-19-00,S,radio,edit_distance_dp,3,0.103800,0.695,1,,True,
-19-00,S,cable,kruskal,1,0.026400,0.852,510,,True,
-19-00,S,cable,kruskal,2,0.021700,0.852,510,,True,
-19-00,S,cable,kruskal,3,0.020100,0.852,510,,True,
-19-00,S,cable,prim,1,0.075800,2.203,510,510,True,
-19-00,S,cable,prim,2,0.058800,2.203,510,510,True,
-19-00,S,cable,prim,3,0.054600,2.203,510,510,True,
-19-00,S,pipeline,matrix_chain_dp,1,0.144800,1.977,20410,,True,
-19-00,S,pipeline,matrix_chain_dp,2,0.066000,1.383,20410,,True,
-19-00,S,pipeline,matrix_chain_dp,3,0.060100,1.383,20410,,True,
-19-00,S,drums,rod_cut_dp,1,0.115400,1.164,803,,True,
-19-00,S,drums,rod_cut_dp,2,0.097400,1.102,803,,True,
-19-00,S,drums,rod_cut_dp,3,0.093300,1.102,803,,True,
-19-00,S,tour,held_karp,1,0.099900,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-00,S,tour,held_karp,2,0.101800,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-00,S,tour,held_karp,3,0.083100,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-00,S,sensor_cover,exact_enumeration,1,0.309900,0.922,3,,True,exact for <=15 nodes; greedy otherwise
-19-00,S,sensor_cover,exact_enumeration,2,0.089200,0.922,3,,True,exact for <=15 nodes; greedy otherwise
-19-00,S,sensor_cover,exact_enumeration,3,0.084600,0.922,3,,True,exact for <=15 nodes; greedy otherwise
-19-00,S,rations,subset_sum_dp,1,0.581700,24.945,193,,True,
-19-00,S,rations,subset_sum_dp,2,0.537300,24.945,193,,True,
-19-00,S,rations,subset_sum_dp,3,0.547900,24.945,193,,True,
-19-00,S,rations,descending_value_greedy,1,0.011300,0.289,191,193,False,
-19-00,S,rations,descending_value_greedy,2,0.006800,0.289,191,193,False,
-19-00,S,rations,descending_value_greedy,3,0.005800,0.289,191,193,False,
-19-20,M,cargo,knapsack_dp,1,283.884600,68.812,7203,,True,
-19-20,M,cargo,knapsack_dp,2,283.124600,68.812,7203,,True,
-19-20,M,cargo,knapsack_dp,3,285.189400,68.812,7203,,True,
-19-20,M,cargo,value_per_weight_greedy,1,0.202900,16.695,7197,7203,False,
-19-20,M,cargo,value_per_weight_greedy,2,0.140500,15.758,7197,7203,False,
-19-20,M,cargo,value_per_weight_greedy,3,0.135200,15.734,7197,7203,False,
-19-20,M,routing,dijkstra,1,1.616000,61.844,,,True,minimum travel time
-19-20,M,routing,dijkstra,2,1.396800,48.227,,,True,minimum travel time
-19-20,M,routing,dijkstra,3,1.334300,33.914,,,True,minimum travel time
-19-20,M,routing,bfs_fewest_roads,1,1.098700,33.695,,,False,minimum road count
-19-20,M,routing,bfs_fewest_roads,2,1.290100,48.070,,,False,minimum road count
-19-20,M,routing,bfs_fewest_roads,3,1.060000,33.758,,,False,minimum road count
-19-20,M,windows,weighted_interval_dp,1,0.247500,7.727,100,,True,
-19-20,M,windows,weighted_interval_dp,2,0.204600,7.727,100,,True,
-19-20,M,windows,weighted_interval_dp,3,0.198900,7.727,100,,True,
-19-20,M,windows,earliest_finish_greedy,1,0.045800,2.914,1,100,False,"maximizes count, not value"
-19-20,M,windows,earliest_finish_greedy,2,0.043300,2.914,1,100,False,"maximizes count, not value"
-19-20,M,windows,earliest_finish_greedy,3,0.042300,2.914,1,100,False,"maximizes count, not value"
-19-20,M,radio,kmp,1,0.678100,0.227,8,,True,
-19-20,M,radio,kmp,2,0.663600,0.227,8,,True,
-19-20,M,radio,kmp,3,0.651700,0.227,8,,True,
-19-20,M,radio,edit_distance_dp,1,3.405900,2.633,1,,True,
-19-20,M,radio,edit_distance_dp,2,3.389300,2.633,1,,True,
-19-20,M,radio,edit_distance_dp,3,3.560600,2.633,1,,True,
-19-20,M,cable,kruskal,1,0.169500,5.070,2974,,True,
-19-20,M,cable,kruskal,2,0.221900,5.070,2974,,True,
-19-20,M,cable,kruskal,3,0.201100,5.070,2974,,True,
-19-20,M,cable,prim,1,0.665600,32.367,2974,2974,True,
-19-20,M,cable,prim,2,0.499600,25.961,2974,2974,True,
-19-20,M,cable,prim,3,0.504600,25.961,2974,2974,True,
-19-20,M,pipeline,matrix_chain_dp,1,22.920000,57.260,914018,,True,
-19-20,M,pipeline,matrix_chain_dp,2,23.856400,58.752,914018,,True,
-19-20,M,pipeline,matrix_chain_dp,3,26.039500,58.752,914018,,True,
-19-20,M,drums,rod_cut_dp,1,6.498600,18.594,6574,,True,
-19-20,M,drums,rod_cut_dp,2,7.698400,18.594,6574,,True,
-19-20,M,drums,rod_cut_dp,3,6.838300,18.594,6574,,True,
-19-20,M,tour,nearest_neighbor,1,0.172900,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-20,M,tour,nearest_neighbor,2,0.112600,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-20,M,tour,nearest_neighbor,3,0.109100,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-20,M,sensor_cover,max_degree_greedy,1,0.207500,5.398,10,,False,exact for <=15 nodes; greedy otherwise
-19-20,M,sensor_cover,max_degree_greedy,2,0.198600,5.398,10,,False,exact for <=15 nodes; greedy otherwise
-19-20,M,sensor_cover,max_degree_greedy,3,0.186700,5.398,10,,False,exact for <=15 nodes; greedy otherwise
-19-20,M,rations,subset_sum_dp,1,8.827100,163.281,845,,True,
-19-20,M,rations,subset_sum_dp,2,10.174300,163.281,845,,True,
-19-20,M,rations,subset_sum_dp,3,8.968900,163.281,845,,True,
-19-20,M,rations,descending_value_greedy,1,0.024300,0.445,845,845,False,
-19-20,M,rations,descending_value_greedy,2,0.015000,0.445,845,845,False,
-19-20,M,rations,descending_value_greedy,3,0.013500,0.445,845,845,False,
-19-40,L,cargo,knapsack_dp,1,12533.744200,980.988,42818,,True,
-19-40,L,cargo,knapsack_dp,2,12124.976200,980.988,42818,,True,
-19-40,L,cargo,knapsack_dp,3,12278.024200,980.988,42818,,True,
-19-40,L,cargo,value_per_weight_greedy,1,1.124700,61.422,42818,42818,False,
-19-40,L,cargo,value_per_weight_greedy,2,1.121700,61.445,42818,42818,False,
-19-40,L,cargo,value_per_weight_greedy,3,1.372900,61.422,42818,42818,False,
-19-40,L,routing,dijkstra,1,102.516400,9228.148,,,True,minimum travel time
-19-40,L,routing,dijkstra,2,87.330700,9129.125,,,True,minimum travel time
-19-40,L,routing,dijkstra,3,89.674900,9111.781,,,True,minimum travel time
-19-40,L,routing,bfs_fewest_roads,1,86.324900,9112.375,,,False,minimum road count
-19-40,L,routing,bfs_fewest_roads,2,85.299700,9129.812,,,False,minimum road count
-19-40,L,routing,bfs_fewest_roads,3,88.812200,9112.438,,,False,minimum road count
-19-40,L,windows,weighted_interval_dp,1,12.844500,193.055,4827,,True,
-19-40,L,windows,weighted_interval_dp,2,12.358000,193.055,4827,,True,
-19-40,L,windows,weighted_interval_dp,3,12.653200,193.055,4827,,True,
-19-40,L,windows,earliest_finish_greedy,1,1.180000,98.148,73,4827,False,"maximizes count, not value"
-19-40,L,windows,earliest_finish_greedy,2,1.270800,98.148,73,4827,False,"maximizes count, not value"
-19-40,L,windows,earliest_finish_greedy,3,1.143800,98.148,73,4827,False,"maximizes count, not value"
-19-40,L,radio,kmp,1,2.859600,0.352,18,,True,
-19-40,L,radio,kmp,2,3.251000,0.352,18,,True,
-19-40,L,radio,kmp,3,2.899700,0.352,18,,True,
-19-40,L,radio,edit_distance_dp,1,9.448900,4.508,1,,True,
-19-40,L,radio,edit_distance_dp,2,10.043200,4.508,1,,True,
-19-40,L,radio,edit_distance_dp,3,9.752000,4.508,1,,True,
-19-40,L,cable,kruskal,1,1.810900,62.969,52936,,True,
-19-40,L,cable,kruskal,2,1.787500,62.969,52936,,True,
-19-40,L,cable,kruskal,3,1.781300,62.969,52936,,True,
-19-40,L,cable,prim,1,4.425100,182.383,52936,52936,True,
-19-40,L,cable,prim,2,4.659500,182.383,52936,52936,True,
-19-40,L,cable,prim,3,4.545200,182.383,52936,52936,True,
-19-40,L,pipeline,matrix_chain_dp,1,903.714100,699.790,845230,,True,
-19-40,L,pipeline,matrix_chain_dp,2,925.500800,699.696,845230,,True,
-19-40,L,pipeline,matrix_chain_dp,3,933.945700,699.696,845230,,True,
-19-40,L,drums,rod_cut_dp,1,190.010100,97.734,29015,,True,
-19-40,L,drums,rod_cut_dp,2,182.879400,97.734,29015,,True,
-19-40,L,drums,rod_cut_dp,3,182.533400,97.734,29015,,True,
-19-40,L,tour,nearest_neighbor,1,12.950700,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-40,L,tour,nearest_neighbor,2,13.202600,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-40,L,tour,nearest_neighbor,3,13.500200,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-40,L,sensor_cover,max_degree_greedy,1,4.169300,74.484,76,,False,exact for <=15 nodes; greedy otherwise
-19-40,L,sensor_cover,max_degree_greedy,2,4.446100,74.484,76,,False,exact for <=15 nodes; greedy otherwise
-19-40,L,sensor_cover,max_degree_greedy,3,4.130000,74.484,76,,False,exact for <=15 nodes; greedy otherwise
-19-40,L,rations,subset_sum_dp,1,88.072400,783.562,2334,,True,
-19-40,L,rations,subset_sum_dp,2,71.624300,783.562,2334,,True,
-19-40,L,rations,subset_sum_dp,3,98.389800,783.562,2334,,True,
-19-40,L,rations,descending_value_greedy,1,0.045900,1.016,2334,2334,False,
-19-40,L,rations,descending_value_greedy,2,0.030900,1.016,2334,2334,False,
-19-40,L,rations,descending_value_greedy,3,0.028500,1.016,2334,2334,False,
-19-46,X,cargo,knapsack_dp,1,1681.306300,232.426,84100,,True,
-19-46,X,cargo,knapsack_dp,2,1826.686600,232.426,84100,,True,
-19-46,X,cargo,knapsack_dp,3,1918.732800,232.426,84100,,True,
-19-46,X,cargo,value_per_weight_greedy,1,3.267200,116.938,84100,84100,False,
-19-46,X,cargo,value_per_weight_greedy,2,2.408100,116.984,84100,84100,False,
-19-46,X,cargo,value_per_weight_greedy,3,2.157100,116.938,84100,84100,False,
-19-46,X,routing,dijkstra,1,136.463700,13073.070,,,True,minimum travel time
-19-46,X,routing,dijkstra,2,153.623600,13089.719,,,True,minimum travel time
-19-46,X,routing,dijkstra,3,157.603400,13072.375,,,True,minimum travel time
-19-46,X,routing,bfs_fewest_roads,1,135.293800,13072.969,,,False,minimum road count
-19-46,X,routing,bfs_fewest_roads,2,134.553300,13090.406,,,False,minimum road count
-19-46,X,routing,bfs_fewest_roads,3,138.789000,13073.031,,,False,minimum road count
-19-46,X,windows,weighted_interval_dp,1,10.459000,124.922,4155,,True,
-19-46,X,windows,weighted_interval_dp,2,10.137900,124.922,4155,,True,
-19-46,X,windows,weighted_interval_dp,3,14.105600,124.922,4155,,True,
-19-46,X,windows,earliest_finish_greedy,1,0.974200,46.484,65,4155,False,"maximizes count, not value"
-19-46,X,windows,earliest_finish_greedy,2,1.014100,46.484,65,4155,False,"maximizes count, not value"
-19-46,X,windows,earliest_finish_greedy,3,0.725200,46.484,65,4155,False,"maximizes count, not value"
-19-46,X,radio,kmp,1,6.754800,0.664,53,,True,
-19-46,X,radio,kmp,2,7.792700,0.664,53,,True,
-19-46,X,radio,kmp,3,6.910300,0.664,53,,True,
-19-46,X,radio,edit_distance_dp,1,13.195600,3.945,1,,True,
-19-46,X,radio,edit_distance_dp,2,12.369400,3.945,1,,True,
-19-46,X,radio,edit_distance_dp,3,10.114500,3.945,1,,True,
-19-46,X,cable,kruskal,1,3.069000,77.734,63552,,True,
-19-46,X,cable,kruskal,2,2.391700,77.734,63552,,True,
-19-46,X,cable,kruskal,3,2.269300,77.734,63552,,True,
-19-46,X,cable,prim,1,6.542900,451.164,63552,63552,True,
-19-46,X,cable,prim,2,7.548300,451.164,63552,63552,True,
-19-46,X,cable,prim,3,8.003700,451.164,63552,63552,True,
-19-46,X,pipeline,matrix_chain_dp,1,4724.704300,1980.568,1276212,,True,
-19-46,X,pipeline,matrix_chain_dp,2,4509.973000,1980.475,1276212,,True,
-19-46,X,pipeline,matrix_chain_dp,3,4482.043900,1980.475,1276212,,True,
-19-46,X,drums,rod_cut_dp,1,198.679200,98.016,40828,,True,
-19-46,X,drums,rod_cut_dp,2,192.124500,98.016,40828,,True,
-19-46,X,drums,rod_cut_dp,3,187.759900,98.016,40828,,True,
-19-46,X,tour,nearest_neighbor,1,25.231700,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-46,X,tour,nearest_neighbor,2,24.395000,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-46,X,tour,nearest_neighbor,3,23.058200,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
-19-46,X,sensor_cover,max_degree_greedy,1,2.729800,20.523,55,,False,exact for <=15 nodes; greedy otherwise
-19-46,X,sensor_cover,max_degree_greedy,2,2.715400,20.523,55,,False,exact for <=15 nodes; greedy otherwise
-19-46,X,sensor_cover,max_degree_greedy,3,2.746100,20.523,55,,False,exact for <=15 nodes; greedy otherwise
-19-46,X,rations,subset_sum_dp,1,84.595800,637.742,2058,,True,
-19-46,X,rations,subset_sum_dp,2,73.843600,638.297,2058,,True,
-19-46,X,rations,subset_sum_dp,3,77.796100,638.297,2058,,True,
-19-46,X,rations,descending_value_greedy,1,0.068600,1.000,2057,2058,False,
-19-46,X,rations,descending_value_greedy,2,0.048300,1.000,2057,2058,False,
-19-46,X,rations,descending_value_greedy,3,0.039600,1.000,2057,2058,False,
-
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+A,cargo_load,knapsack_dp,master_release_v1 pool from 1-25,50,167,0.0009891000008792616,2.2999956854619086e-06,7841,26299,OK,primary; objective 1619
+A,cargo_load,ratio_greedy,master_release_v1 pool from 1-25,50,167,0.000265199996647425,2.8099995688535273e-05,557,4088,OK,baseline; objective 1619
+A,cargo_load,knapsack_dp,master_release_v1 pool from 1-25,100,334,0.0038118999946163967,0.00023360000341199338,32384,67168,OK,primary; objective 3180
+A,cargo_load,ratio_greedy,master_release_v1 pool from 1-25,100,334,0.0005148999989614822,0.00021299999207258224,1307,7832,OK,baseline; objective 3180
+A,cargo_load,knapsack_dp,master_release_v1 pool from 1-25,200,683,0.015011199997388758,0.00039739999920129776,134523,200435,OK,primary; objective 6320
+A,cargo_load,ratio_greedy,master_release_v1 pool from 1-25,200,683,0.0011633999965852126,1.6400001186411828e-05,3019,17960,OK,baseline; objective 6315
+A,cargo_load,knapsack_dp,master_release_v1 pool from 1-25,400,1322,0.05666969999583671,0.0002243999988422729,524793,710821,OK,primary; objective 12871
+A,cargo_load,ratio_greedy,master_release_v1 pool from 1-25,400,1322,0.0026470000011613593,0.00014670000382466242,6830,37984,OK,baseline; objective 12871
+A,cargo_load,knapsack_dp,master_release_v1 pool from 1-25,800,2601,0.2923064999995404,0.0034054999996442348,2072929,2675204,OK,primary; objective 26338
+A,cargo_load,ratio_greedy,master_release_v1 pool from 1-25,800,2601,0.005703700000594836,0.00024090000079013407,15270,79936,OK,baseline; objective 26337
+B,route_planning,dijkstra_binary_heap,synthetic seed 19,500,1000,0.0022586000050068833,6.199999916134402e-05,23272,287776,OK,primary; objective 57048
+B,route_planning,bfs_fewest_roads,synthetic seed 19,500,1000,0.0023289000018849038,0.0003786000015679747,3499,280072,OK,baseline; objective 72650
+B,route_planning,dijkstra_binary_heap,synthetic seed 19,1000,2000,0.005037099996116012,0.0003356000015628524,52941,783552,OK,primary; objective 107585
+B,route_planning,bfs_fewest_roads,synthetic seed 19,1000,2000,0.0037711000040872023,0.0004989000080968253,6999,748432,OK,baseline; objective 160501
+B,route_planning,dijkstra_binary_heap,synthetic seed 19,2000,4000,0.01123379999626195,0.0010512999942875467,116550,1806184,OK,primary; objective 232995
+B,route_planning,bfs_fewest_roads,synthetic seed 19,2000,4000,0.009502599998086225,0.00024620000476716086,13999,1701784,OK,baseline; objective 320132
+B,route_planning,dijkstra_binary_heap,synthetic seed 19,4000,8000,0.024318800002220087,0.0002499999973224476,252742,3932000,OK,primary; objective 572670
+B,route_planning,bfs_fewest_roads,synthetic seed 19,4000,8000,0.017348000001220498,0.0002100000056088902,27999,3733904,OK,baseline; objective 758025
+B,route_planning,dijkstra_binary_heap,synthetic seed 19,8000,16000,0.05406089999451069,0.0017443000033381395,548850,8233528,OK,primary; objective 1169548
+B,route_planning,bfs_fewest_roads,synthetic seed 19,8000,16000,0.039465100002416875,0.0002325000023120083,55999,7861576,OK,baseline; objective 1548586
+C,rescue_windows,weighted_interval_dp,master_release_v1 pool from 1-25,250,,0.0006648999988101423,2.3499997041653842e-05,5440,24952,OK,primary; objective 2860
+C,rescue_windows,earliest_finish_greedy,master_release_v1 pool from 1-25,250,,0.00043729999742936343,1.7999918782152236e-06,3803,7616,OK,baseline; objective 2396
+C,rescue_windows,weighted_interval_dp,master_release_v1 pool from 1-25,500,,0.0014460000020335428,3.240000660298392e-05,12279,57384,OK,primary; objective 4777
+C,rescue_windows,earliest_finish_greedy,master_release_v1 pool from 1-25,500,,0.0009414000014658086,2.9999995604157448e-05,8501,14352,OK,baseline; objective 3975
+C,rescue_windows,weighted_interval_dp,master_release_v1 pool from 1-25,1000,,0.0030486999967251904,0.00010659999679774046,27035,125032,OK,primary; objective 8192
+C,rescue_windows,earliest_finish_greedy,master_release_v1 pool from 1-25,1000,,0.0020682999966084026,0.0005975999956717715,18488,28520,OK,baseline; objective 6823
+C,rescue_windows,weighted_interval_dp,master_release_v1 pool from 1-25,2000,,0.006727799998770934,0.00032080000528367236,59151,259624,OK,primary; objective 16594
+C,rescue_windows,earliest_finish_greedy,master_release_v1 pool from 1-25,2000,,0.004153100002440624,0.00021469999774126336,40048,56424,OK,baseline; objective 13544
+C,rescue_windows,weighted_interval_dp,master_release_v1 pool from 1-25,4000,,0.01476889999321429,0.0002299999978276901,131428,792424,OK,primary; objective 21703
+C,rescue_windows,earliest_finish_greedy,master_release_v1 pool from 1-25,4000,,0.009729700002935715,0.0009563000057823956,89172,385104,OK,baseline; objective 17753
+D,alarm_queue,binary_heap,master_release_v1 pool from 1-25,500,320,0.001992400000744965,4.140000237384811e-05,16135,28336,OK,primary; objective 163326
+D,alarm_queue,linear_scan,master_release_v1 pool from 1-25,500,320,0.008205500002077315,0.0006629999988945201,51457,28208,OK,baseline; objective 163326
+D,alarm_queue,binary_heap,master_release_v1 pool from 1-25,1000,656,0.004634299999452196,0.00023020000662654638,37446,75888,OK,primary; objective 640820
+D,alarm_queue,linear_scan,master_release_v1 pool from 1-25,1000,656,0.034532199999375734,0.001409000004059635,228490,75760,OK,baseline; objective 640820
+D,alarm_queue,binary_heap,master_release_v1 pool from 1-25,2000,1296,0.010167299995373469,0.00035969999589724466,86481,287984,OK,primary; objective 1968276
+D,alarm_queue,linear_scan,master_release_v1 pool from 1-25,2000,1296,0.1260407000008854,0.0011545000015757978,887240,287856,OK,baseline; objective 1968276
+D,alarm_queue,binary_heap,master_release_v1 pool from 1-25,4000,2766,0.023078799997165333,0.0013828999944962561,200296,614080,OK,primary; objective 6774798
+D,alarm_queue,linear_scan,master_release_v1 pool from 1-25,4000,2766,0.47657410000101663,0.0026140000045415945,3230379,584720,OK,baseline; objective 6774798
+D,alarm_queue,binary_heap,master_release_v1 pool from 1-25,8000,5610,0.05075360000046203,0.003329900006065145,445111,1277296,OK,primary; objective 22552238
+D,alarm_queue,linear_scan,master_release_v1 pool from 1-25,8000,5610,1.7850218999956269,0.018579600007797126,11953387,1187888,OK,baseline; objective 22552238
+E,phrase_search,kmp,master_release_v1 pool from 1-25,12500,40,0.0019578999999794178,4.7100002120714635e-05,24997,480,OK,primary; objective 0
+E,phrase_search,naive_scan,master_release_v1 pool from 1-25,12500,40,0.0232629000020097,0.00047869999980321154,439461,0,OK,baseline; objective 0
+E,phrase_search,kmp,master_release_v1 pool from 1-25,25000,40,0.00394370000140043,0.00010719999409047887,49936,480,OK,primary; objective 0
+E,phrase_search,naive_scan,master_release_v1 pool from 1-25,25000,40,0.04811579999659443,0.001360700000077486,894333,0,OK,baseline; objective 0
+E,phrase_search,kmp,master_release_v1 pool from 1-25,50000,40,0.007992099999682978,0.00013140000373823568,99815,480,OK,primary; objective 0
+E,phrase_search,naive_scan,master_release_v1 pool from 1-25,50000,40,0.09895680000045104,0.0004897000035271049,1806869,0,OK,baseline; objective 0
+E,phrase_search,kmp,master_release_v1 pool from 1-25,100000,40,0.013410899999144021,0.0002795999971567653,168686,480,OK,primary; objective 0
+E,phrase_search,naive_scan,master_release_v1 pool from 1-25,100000,40,0.1389545000056387,0.0020393999948282726,2502326,0,OK,baseline; objective 0
+E,phrase_search,kmp,master_release_v1 pool from 1-25,200000,40,0.02025409999623662,0.0005119999914313667,271133,480,OK,primary; objective 0
+E,phrase_search,naive_scan,master_release_v1 pool from 1-25,200000,40,0.14409239999804413,0.0003552000052877702,2604844,0,OK,baseline; objective 0
+E,report_compare,edit_dp_full_table_script,master_release_v1 pool from 1-25,64,,0.0004121000019949861,1.5100005839485675e-05,4096,35056,OK,primary; objective 7
+E,report_compare,edit_dp_two_rows,master_release_v1 pool from 1-25,64,,0.0004025999951409176,1.400003384333104e-06,4096,1512,OK,baseline; objective 7
+E,report_compare,edit_dp_full_table_script,master_release_v1 pool from 1-25,128,,0.0016031000050134026,4.269999772077426e-05,16384,138512,OK,primary; objective 19
+E,report_compare,edit_dp_two_rows,master_release_v1 pool from 1-25,128,,0.001592600005096756,2.9499999072868377e-05,16384,2664,OK,baseline; objective 19
+E,report_compare,edit_dp_full_table_script,master_release_v1 pool from 1-25,256,,0.006187400002090726,0.0001908999911393039,65536,542992,OK,primary; objective 28
+E,report_compare,edit_dp_two_rows,master_release_v1 pool from 1-25,256,,0.006320499996945728,0.00012799999967683107,65536,4584,OK,baseline; objective 28
+E,report_compare,edit_dp_full_table_script,master_release_v1 pool from 1-25,512,,0.0279688000009628,0.0010316000043530948,262144,4471568,OK,primary; objective 53
+E,report_compare,edit_dp_two_rows,master_release_v1 pool from 1-25,512,,0.027696899996954016,0.0005434999984572642,262144,26856,OK,baseline; objective 53
+E,report_compare,edit_dp_full_table_script,master_release_v1 pool from 1-25,1024,,0.12665800000104355,0.0009032999951159582,1048576,29199824,OK,primary; objective 91
+E,report_compare,edit_dp_two_rows,master_release_v1 pool from 1-25,1024,,0.12347659999795724,0.0006006000039633363,1048576,71784,OK,baseline; objective 91
+E,compact_code,huffman,master_release_v1 pool from 1-25,12500,33,0.0006409000052371994,3.54999938281253e-05,13602,3942,OK,primary; objective 12896
+E,compact_code,fixed_length,master_release_v1 pool from 1-25,12500,33,7.94000006862916e-05,2.2999956854619086e-06,12500,2824,OK,baseline; objective 75000
+E,compact_code,huffman,master_release_v1 pool from 1-25,25000,36,0.0011924999998882413,2.5500004994682968e-05,26266,4090,OK,primary; objective 25711
+E,compact_code,fixed_length,master_release_v1 pool from 1-25,25000,36,0.00012859999696956947,4.999965312890708e-07,25000,2913,OK,baseline; objective 150000
+E,compact_code,huffman,master_release_v1 pool from 1-25,50000,37,0.0023064999986672774,0.00016419999883510172,51303,4135,OK,primary; objective 51345
+E,compact_code,fixed_length,master_release_v1 pool from 1-25,50000,37,0.0002445999998599291,1.2100004823878407e-05,50000,2992,OK,baseline; objective 300000
+E,compact_code,huffman,master_release_v1 pool from 1-25,100000,38,0.004684500003349967,4.3499996536411345e-05,101359,4182,OK,primary; objective 264491
+E,compact_code,fixed_length,master_release_v1 pool from 1-25,100000,38,0.0005296000017551705,2.8799993742723018e-05,100000,3039,OK,baseline; objective 600000
+E,compact_code,huffman,master_release_v1 pool from 1-25,200000,38,0.009491299999353942,0.00031710000621387735,201349,4204,OK,primary; objective 865081
+E,compact_code,fixed_length,master_release_v1 pool from 1-25,200000,38,0.0011988999976892956,6.690000009257346e-05,200000,3039,OK,baseline; objective 1200000
+F,cable_layout,kruskal_union_find,synthetic seed 19,500,1000,0.0029084999987389892,0.00013380000018514693,23623,104952,OK,primary; objective 14226
+F,cable_layout,prim_binary_heap,synthetic seed 19,500,1000,0.003274700000474695,6.610000127693638e-05,43076,130088,OK,baseline; objective 14226
+F,cable_layout,kruskal_union_find,synthetic seed 19,1000,2000,0.006205500001669861,7.40999894333072e-05,51204,281432,OK,primary; objective 29295
+F,cable_layout,prim_binary_heap,synthetic seed 19,1000,2000,0.007539899997937027,7.200000254670158e-05,95232,356592,OK,baseline; objective 29295
+F,cable_layout,kruskal_union_find,synthetic seed 19,2000,4000,0.013341799996851478,0.0002702000056160614,110500,683768,OK,primary; objective 57234
+F,cable_layout,prim_binary_heap,synthetic seed 19,2000,4000,0.016228699998464435,0.0003782999992836267,210090,949256,OK,baseline; objective 57234
+F,cable_layout,kruskal_union_find,synthetic seed 19,4000,8000,0.02865399999427609,0.000978299998678267,236951,1497056,OK,primary; objective 118445
+F,cable_layout,prim_binary_heap,synthetic seed 19,4000,8000,0.0362950999988243,0.0013534000026993454,460988,1859664,OK,baseline; objective 118445
+F,cable_layout,kruskal_union_find,synthetic seed 19,8000,16000,0.06409420000272803,0.0018434999947203323,505559,3125584,OK,primary; objective 236237
+F,cable_layout,prim_binary_heap,synthetic seed 19,8000,16000,0.08086439999897266,0.0008465999926556833,1001451,4224712,OK,baseline; objective 236237
+G,matrix_chain,matrix_chain_dp,master_release_v1 pool from 1-25,16,,0.00012399999832268804,1.6999983927235007e-06,680,6919,OK,primary; objective 649935
+G,matrix_chain,matrix_chain_dp,master_release_v1 pool from 1-25,32,,0.0007446000017807819,7.000002369750291e-06,5456,32991,OK,primary; objective 474983
+G,matrix_chain,matrix_chain_dp,master_release_v1 pool from 1-25,64,,0.0053637000019080006,0.00013179999950807542,43680,134751,OK,primary; objective 367180
+G,matrix_chain,matrix_chain_dp,master_release_v1 pool from 1-25,128,,0.04249510000227019,0.0004620000036084093,349504,535659,OK,primary; objective 687084
+G,matrix_chain,matrix_chain_dp,master_release_v1 pool from 1-25,256,,0.33356869999988703,0.006517000001622364,2796160,2125548,OK,primary; objective 1351198
+G,matrix_chain_small,matrix_chain_dp,master_release_v1 tier-S pool from 1-05,4,,5.900001269765198e-06,5.999972927384079e-07,10,910,OK,primary; objective 24563
+G,matrix_chain_small,plain_recursion,master_release_v1 tier-S pool from 1-05,4,,9.60000033956021e-06,4.00003045797348e-07,27,2048,OK,baseline; objective 24563
+G,matrix_chain_small,matrix_chain_dp,master_release_v1 tier-S pool from 1-05,6,,1.2200005585327744e-05,4.00003045797348e-07,35,1312,OK,primary; objective 110558
+G,matrix_chain_small,plain_recursion,master_release_v1 tier-S pool from 1-05,6,,7.449999975506216e-05,2.00001522898674e-07,243,3088,OK,baseline; objective 110558
+G,matrix_chain_small,matrix_chain_dp,master_release_v1 tier-S pool from 1-05,8,,2.2300002456177026e-05,3.9999576983973384e-07,84,2296,OK,primary; objective 150703
+G,matrix_chain_small,plain_recursion,master_release_v1 tier-S pool from 1-05,8,,0.000680500001180917,1.1999996786471456e-05,2187,4160,OK,baseline; objective 150703
+G,matrix_chain_small,matrix_chain_dp,master_release_v1 tier-S pool from 1-05,11,,4.369999805931002e-05,6.999980541877449e-07,220,3566,OK,primary; objective 212226
+G,matrix_chain_small,plain_recursion,master_release_v1 tier-S pool from 1-05,11,,0.018435100006172433,0.0009710000085760839,59049,5968,OK,baseline; objective 212226
+G,matrix_chain_small,matrix_chain_dp,master_release_v1 tier-S pool from 1-05,16,,0.00011730000551324338,2.2000021999701858e-06,680,6903,OK,primary; objective 495439
+G,matrix_chain_small,plain_recursion,master_release_v1 tier-S pool from 1-05,16,,4.521388300003309,0.025239099995815195,14348907,8736,OK,baseline; objective 495439
+G,drum_cut,rod_cut_dp,master_release_v1 pool from 1-25,125,,0.0009607000029063784,4.520000220509246e-05,7875,16352,OK,primary; objective 933
+G,drum_cut,rod_cut_dp,master_release_v1 pool from 1-25,250,,0.0035843000005115755,7.890000415500253e-05,31375,37880,OK,primary; objective 1872
+G,drum_cut,rod_cut_dp,master_release_v1 pool from 1-25,500,,0.014954199999920093,0.0007042000070214272,125250,94736,OK,primary; objective 3750
+G,drum_cut,rod_cut_dp,master_release_v1 pool from 1-25,1000,,0.062330099994142074,0.0007122999959392473,500500,210456,OK,primary; objective 7500
+G,drum_cut,rod_cut_dp,master_release_v1 pool from 1-25,2000,,0.26168190000316827,0.013755100000707898,1869211,545536,OK,primary; objective 14493
+G,drum_cut_small,rod_cut_dp,master_release_v1 tier-S pool from 1-05,4,,6.499998562503606e-06,2.9999500839039683e-07,10,744,OK,primary; objective 42
+G,drum_cut_small,plain_recursion,master_release_v1 tier-S pool from 1-05,4,,8.499999239575118e-06,2.00001522898674e-07,16,2384,OK,baseline; objective 42
+G,drum_cut_small,rod_cut_dp,master_release_v1 tier-S pool from 1-05,6,,9.700001101009548e-06,3.00002284348011e-07,21,936,OK,primary; objective 63
+G,drum_cut_small,plain_recursion,master_release_v1 tier-S pool from 1-05,6,,2.59000007645227e-05,2.00001522898674e-07,64,3440,OK,baseline; objective 63
+G,drum_cut_small,rod_cut_dp,master_release_v1 tier-S pool from 1-05,8,,1.340000017080456e-05,2.9999500839039683e-07,36,968,OK,primary; objective 84
+G,drum_cut_small,plain_recursion,master_release_v1 tier-S pool from 1-05,8,,9.530000534141436e-05,5.999972927384079e-07,256,4432,OK,baseline; objective 84
+G,drum_cut_small,rod_cut_dp,master_release_v1 tier-S pool from 1-05,11,,1.979999797185883e-05,5.00003807246685e-07,66,1360,OK,primary; objective 106
+G,drum_cut_small,plain_recursion,master_release_v1 tier-S pool from 1-05,11,,0.0007818000012775883,1.809999957913533e-05,2048,6200,OK,baseline; objective 106
+G,drum_cut_small,rod_cut_dp,master_release_v1 tier-S pool from 1-05,14,,2.710000262595713e-05,1.1000010999850929e-06,105,1408,OK,primary; objective 147
+G,drum_cut_small,plain_recursion,master_release_v1 tier-S pool from 1-05,14,,0.006350899995595682,1.5600002370774746e-05,16384,7688,OK,baseline; objective 147
+H,tour,held_karp,master_release_v1 tier-S pool from 1-05,4,,1.720000000204891e-05,2.5000044843181968e-06,12,1960,OK,primary; objective 1674
+H,tour,nearest_neighbor,master_release_v1 tier-S pool from 1-05,4,,5.800000508315861e-06,1.3000026228837669e-06,6,1128,OK,baseline; objective 1862
+H,tour,held_karp,master_release_v1 tier-S pool from 1-05,6,,7.570000161649659e-05,9.999930625781417e-07,160,11600,OK,primary; objective 3834
+H,tour,nearest_neighbor,master_release_v1 tier-S pool from 1-05,6,,8.600000001024455e-06,3.9999576983973384e-07,15,2648,OK,baseline; objective 4022
+H,tour,held_karp,master_release_v1 tier-S pool from 1-05,8,,0.00046239999937824905,7.90000194683671e-06,1344,75824,OK,primary; objective 5300
+H,tour,nearest_neighbor,master_release_v1 tier-S pool from 1-05,8,,1.2500000593718141e-05,2.9999500839039683e-07,28,2904,OK,baseline; objective 5750
+H,tour,held_karp,master_release_v1 tier-S pool from 1-05,11,,0.0066614999959710985,0.0001911000072141178,23040,789064,OK,primary; objective 6930
+H,tour,nearest_neighbor,master_release_v1 tier-S pool from 1-05,11,,2.1100000594742596e-05,1.0000003385357559e-06,55,3528,OK,baseline; objective 7532
+H,tour,held_karp,master_release_v1 tier-S pool from 1-05,16,,0.448099799999909,0.019990100001450628,1720320,33110376,OK,primary; objective 8416
+H,tour,nearest_neighbor,master_release_v1 tier-S pool from 1-05,16,,3.9999998989515007e-05,2.0000006770715117e-06,120,4552,OK,baseline; objective 9550
+H,sensor_cover,bounded_search_tree,master_release_v1 tier-S pool from 1-05,16,4,7.220000406960025e-05,9.700001101009548e-06,15,8264,OK,primary; objective 4
+H,sensor_cover,max_degree_greedy,master_release_v1 tier-S pool from 1-05,16,4,2.2899999748915434e-05,1.2000018614344299e-06,52,3256,OK,baseline; objective 4
+H,sensor_cover,bounded_search_tree,master_release_v1 tier-S pool from 1-05,32,10,0.000524200004292652,1.9999999494757503e-05,70,23784,OK,primary; objective 10
+H,sensor_cover,max_degree_greedy,master_release_v1 tier-S pool from 1-05,32,10,7.439999899361283e-05,1.400003384333104e-06,211,5432,OK,baseline; objective 10
+H,sensor_cover,bounded_search_tree,master_release_v1 tier-S pool from 1-05,59,17,0.0036491999999270774,3.5400000342633575e-05,291,56160,OK,primary; objective 17
+H,sensor_cover,max_degree_greedy,master_release_v1 tier-S pool from 1-05,59,17,0.00020059999951627105,2.1299987565726042e-05,568,11792,OK,baseline; objective 17
+H,sensor_cover,bounded_search_tree,master_release_v1 tier-S pool from 1-05,100,32,0.03340819999721134,0.0010316999978385866,1233,182848,OK,primary; objective 32
+H,sensor_cover,max_degree_greedy,master_release_v1 tier-S pool from 1-05,100,32,0.0006166000021039508,3.3200005418621004e-05,1809,19896,OK,baseline; objective 32
+H,sensor_cover,bounded_search_tree,master_release_v1 tier-S pool from 1-05,196,57,0.9120594000050914,0.08106930000212742,24738,522688,OK,primary; objective 57
+H,sensor_cover,max_degree_greedy,master_release_v1 tier-S pool from 1-05,196,57,0.001603700002306141,5.599998985417187e-06,6215,20792,OK,baseline; objective 57
+H,safety_rules,dpll,master_release_v1 tier-S pool from 1-05,11,32,7.760000153211877e-05,6.70000008540228e-06,4,3120,OK,primary; objective 1
+H,safety_rules,brute_force,master_release_v1 tier-S pool from 1-05,11,32,0.00014569999621016905,1.400003384333104e-06,65,1376,OK,baseline; objective 1
+H,safety_rules,dpll,master_release_v1 tier-S pool from 1-05,23,60,0.0002316999962204136,2.9999937396496534e-06,9,11264,OK,primary; objective 1
+H,safety_rules,brute_force,master_release_v1 tier-S pool from 1-05,23,60,0.5191179999965243,0.02292019999731565,262193,3008,OK,baseline; objective 1
+H,safety_rules,dpll,master_release_v1 tier-S pool from 1-05,30,80,0.00036579999868990853,1.069999416358769e-05,13,20032,OK,primary; objective 1
+H,safety_rules,brute_force,master_release_v1 tier-S pool from 1-05,30,80,67.02706540000509,1.8540950999959023,33560633,3400,OK,baseline; objective 1
+H,safety_rules,dpll,master_release_v1 tier-S pool from 1-05,42,131,0.0008895999999367632,1.1800002539530396e-05,19,33944,OK,primary; objective 1
+H,safety_rules,brute_force,master_release_v1 tier-S pool from 1-05,42,131,,,,,DNF,baseline; stopped at 300 s
+H,safety_rules,dpll,master_release_v1 tier-S pool from 1-05,55,190,0.00263539999286877,4.0700004319660366e-05,32,61744,OK,primary; objective 1
+H,safety_rules,brute_force,master_release_v1 tier-S pool from 1-05,55,190,,,,,DNF,baseline; not run: a smaller size already exceeded 300 s
+H,rations,subset_sum_dp,master_release_v1 tier-S pool from 1-05,20,610,2.9499999072868377e-05,6.000002031214535e-06,116,6016,OK,primary; objective 1
+H,rations,descending_value_greedy,master_release_v1 tier-S pool from 1-05,20,610,2.2299995180219412e-05,6.999980541877449e-07,20,1160,OK,baseline; objective 0
+H,rations,subset_sum_dp,master_release_v1 tier-S pool from 1-05,50,2350,8.089999755611643e-05,3.2000025385059416e-06,467,26616,OK,primary; objective 1
+H,rations,descending_value_greedy,master_release_v1 tier-S pool from 1-05,50,2350,6.829999620094895e-05,4.00003045797348e-07,50,1856,OK,baseline; objective 0
+H,rations,subset_sum_dp,master_release_v1 tier-S pool from 1-05,83,4426,0.000210599995625671,5.299996701069176e-06,1660,92376,OK,primary; objective 1
+H,rations,descending_value_greedy,master_release_v1 tier-S pool from 1-05,83,4426,0.00012340000102994964,6.999980541877449e-07,83,2816,OK,baseline; objective 1
+H,rations,subset_sum_dp,master_release_v1 tier-S pool from 1-05,176,15416,0.01137159999780124,0.00045819999650120735,222436,727384,OK,primary; objective 1
+H,rations,descending_value_greedy,master_release_v1 tier-S pool from 1-05,176,15416,0.0003080000024056062,1.2500000593718141e-05,176,7720,OK,baseline; objective 0
+H,rations,subset_sum_dp,master_release_v1 tier-S pool from 1-05,325,39830,0.08737359999940963,0.001356200002192054,1746095,1930312,OK,primary; objective 1
+H,rations,descending_value_greedy,master_release_v1 tier-S pool from 1-05,325,39830,0.0005988000048091635,3.1000017770566046e-06,325,16168,OK,baseline; objective 0
+I,closest_sites,divide_and_conquer,master_release_v1 pool from 1-25,250,,0.001262400000996422,8.700000762473792e-06,5446,39512,OK,primary; objective 405
+I,closest_sites,all_pairs,master_release_v1 pool from 1-25,250,,0.010150800000701565,0.00041369999962626025,31125,12600,OK,baseline; objective 405
+I,closest_sites,divide_and_conquer,master_release_v1 pool from 1-25,500,,0.0029121999978087842,0.00010980000661220402,12860,93688,OK,primary; objective 17
+I,closest_sites,all_pairs,master_release_v1 pool from 1-25,500,,0.042492599997785874,0.0014121000058366917,124750,45336,OK,baseline; objective 17
+I,closest_sites,divide_and_conquer,master_release_v1 pool from 1-25,1000,,0.006547900004079565,0.00019389999943086877,28396,187752,OK,primary; objective 1
+I,closest_sites,all_pairs,master_release_v1 pool from 1-25,1000,,0.18879569999990053,0.013979900002595969,499500,49976,OK,baseline; objective 1
+I,closest_sites,divide_and_conquer,master_release_v1 pool from 1-25,2000,,0.014382299996213987,0.00018770000315271318,62592,372464,OK,primary; objective 1
+I,closest_sites,all_pairs,master_release_v1 pool from 1-25,2000,,0.6924406999969506,0.025783199998841155,1999000,180184,OK,baseline; objective 1
+I,closest_sites,divide_and_conquer,master_release_v1 pool from 1-25,4000,,0.029420299993944354,0.0006046999988029711,132742,889768,OK,primary; objective 1
+I,closest_sites,all_pairs,master_release_v1 pool from 1-25,4000,,2.8219616999995196,0.11115100000461098,7998000,436280,OK,baseline; objective 1
+I,long_multiplication,karatsuba,master_release_v1 pool from 1-25,256,,0.001873200002592057,8.359999628737569e-05,24139,31679,OK,primary; objective 512
+I,long_multiplication,grade_school,master_release_v1 pool from 1-25,256,,0.002658499994140584,0.0002777999980025925,59392,33145,OK,baseline; objective 512
+I,long_multiplication,karatsuba,master_release_v1 pool from 1-25,512,,0.006048800001735799,0.0006258999928832054,71402,62655,OK,primary; objective 1023
+I,long_multiplication,grade_school,master_release_v1 pool from 1-25,512,,0.011219899999559857,0.00021410000044852495,238080,63897,OK,baseline; objective 1023
+I,long_multiplication,karatsuba,master_release_v1 pool from 1-25,1024,,0.018495799995434936,7.510000432375818e-05,215982,124479,OK,primary; objective 2048
+I,long_multiplication,grade_school,master_release_v1 pool from 1-25,1024,,0.05164639999566134,0.0017305000001215376,959488,126041,OK,baseline; objective 2048
+I,long_multiplication,karatsuba,master_release_v1 pool from 1-25,2048,,0.06177179999940563,0.002246199997898657,644308,244023,OK,primary; objective 4096
+I,long_multiplication,grade_school,master_release_v1 pool from 1-25,2048,,0.19659819999651518,0.002473900000040885,3823616,245145,OK,baseline; objective 4096
+I,long_multiplication,karatsuba,master_release_v1 pool from 1-25,4096,,0.1746080000011716,0.0017745999939506873,1928631,487375,OK,primary; objective 8192
+I,long_multiplication,grade_school,master_release_v1 pool from 1-25,4096,,0.7835040999998455,0.03187610000168206,15306752,488313,OK,baseline; objective 8192

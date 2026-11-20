@@ -124,4 +124,3 @@ def export_cases(cases, path):
             target.writestr(info, payload, compress_type=ZIP_DEFLATED, compresslevel=6)
     normalized.replace(destination)
     return destination
-

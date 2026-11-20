@@ -1,0 +1,13 @@
+{
+  "python": "3.14.3",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "timer": "time.perf_counter (wall clock), single thread",
+  "memory": "tracemalloc peak during one extra run",
+  "repeats": "1 discarded warm-up + 5 timed runs; median and interquartile range",
+  "dnf_limit_s": 300,
+  "seed": 19,
+  "dataset": "master_release_v1",
+  "run_at": "2026-12-03T22:58:51+05:00"
+}

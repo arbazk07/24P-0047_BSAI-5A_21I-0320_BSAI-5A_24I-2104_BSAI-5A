@@ -33,4 +33,3 @@ def test_rations_are_reproducible():
     a = generate_rations(random.Random(19), 12)
     b = generate_rations(random.Random(19), 12)
     assert a == b
-

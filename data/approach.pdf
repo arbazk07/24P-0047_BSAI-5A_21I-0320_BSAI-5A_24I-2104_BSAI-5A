@@ -1,0 +1,99 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2255 >>
+stream
+BT
+/F1 7 Tf
+40 752 Td
+10 TL
+(LIFELINE Phase 1: Data Generation Approach) Tj T*
+(1. From the story to numbers) Tj T*
+(The generator maps six emergency settings to measurable signals in a 50-case dataset. The case number) Tj T*
+(fixes the scenario and tier, while SHA-256-derived random streams keep every module reproducible and) Tj T*
+(independent. Tier S, M and L use progressively larger ranges; Tier X uses L ranges with trap-specific) Tj T*
+(overrides.) Tj T*
+(Delta Flood \(1\) uses a sparse connected road network, at least 40% high-penalty locations, three or more) Tj T*
+(closure waves, and at least 55% Food and Water crates. Mountain Earthquake \(2\) raises Medicine and Tool) Tj T*
+(crates to at least 45% and keeps mean alarm priority at least six. Coastal Cyclone \(3\) provides at least) Tj T*
+(25% shelters, multiple closures, overlapping service windows and a radio log containing the legal) Tj T*
+(alphabet. Urban Flash Flood \(4\) builds denser roads and adds Rare cargo for M/L cases. Landslide Corridor) Tj T*
+(\(5\) uses a path-like road network, a distant shelter and a closure on the corridor. Outbreak Camp \(6\)) Tj T*
+(prioritizes Medicine and Water, short expiry times and a repeated radio symbol.) Tj T*
+(Tier sizes follow the assignment ranges. Generation uses per-case/per-module random seeds so adding a) Tj T*
+(draw in one component does not silently change the others. The exporter writes plain values to the) Tj T*
+(required 20 worksheet schema; the validator reads the workbook back and checks its contents) Tj T*
+(independently.) Tj T*
+(2. Planted objects and claims) Tj T*
+(Every case contains a connected road graph, a closure-wave assignment, a radio log split into cells of no) Tj T*
+(more than 10,000 symbols, six patterns with overlapping occurrence counts, two reports, scheduling) Tj T*
+(windows, alarms, sites and a closed tour. The sensor generator first chooses a cover, then constructs) Tj T*
+(edges so every edge touches that cover. Safety literals are generated against a planted binary) Tj T*
+(assignment. Ration values are positive and a 0/1 selection defines the target exactly.) Tj T*
+(The Tier S claims sheet records computed cargo knapsack, non-overlapping window count/value, rod-cutting,) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2314 >>
+stream
+BT
+/F1 7 Tf
+40 752 Td
+10 TL
+(exact closed-tour and minimum sensor-cover optima. The small Tier S instances keep exact methods) Tj T*
+(tractable: dynamic programming for knapsack, weighted interval scheduling and rod cutting; Held-Karp for) Tj T*
+(the short tours; and subset enumeration for minimum cover. The validator separately checks planted) Tj T*
+(feasibility and workbook structure.) Tj T*
+(3. Deliberate traps) Tj T*
+(Case 19-46 \(dock-order\) makes weight, value, expiry and serial monotonic in crate order while retaining) Tj T*
+(allowed field ranges. Case 19-47 \(best-looking crate\) makes a value-per-kilogram greedy choice return no) Tj T*
+(more than 60% of the exact knapsack optimum. Case 19-48 \(shortest looks cheapest\) adds an expensive) Tj T*
+(direct road alongside a cheap multi-road route. Case 19-49 \(near-miss\) repeats a short block throughout) Tj T*
+(the radio log, supplies present repeated-symbol patterns and keeps an absent pattern.) Tj T*
+(4. Hard relief decisions) Tj T*
+(Delta Flood: choose cargo under a tight capacity while trading high-value medicine against food/water) Tj T*
+(needs; select safe routes after staged closures when high-penalty locations compete with reachable) Tj T*
+(shelters. Mountain Earthquake: prioritize alarms when many urgent events arrive together; balance scarce) Tj T*
+(medicine/tools against uncertain route costs. Coastal Cyclone: schedule overlapping deliveries before) Tj T*
+(weather windows close; locate radio patterns across split log cells without missing boundary matches.) Tj T*
+(Urban Flash Flood: route through a dense network while minimizing travel time and cable cost; select) Tj T*
+(cargo when rare supplies are valuable but capacity is limited. Landslide Corridor: decide whether to) Tj T*
+(reroute or wait after a bridge closure disconnects the far target; compare shortest-hop plans with) Tj T*
+(weighted travel cost. Outbreak Camp: deliver medicines and water before expiry; distinguish repeated) Tj T*
+(signal blocks from genuine near-matches while handling high symbol repetition.) Tj T*
+(The generator produces inputs and known feasible constructions; it does not claim to implement the) Tj T*
+(operational relief algorithms. Phase 2 will compare exact methods with baselines and heuristics on these) Tj T*
+(inputs.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000002554 00000 n 
+0000002680 00000 n 
+0000005046 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5116
+%%EOF

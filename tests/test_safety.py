@@ -33,4 +33,3 @@ def test_safety_is_reproducible():
     a = generate_safety(random.Random(19), 8)
     b = generate_safety(random.Random(19), 8)
     assert a == b
-

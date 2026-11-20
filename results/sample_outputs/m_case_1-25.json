@@ -1,0 +1,253 @@
+{
+  "A_cargo": {
+    "baseline_value": 2342,
+    "crates": 30,
+    "value": 2366,
+    "weight": 226
+  },
+  "B_routes": {
+    "reachable": 57,
+    "targets": [
+      {
+        "cost": 107,
+        "fewest_roads": 4,
+        "fewest_roads_cost": 107,
+        "roads": 4,
+        "target": 44
+      },
+      {
+        "cost": 71,
+        "fewest_roads": 3,
+        "fewest_roads_cost": 71,
+        "roads": 3,
+        "target": 21
+      },
+      {
+        "cost": 56,
+        "fewest_roads": 1,
+        "fewest_roads_cost": 56,
+        "roads": 1,
+        "target": 26
+      }
+    ]
+  },
+  "C_windows": {
+    "baseline_count": 14,
+    "baseline_value": 875,
+    "best_value": 983,
+    "max_count": 14
+  },
+  "D_alarms": {
+    "count": 726,
+    "first_released": [
+      2,
+      1,
+      5,
+      6,
+      8,
+      9,
+      4,
+      11,
+      12,
+      3
+    ],
+    "heap_ops": 25622,
+    "priority_weighted_wait": 372158,
+    "scan_ops": 111980
+  },
+  "E_radio": {
+    "edit_bound": 4,
+    "edit_distance": 4,
+    "edit_script_head": [
+      [
+        "insert",
+        5,
+        "",
+        "E"
+      ],
+      [
+        "insert",
+        7,
+        "",
+        "X"
+      ],
+      [
+        "insert",
+        41,
+        "",
+        "F"
+      ],
+      [
+        "replace",
+        51,
+        "P",
+        "6"
+      ]
+    ],
+    "fixed_length_bits": 25950,
+    "huffman_bits": 21239,
+    "patterns": [
+      {
+        "declared": 3,
+        "first_positions": [
+          433,
+          3626,
+          4278
+        ],
+        "found": 3,
+        "pattern_no": 0
+      },
+      {
+        "declared": 4,
+        "first_positions": [
+          256,
+          1813,
+          3661,
+          3949
+        ],
+        "found": 4,
+        "pattern_no": 1
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          1673
+        ],
+        "found": 1,
+        "pattern_no": 2
+      },
+      {
+        "declared": 2,
+        "first_positions": [
+          1191,
+          2968
+        ],
+        "found": 2,
+        "pattern_no": 3
+      },
+      {
+        "declared": 1,
+        "first_positions": [
+          1553
+        ],
+        "found": 1,
+        "pattern_no": 4
+      },
+      {
+        "declared": 0,
+        "first_positions": [],
+        "found": 0,
+        "pattern_no": 5
+      }
+    ],
+    "symbols": 4325
+  },
+  "F_cable": {
+    "cost": 2496,
+    "reachable": 57,
+    "roads": 56
+  },
+  "G_chain_cut": {
+    "chain_cost": 582564,
+    "chain_order": "((A1 \u00d7 (A2 \u00d7 (A3 \u00d7 (A4 \u00d7 (A5 \u00d7 (A6 \u00d7 (A7 \u00d7 (A8 \u00d7 (A9 \u00d7 (A10 \u00d7 (A11 \u00d7 (A12 \u00d7 (A13 \u00d7 (A14 \u00d7 (A15 \u00d7 (A16 \u00d7 (A17 \u00d7 (A18 \u00d7 (A19 \u00d7 (A20 \u00d7 (A21 \u00d7 (A22 \u00d7 (A23 \u00d7 (A24 \u00d7 (A25 \u00d7 (A26 \u00d7 (A27 \u00d7 (A28 \u00d7 (A29 \u00d7 (A30 \u00d7 (A31 \u00d7 (A32 \u00d7 (A33 \u00d7 A34))))))))))))))))))))))))))))))))) \u00d7 (((((((((((((((A35 \u00d7 A36) \u00d7 A37) \u00d7 A38) \u00d7 A39) \u00d7 A40) \u00d7 A41) \u00d7 A42) \u00d7 A43) \u00d7 A44) \u00d7 A45) \u00d7 A46) \u00d7 A47) \u00d7 A48) \u00d7 A49) \u00d7 A50))",
+    "drum_cuts": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7
+    ],
+    "drum_revenue": 507
+  },
+  "H_hard": {
+    "cover": {
+      "baseline_greedy_size": 6,
+      "k": 6,
+      "method": "bounded_search",
+      "optimal": true,
+      "size": 6
+    },
+    "rations": {
+      "baseline_feasible": false,
+      "feasible": true,
+      "items": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        12,
+        13
+      ]
+    },
+    "safety": {
+      "satisfiable": true,
+      "search_nodes": 8
+    },
+    "tour": {
+      "baseline_nn_length": 4672,
+      "length": 4496,
+      "method": "nearest_neighbor+2opt",
+      "optimal": false
+    }
+  },
+  "I_sites_numbers": {
+    "closest_sites": [
+      0,
+      5
+    ],
+    "digits": [
+      336,
+      336
+    ],
+    "product_digits": 672,
+    "product_head": "1145225285613066244894197472581571468306",
+    "squared_distance": 2813
+  },
+  "case_id": "1-25",
+  "claims_check": {},
+  "dataset": "master_release_v1",
+  "provenance": {
+    "group_no": "1",
+    "orig_case_id": "1-25"
+  },
+  "scenario": 2,
+  "tier": "M",
+  "timings_ns": {
+    "A_knapsack": 2263200,
+    "A_ratio_greedy": 674100,
+    "B_bfs": 146600,
+    "B_dijkstra": 169000,
+    "C_dp_count": 316100,
+    "C_dp_value": 334800,
+    "C_earliest_finish": 221700,
+    "D_heap": 3232900,
+    "D_scan": 17805400,
+    "E_edit_script": 634100,
+    "E_huffman": 321500,
+    "F_kruskal": 206500,
+    "F_prim": 159100,
+    "G_matrix_chain": 2644300,
+    "G_rod_cut": 436000,
+    "H_cover": 184200,
+    "H_dpll": 1049200,
+    "H_subset_sum": 638300,
+    "H_tour": 122200,
+    "I_closest_pair": 68000,
+    "I_karatsuba": 3421400
+  },
+  "warnings": [
+    "ratio greedy load loses 24 value units",
+    "tour uses nearest_neighbor+2opt (heuristic, not certified optimal)",
+    "descending-value ration greedy misses the exact target"
+  ]
+}

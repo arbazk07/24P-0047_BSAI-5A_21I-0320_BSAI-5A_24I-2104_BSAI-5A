@@ -39,4 +39,3 @@ def validate_drum_prices(prices):
     }
 
     return len(ratios) > 1
-

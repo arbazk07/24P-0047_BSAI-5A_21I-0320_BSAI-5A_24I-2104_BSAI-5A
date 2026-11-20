@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+<rect width="760" height="470" fill="white"/>
+<text x="320.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">G: drum cut small</text>
+<line x1="90" y1="360" x2="550" y2="360" stroke="#111"/>
+<line x1="90" y1="50" x2="90" y2="360" stroke="#111"/>
+<line x1="86" y1="360.0" x2="550" y2="360.0" stroke="#e5e7eb"/>
+<text x="82" y="364.0" text-anchor="end" font-size="11">1e-6</text>
+<line x1="86" y1="282.5" x2="550" y2="282.5" stroke="#e5e7eb"/>
+<text x="82" y="286.5" text-anchor="end" font-size="11">1e-5</text>
+<line x1="86" y1="205.0" x2="550" y2="205.0" stroke="#e5e7eb"/>
+<text x="82" y="209.0" text-anchor="end" font-size="11">1e-4</text>
+<line x1="86" y1="127.5" x2="550" y2="127.5" stroke="#e5e7eb"/>
+<text x="82" y="131.5" text-anchor="end" font-size="11">1e-3</text>
+<line x1="86" y1="50.0" x2="550" y2="50.0" stroke="#e5e7eb"/>
+<text x="82" y="54.0" text-anchor="end" font-size="11">1e-2</text>
+<line x1="90.0" y1="360" x2="90.0" y2="364" stroke="#111"/>
+<text x="90.0" y="378" text-anchor="middle" font-size="11">4</text>
+<line x1="182.0" y1="360" x2="182.0" y2="364" stroke="#111"/>
+<text x="182.0" y="378" text-anchor="middle" font-size="11">6</text>
+<line x1="274.0" y1="360" x2="274.0" y2="364" stroke="#111"/>
+<text x="274.0" y="378" text-anchor="middle" font-size="11">8</text>
+<line x1="412.0" y1="360" x2="412.0" y2="364" stroke="#111"/>
+<text x="412.0" y="378" text-anchor="middle" font-size="11">11</text>
+<line x1="550.0" y1="360" x2="550.0" y2="364" stroke="#111"/>
+<text x="550.0" y="378" text-anchor="middle" font-size="11">14</text>
+<text x="320.0" y="400" text-anchor="middle" font-size="13">drum length L (linear axis)</text>
+<text transform="translate(22,205.0) rotate(-90)" text-anchor="middle" font-size="13">median time, seconds (log scale)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="90.0,297.0 182.0,283.5 274.0,272.6 412.0,259.5 550.0,248.9"/>
+<circle cx="90.0" cy="297.0" r="4" fill="#2563eb"/>
+<circle cx="182.0" cy="283.5" r="4" fill="#2563eb"/>
+<circle cx="274.0" cy="272.6" r="4" fill="#2563eb"/>
+<circle cx="412.0" cy="259.5" r="4" fill="#2563eb"/>
+<circle cx="550.0" cy="248.9" r="4" fill="#2563eb"/>
+<line x1="565" y1="70" x2="590" y2="70" stroke="#2563eb" stroke-width="3"/>
+<text x="596" y="74" font-size="12">rod_cut_dp (primary)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="90.0,288.0 182.0,250.5 274.0,206.6 412.0,135.8 550.0,65.3"/>
+<circle cx="90.0" cy="288.0" r="4" fill="#d97706"/>
+<circle cx="182.0" cy="250.5" r="4" fill="#d97706"/>
+<circle cx="274.0" cy="206.6" r="4" fill="#d97706"/>
+<circle cx="412.0" cy="135.8" r="4" fill="#d97706"/>
+<circle cx="550.0" cy="65.3" r="4" fill="#d97706"/>
+<line x1="565" y1="92" x2="590" y2="92" stroke="#d97706" stroke-width="3"/>
+<text x="596" y="96" font-size="12">plain_recursion (baseline)</text>
+<text x="90" y="424" font-size="11" fill="#333">Module G, drum_cut_small: median of 5 timed runs after one warm-up, master_release_v1 (pooled consecutive</text>
+<text x="90" y="439" font-size="11" fill="#333">master cases from 1-25).</text>
+</svg>

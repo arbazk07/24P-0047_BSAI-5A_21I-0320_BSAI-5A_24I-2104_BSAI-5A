@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="Arial, sans-serif">
+<rect width="760" height="470" fill="white"/>
+<text x="320.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">B: route planning</text>
+<line x1="90" y1="360" x2="550" y2="360" stroke="#111"/>
+<line x1="90" y1="50" x2="90" y2="360" stroke="#111"/>
+<line x1="86" y1="360.0" x2="550" y2="360.0" stroke="#e5e7eb"/>
+<text x="82" y="364.0" text-anchor="end" font-size="11">1e-3</text>
+<line x1="86" y1="205.0" x2="550" y2="205.0" stroke="#e5e7eb"/>
+<text x="82" y="209.0" text-anchor="end" font-size="11">1e-2</text>
+<line x1="86" y1="50.0" x2="550" y2="50.0" stroke="#e5e7eb"/>
+<text x="82" y="54.0" text-anchor="end" font-size="11">1e-1</text>
+<line x1="90.0" y1="360" x2="90.0" y2="364" stroke="#111"/>
+<text x="90.0" y="378" text-anchor="middle" font-size="11">500</text>
+<line x1="205.0" y1="360" x2="205.0" y2="364" stroke="#111"/>
+<text x="205.0" y="378" text-anchor="middle" font-size="11">1000</text>
+<line x1="320.0" y1="360" x2="320.0" y2="364" stroke="#111"/>
+<text x="320.0" y="378" text-anchor="middle" font-size="11">2000</text>
+<line x1="435.0" y1="360" x2="435.0" y2="364" stroke="#111"/>
+<text x="435.0" y="378" text-anchor="middle" font-size="11">4000</text>
+<line x1="550.0" y1="360" x2="550.0" y2="364" stroke="#111"/>
+<text x="550.0" y="378" text-anchor="middle" font-size="11">8000</text>
+<text x="320.0" y="400" text-anchor="middle" font-size="13">locations V (E = 2V) (log scale)</text>
+<text transform="translate(22,205.0) rotate(-90)" text-anchor="middle" font-size="13">median time, seconds (log scale)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="90.0,305.2 205.0,251.2 320.0,197.2 435.0,145.2 550.0,91.4"/>
+<circle cx="90.0" cy="305.2" r="4" fill="#2563eb"/>
+<circle cx="205.0" cy="251.2" r="4" fill="#2563eb"/>
+<circle cx="320.0" cy="197.2" r="4" fill="#2563eb"/>
+<circle cx="435.0" cy="145.2" r="4" fill="#2563eb"/>
+<circle cx="550.0" cy="91.4" r="4" fill="#2563eb"/>
+<line x1="565" y1="70" x2="590" y2="70" stroke="#2563eb" stroke-width="3"/>
+<text x="596" y="74" font-size="12">dijkstra_binary_heap (primary)</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="90.0,303.1 205.0,270.6 320.0,208.4 435.0,167.9 550.0,112.6"/>
+<circle cx="90.0" cy="303.1" r="4" fill="#d97706"/>
+<circle cx="205.0" cy="270.6" r="4" fill="#d97706"/>
+<circle cx="320.0" cy="208.4" r="4" fill="#d97706"/>
+<circle cx="435.0" cy="167.9" r="4" fill="#d97706"/>
+<circle cx="550.0" cy="112.6" r="4" fill="#d97706"/>
+<line x1="565" y1="92" x2="590" y2="92" stroke="#d97706" stroke-width="3"/>
+<text x="596" y="96" font-size="12">bfs_fewest_roads (baseline)</text>
+<text x="90" y="424" font-size="11" fill="#333">Module B, route_planning: median of 5 timed runs after one warm-up, master_release_v1 (synthetic connected</text>
+<text x="90" y="439" font-size="11" fill="#333">graphs from seed 19).</text>
+</svg>

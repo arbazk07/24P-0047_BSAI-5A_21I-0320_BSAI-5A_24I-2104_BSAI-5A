@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Arial, sans-serif">
+  <rect width="900" height="430" fill="white"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+  <g font-size="13">
+    <rect x="20" y="40" width="170" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="105" y="68" text-anchor="middle" font-weight="bold">master_release_v1.zip</text>
+    <text x="105" y="88" text-anchor="middle" font-size="11">20 CSV tables + CHECKSUMS</text>
+    <rect x="240" y="40" width="170" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <text x="325" y="68" text-anchor="middle" font-weight="bold">src/validation.py</text>
+    <text x="325" y="88" text-anchor="middle" font-size="11">SHA-256 + exact headers</text>
+    <rect x="460" y="40" width="190" height="70" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <text x="555" y="68" text-anchor="middle" font-weight="bold">src/data_loader.py</text>
+    <text x="555" y="88" text-anchor="middle" font-size="11">streams cases, provenance, samples</text>
+    <rect x="700" y="40" width="180" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+    <text x="790" y="68" text-anchor="middle" font-weight="bold">src/experiments.py</text>
+    <text x="790" y="88" text-anchor="middle" font-size="11">pools, timing, fits, plots</text>
+    <rect x="240" y="170" width="410" height="80" rx="8" fill="#dcfce7" stroke="#15803d"/>
+    <text x="445" y="195" text-anchor="middle" font-weight="bold">src/campaign.py (coordinator)</text>
+    <text x="445" y="215" text-anchor="middle" font-size="11">day_world: calendar changes, closures, multipliers, alarms, windows</text>
+    <text x="445" y="233" text-anchor="middle" font-size="11">play_day: B route -> A load -> C windows -> D alarms -> F cable, invariant checks</text>
+    <rect x="20" y="300" width="860" height="90" rx="8" fill="#f3f4f6" stroke="#4b5563"/>
+    <text x="450" y="322" text-anchor="middle" font-weight="bold">src/decisions/ (decision modules, primary + baseline)</text>
+    <text x="450" y="344" text-anchor="middle" font-size="11">A cargo: knapsack DP / ratio greedy   B routing: Dijkstra / fewest-roads BFS   C scheduling: interval DP / earliest finish   D alarms: heap / scan</text>
+    <text x="450" y="362" text-anchor="middle" font-size="11">E radio: KMP / naive, edit DP, Huffman / fixed   F cable: Kruskal / Prim   G pipeline: chain + rod DP / recursion</text>
+    <text x="450" y="380" text-anchor="middle" font-size="11">H operations: Held-Karp, bounded search, DPLL, subset-sum DP / heuristics   I serials: closest pair D&amp;C, Karatsuba / all pairs, grade school</text>
+    <rect x="700" y="170" width="180" height="80" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="790" y="198" text-anchor="middle" font-weight="bold">results/</text>
+    <text x="790" y="218" text-anchor="middle" font-size="11">campaign JSON + report,</text>
+    <text x="790" y="234" text-anchor="middle" font-size="11">results.csv, fits, plots</text>
+  </g>
+  <g stroke="#374151" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M190 75 H238"/><path d="M410 75 H458"/><path d="M650 75 H698"/>
+    <path d="M555 110 V168"/><path d="M445 250 V298"/><path d="M790 110 V168"/><path d="M650 210 H698"/>
+    <path d="M705 110 C676 150 676 260 690 298"/>
+  </g>
+  <text x="450" y="420" text-anchor="middle" font-size="11" fill="#374151">Data flows left to right; the coordinator and experiments call the same decision modules.</text>
+</svg>

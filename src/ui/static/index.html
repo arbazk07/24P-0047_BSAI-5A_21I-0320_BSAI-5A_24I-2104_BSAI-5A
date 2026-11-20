@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE relief command</title>
+<style>
+:root{
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#16202c; --muted:#5b6878; --line:#dde3ea;
+  --brand:#0b6e4f; --brand-soft:#e3f3ec; --accent:#1f5fae; --accent-soft:#e6eefa;
+  --warn:#a45a00; --warn-soft:#fff3e0; --bad:#b3261e; --bad-soft:#fdeceb; --good:#1b7a3a;
+  --primary:#1f5fae; --baseline:#d9822b; --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:12px 22px;background:#0f2a3d;color:#fff}
+header h1{font-size:18px;margin:0;letter-spacing:.3px}
+header .sub{color:#b8c7d6;font-size:13px}
+header .pill{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#e9eef3;color:var(--ink)}
+.pill.ok{background:#d8f1e2;color:#0d5a2b}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}
+aside,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+aside{padding:14px;align-self:start;position:sticky;top:12px}
+aside h2,.card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.tiers{display:flex;gap:6px;margin-bottom:8px}
+.tiers button{flex:1}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:#b8c3cf}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.07)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],select{font:inherit;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.caselist{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.caselist div{padding:5px 9px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid #f0f2f5}
+.caselist div:hover{background:var(--accent-soft)}.caselist div.sel{background:var(--accent);color:#fff}
+.caselist small{color:inherit;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.chip{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);border:1px solid #bfe3d2;cursor:pointer}
+.hint{color:var(--muted);font-size:12.5px;margin:6px 0}
+main{min-width:0}
+nav.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+nav.tabs button{border-radius:8px 8px 0 0;border-bottom:none;padding:8px 16px;background:#e8edf2}
+nav.tabs button.on{background:var(--panel);color:var(--ink);border-color:var(--line);font-weight:600}
+.card{padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbfcfd}
+.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid #eef1f4;text-align:left;vertical-align:top}
+th{background:#f6f8fa;font-weight:600;color:#334155;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.msg{padding:8px 12px;border-radius:8px;margin:6px 0;font-size:13.5px}
+.msg.info{background:var(--accent-soft);color:#173f73}.msg.warn{background:var(--warn-soft);color:var(--warn)}.msg.bad{background:var(--bad-soft);color:var(--bad)}.msg.good{background:#e4f5ea;color:var(--good)}
+.modsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modsel label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;background:#fff}
+.modsel label:has(input:checked){background:var(--accent-soft);border-color:#b7cbea}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.toolbar select{width:auto}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600}
+.badge.ok{background:#d8f1e2;color:#0d5a2b}.badge.no{background:var(--bad-soft);color:var(--bad)}.badge.h{background:var(--warn-soft);color:var(--warn)}
+.empty{color:var(--muted);text-align:center;padding:40px 10px}
+.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;word-break:break-all}
+.day{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.day h3{margin:0 0 4px;font-size:15px}.day .ev{color:var(--muted);font-size:12.5px}
+.day.skip{background:#fff8f7;border-color:#f3c9c5}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin-top:6px}.kv span:nth-child(odd){color:var(--muted)}
+#status{position:fixed;right:20px;bottom:20px;min-width:260px;max-width:420px;background:#0f2a3d;color:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:10}
+#status.err{background:var(--bad)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+svg text{font-family:inherit}
+.help summary{cursor:pointer;color:var(--accent);font-weight:600}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}aside{position:static}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>LIFELINE relief command</h1><div class="sub">Group 19 · plan cargo, routes, rescue windows, alarms and more for any case of the master dataset</div></div>
+  <span id="dsPill" class="pill">checking dataset…</span>
+</header>
+
+<div class="layout">
+  <aside>
+    <h2>1 · Choose a case</h2>
+    <div class="tiers" id="tiers"></div>
+    <input type="text" id="search" placeholder="Search a case ID, e.g. 1-05" autocomplete="off">
+    <div class="hint">Our seed-19 sample cases:</div>
+    <div class="chips" id="samples"></div>
+    <div class="caselist" id="caselist"><div class="empty">Loading cases…</div></div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="primary" id="loadBtn" style="flex:1" disabled>Load case</button>
+    </div>
+    <div class="hint" id="loadHint">Pick a case from the list, then load it. Larger tiers take longer to load.</div>
+    <div id="caseBox"></div>
+  </aside>
+
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="modules">Run modules</button>
+      <button data-tab="map">Map and routes</button>
+      <button data-tab="campaign">Seven-day campaign</button>
+      <button data-tab="experiments">Experiments</button>
+    </nav>
+
+    <section data-panel="overview">
+      <div class="card" id="overview"><div class="empty">Load a case on the left to begin. Start with a sample case such as <b>1-05</b> (small) if this is your first time.</div></div>
+      <div class="card help"><details><summary>How to use this interface</summary>
+        <ol>
+          <li><b>Choose a case</b> from a tier (S small, M medium, L large, X extra large) and press <b>Load case</b>.</li>
+          <li><b>Run modules</b>: tick the modules you want and pick a day of the calendar. Each module shows our algorithm next to its baseline on the same input.</li>
+          <li><b>Map and routes</b> draws the road network, the cheapest route, closed roads and the cable layout for a day.</li>
+          <li><b>Seven-day campaign</b> plays all seven days and compares every decision with the baseline.</li>
+          <li><b>Experiments</b> shows the measured running times and growth fits from <code>results/</code>.</li>
+        </ol></details></div>
+    </section>
+
+    <section data-panel="modules" hidden>
+      <div class="card">
+        <h2>2 · Select modules and a day</h2>
+        <div class="modsel" id="modsel"></div>
+        <div class="toolbar" style="margin-top:12px">
+          <label>Day <select id="daySel"></select></label>
+          <button class="primary" id="runBtn" disabled>Run selected modules</button>
+          <button id="allBtn">Select all</button><button id="noneBtn">Clear</button>
+          <span class="hint" id="dayNote"></span>
+        </div>
+      </div>
+      <div id="moduleOut"><div class="card empty">Results appear here after you run the modules.</div></div>
+    </section>
+
+    <section data-panel="map" hidden>
+      <div class="card">
+        <div class="toolbar">
+          <label>Day <select id="mapDay"></select></label>
+          <label>Route to <select id="mapTarget"><option value="0">target_0</option><option value="1">target_1</option><option value="2">target_2</option></select></label>
+          <label><input type="checkbox" id="showCable"> cable layout</label>
+          <label><input type="checkbox" id="showBfs" checked> fewest-roads route</label>
+          <button class="primary" id="mapBtn" disabled>Draw</button>
+        </div>
+        <div class="legend"><span><i style="background:#0f2a3d"></i>HQ (0)</span><span><i style="background:#d9822b"></i>targets</span><span><i style="background:var(--primary)"></i>cheapest route (Dijkstra)</span><span><i style="background:#9b59b6"></i>fewest roads (BFS)</span><span><i style="background:#b3261e"></i>closed road</span><span><i style="background:#1b7a3a"></i>cable (Kruskal)</span><span><i style="background:#c9d1da"></i>unreachable</span></div>
+        <div id="mapMsg"></div>
+        <div id="mapBox" class="empty">Load a case, then press Draw.</div>
+      </div>
+      <div class="card"><h2>Relief sites: tour and closest pair</h2><div id="sitesBox" class="empty">Run module H or I (or press Draw) to plot the sites.</div></div>
+    </section>
+
+    <section data-panel="campaign" hidden>
+      <div class="card">
+        <div class="toolbar"><button class="primary" id="campBtn" disabled>Play the seven days</button><span class="hint">Runs route, loading, rescue windows, alarms and cable on each day, with every baseline, and checks all invariants.</span></div>
+        <div id="campTotals"></div>
+      </div>
+      <div id="campOut"></div>
+    </section>
+
+    <section data-panel="experiments" hidden>
+      <div class="card">
+        <div class="toolbar"><label>Experiment <select id="expSel"></select></label><span class="hint" id="expNote"></span></div>
+        <div class="grid" style="grid-template-columns:minmax(0,3fr) minmax(0,2fr)"><div id="expPlot"></div><div id="expTable"></div></div>
+      </div>
+      <div class="card"><h2>Growth fits (all experiments)</h2><div id="fitTable" class="scroll"></div></div>
+    </section>
+  </main>
+</div>
+<div id="status"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => v === null || v === undefined || v === "" ? "–" : (typeof v === "number" ? v.toLocaleString() : esc(v));
+const S = {info:null, cases:[], tier:"S", selected:null, loaded:null, overview:null, busy:false, lastRun:null};
+
+// ---------------------------------------------------------------- status + jobs
+let statusTimer = null;
+function status(text, kind){
+  const el = $("#status");
+  el.className = kind === "err" ? "err" : "";
+  el.innerHTML = (kind === "busy" ? '<span class="spin"></span>' : "") + text;
+  el.style.display = "block";
+  clearTimeout(statusTimer);
+  if (kind !== "busy") statusTimer = setTimeout(() => el.style.display = "none", kind === "err" ? 9000 : 2500);
+}
+async function api(path, body){
+  const res = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const data = await res.json().catch(() => ({error:"The server sent an unreadable reply."}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+async function job(path, body, label){
+  if (S.busy){ status("Please wait: another task is still running.", "err"); throw new Error("busy"); }
+  S.busy = true; setButtons();
+  try{
+    const {job: id} = await api(path, body);
+    while (true){
+      await new Promise(r => setTimeout(r, 400));
+      const j = await api("/api/jobs/" + id);
+      if (j.status === "running"){ status(`${label}… ${j.elapsed.toFixed(1)} s`, "busy"); continue; }
+      if (j.status === "failed") throw new Error(j.error);
+      status(`${label}: done in ${j.seconds} s`, "ok");
+      return j.result;
+    }
+  } catch(e){ if (e.message !== "busy") status(esc(e.message), "err"); throw e; }
+  finally{ S.busy = false; setButtons(); }
+}
+function setButtons(){
+  $("#loadBtn").disabled = S.busy || !S.selected;
+  for (const id of ["#runBtn","#mapBtn","#campBtn"]) $(id).disabled = S.busy || !S.loaded;
+}
+function msgs(list, kind="warn"){ return (list||[]).map(m => `<div class="msg ${kind}">${esc(m)}</div>`).join(""); }
+
+// ---------------------------------------------------------------- start up
+async function start(){
+  try{
+    S.info = await api("/api/info");
+  } catch(e){ $("#dsPill").textContent = "server not reachable"; $("#dsPill").className = "pill bad"; return; }
+  const i = S.info;
+  $("#dsPill").textContent = `${i.dataset} · ${i.case_count.toLocaleString()} cases · ${i.valid ? "checksums verified" : "INVALID"}`;
+  $("#dsPill").className = "pill " + (i.valid ? "ok" : "bad");
+  if (!i.valid) $("#overview").innerHTML = msgs(["The dataset failed validation, results may be wrong:", ...i.errors], "bad");
+  $("#tiers").innerHTML = Object.entries(i.tiers).map(([t,n]) => `<button data-tier="${t}" title="${n} cases">${t} <small>${n}</small></button>`).join("");
+  $$("#tiers button").forEach(b => b.onclick = () => chooseTier(b.dataset.tier));
+  const samples = Object.entries(i.samples||{}).flatMap(([t, ids]) => (t === "X" ? ids : ids.slice(0,1)).map(id => [t,id]));
+  $("#samples").innerHTML = samples.map(([t,id]) => `<span class="chip" data-id="${id}" data-tier="${t}">${t} ${id}</span>`).join("") || '<span class="hint">none</span>';
+  $$("#samples .chip").forEach(c => c.onclick = () => { chooseTier(c.dataset.tier, c.dataset.id); });
+  $("#modsel").innerHTML = Object.entries(i.modules).map(([k,v]) => `<label><input type="checkbox" value="${k}" ${"ABCD".includes(k)?"checked":""}> <b>${k}</b> ${esc(v)}</label>`).join("");
+  const dayOpts = i.calendar.map(d => `<option value="${d.day}">Day ${d.day} · ${esc(d.event)}</option>`).join("");
+  $("#daySel").innerHTML = dayOpts; $("#mapDay").innerHTML = dayOpts;
+  $("#daySel").onchange = dayNote; dayNote();
+  chooseTier("S");
+  loadExperiments();
+}
+const DAY_NOTES = {1:"No changes.",2:"Storm: minutes ×1.5, tools ×2, priority-9 alarm, wave 0 closed.",3:"Food ×2, wave 1 closed.",4:"Penalties ≥ 2 doubled, wave 2 closed.",5:"Medicine ×3, priority-10 alarm, wave 3 closed.",6:"Flood: every wave closed.",7:"Evacuation: all waves closed, no loading, one-way to target_0."};
+function dayNote(){ $("#dayNote").textContent = DAY_NOTES[$("#daySel").value]; }
+
+async function chooseTier(tier, pick){
+  S.tier = tier;
+  $$("#tiers button").forEach(b => b.classList.toggle("on", b.dataset.tier === tier));
+  const data = await api("/api/cases?tier=" + tier);
+  S.cases = data.cases;
+  if (pick){ S.selected = pick; $("#search").value = ""; }
+  renderList();
+  if (pick) await loadCase();
+}
+function renderList(){
+  const q = $("#search").value.trim();
+  const rows = S.cases.filter(r => !q || r.case_id.startsWith(q) || r.case_id.includes(q));
+  $("#caselist").innerHTML = rows.slice(0, 400).map(r => `<div data-id="${r.case_id}" class="${r.case_id===S.selected?"sel":""}"><span>${r.case_id}</span><small>scenario ${r.scenario}</small></div>`).join("")
+    || `<div class="empty">No ${S.tier} case matches “${esc(q)}”.</div>`;
+  $$("#caselist div[data-id]").forEach(d => { d.onclick = () => { S.selected = d.dataset.id; renderList(); setButtons(); }; d.ondblclick = loadCase; });
+  setButtons();
+}
+$("#search").oninput = () => {
+  const q = $("#search").value.trim();
+  const hit = S.info && q && [...S.cases].find(r => r.case_id === q);
+  if (!hit && /^\d+-\d+$/.test(q)) $("#loadHint").textContent = "That ID is not in this tier; try another tier.";
+  else $("#loadHint").textContent = "Pick a case from the list, then load it. Larger tiers take longer to load.";
+  if (hit) S.selected = q;
+  renderList();
+};
+$("#loadBtn").onclick = loadCase;
+
+async function loadCase(){
+  if (!S.selected) return;
+  const id = S.selected;
+  try{
+    const ov = await job("/api/load", {case_id:id}, `Loading case ${id}`);
+    S.loaded = id; S.overview = ov; S.lastRun = null;
+    renderOverview(); setButtons();
+    $("#moduleOut").innerHTML = '<div class="card empty">Case loaded. Choose modules and press Run.</div>';
+    $("#campOut").innerHTML = ""; $("#campTotals").innerHTML = "";
+    $("#mapBox").innerHTML = "Press Draw to see the network."; $("#mapBox").className = "empty"; $("#mapMsg").innerHTML = "";
+    $("#sitesBox").innerHTML = sitesSvg(ov.sites, null, null, null); $("#sitesBox").className = "";
+  } catch(e){}
+}
+
+function renderOverview(){
+  const o = S.overview, c = o.case;
+  $("#caseBox").innerHTML = `<div class="msg good" style="margin-top:10px">Loaded <b>${c.case_id}</b> · tier ${c.tier} · scenario ${c.scenario}</div>`;
+  const sz = o.sizes;
+  const claims = o.claims ? Object.entries(o.claims).map(([k,v]) => `<tr><td>${esc(k)}</td><td class="num">${fmt(v)}</td></tr>`).join("") : "";
+  $("#overview").innerHTML = `
+    <h2>Case ${c.case_id} (tier ${c.tier}, scenario ${c.scenario})</h2>
+    <div class="grid g4">
+      ${[["locations",sz.locations],["roads",sz.roads],["crates",sz.crates],["truck capacity (kg)",c.capacity],["rescue windows",sz.windows],["alarms",sz.incidents],["radio symbols",sz["radio_log symbols"]],["relief sites",sz.sites]]
+        .map(([k,v]) => `<div class="stat"><b>${fmt(v)}</b><span>${k}</span></div>`).join("")}
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div><table><tr><th>Item</th><th class="num">Value</th></tr>
+        <tr><td>Targets</td><td class="num">${o.targets.join(", ")}</td></tr>
+        <tr><td>Closure waves</td><td class="num">${Object.keys(o.waves).length} (${Object.values(o.waves).map(w=>w.length).join(", ")} roads)</td></tr>
+        <tr><td>Edit bound</td><td class="num">${fmt(c.edit_bound)}</td></tr>
+        <tr><td>Sensor graph</td><td class="num">${fmt(c.sensor_nodes)} nodes, k = ${fmt(c.sensor_k)}</td></tr>
+        <tr><td>Safety switches / rules</td><td class="num">${fmt(c.safety_vars)} / ${fmt(sz.safety_rules)}</td></tr>
+        <tr><td>Ration target</td><td class="num">${fmt(c.rations_target)}</td></tr>
+        <tr><td>Source group / case</td><td class="num">${o.provenance ? esc(o.provenance.group_no + " / " + o.provenance.orig_case_id) : "–"}</td></tr>
+      </table></div>
+      <div>${claims ? `<table><tr><th>Certified claim (tier S)</th><th class="num">Value</th></tr>${claims}</table>` : '<div class="msg info">Only tier S cases carry certified optimal values; for this tier the engine checks its answers against invariants and the baselines.</div>'}</div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------- charts
+function bars(title, groups, unit){
+  // groups: [{label, primary, baseline, pName, bName}]
+  const W = 520, H = 210, B = 40, T = 26;
+  const max = Math.max(1, ...groups.flatMap(g => [g.primary||0, g.baseline||0]));
+  const L = Math.max(52, 30 + 6.2 * Math.round(max).toLocaleString().length);
+  const gw = (W - L - 10) / groups.length, bw = Math.min(groups.length === 1 ? 70 : 34, gw / 3);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}"><text x="${L}" y="16" font-size="13" font-weight="600">${esc(title)}</text>`;
+  for (let k = 0; k <= 4; k++){ const y = T + (H-T-B) * (1 - k/4); s += `<line x1="${L}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eef1f4"/><text x="${L-6}" y="${y+4}" font-size="10.5" text-anchor="end" fill="#5b6878">${Math.round(max*k/4).toLocaleString()}</text>`; }
+  groups.forEach((g, i) => {
+    const x0 = L + i*gw + gw/2 - bw - 2;
+    [[g.primary,"var(--primary)"],[g.baseline,"var(--baseline)"]].forEach(([v,c], j) => {
+      if (v === null || v === undefined) return;
+      const h = (H-T-B) * v / max, x = x0 + j*(bw+4), y = H - B - h;
+      s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${c}" rx="2"><title>${v.toLocaleString()} ${unit||""}</title></rect>`;
+    });
+    s += `<text x="${L + i*gw + gw/2}" y="${H-B+15}" font-size="11" text-anchor="middle">${esc(g.label)}</text>`;
+  });
+  s += `<text x="12" y="${(H-B+T)/2}" font-size="11" fill="#5b6878" transform="rotate(-90 12 ${(H-B+T)/2})" text-anchor="middle">${esc(unit||"")}</text>`;
+  return s + "</svg>";
+}
+function legend(p, b){ return `<div class="legend"><span><i style="background:var(--primary)"></i>${esc(p)}</span><span><i style="background:var(--baseline)"></i>${esc(b)}</span></div>`; }
+function cmpTable(rows, cols){
+  return `<table><tr>${cols.map(c => `<th class="${c[2]||""}">${c[0]}</th>`).join("")}</tr>${rows.map(r => `<tr>${cols.map(c => `<td class="${c[2]||""}">${typeof c[1]==="function"?c[1](r):fmt(r[c[1]])}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+
+// ---------------------------------------------------------------- modules
+$("#allBtn").onclick = () => $$("#modsel input").forEach(i => i.checked = true);
+$("#noneBtn").onclick = () => $$("#modsel input").forEach(i => i.checked = false);
+$("#runBtn").onclick = runModules;
+async function runModules(){
+  const modules = $$("#modsel input:checked").map(i => i.value);
+  if (!modules.length){ status("Select at least one module first.", "err"); return; }
+  try{
+    const out = await job("/api/run", {case_id:S.loaded, modules, day:+$("#daySel").value}, `Running ${modules.join(", ")} on day ${$("#daySel").value}`);
+    S.lastRun = out; renderModules(out);
+    if (out.results.H?.ok || out.results.I?.ok) $("#sitesBox").innerHTML = sitesSvg(S.overview.sites, out.results.H?.tour, out.results.I?.pair, out.results.H?.tour?.nn_order);
+  } catch(e){}
+}
+function card(key, title, r, inner){
+  if (!r.ok) return `<div class="card"><h2>${key} · ${esc(title)}</h2><div class="msg bad">This module could not finish: ${esc(r.error)}</div></div>`;
+  return `<div class="card"><h2>${key} · ${esc(title)} <span class="hint" style="float:right;text-transform:none">${r.seconds}s</span></h2>${msgs(r.messages)}${inner}</div>`;
+}
+function renderModules(out){
+  const R = out.results, M = S.info.modules, w = out.world;
+  let html = `<div class="msg info">Day ${out.day} (${esc(out.event)}): destination ${w.destination}; ${w.closed_roads.length} roads closed${w.wave!==null?` (wave ${w.wave})`:""}; ${w.unavailable_windows} windows unavailable${w.added_alarm?`; added alarm ${w.added_alarm.alarm_id} of priority ${w.added_alarm.priority}`:""}.</div>`;
+  for (const k of Object.keys(R)){
+    const r = R[k]; let inner = "";
+    if (r.ok){
+      if (k === "A" && r.primary) inner = `<div class="grid g2"><div>${bars("Load value", [{label:"value", primary:r.primary.value, baseline:r.baseline.value}], "value")}${legend(r.primary.name, r.baseline.name)}</div><div>
+        ${cmpTable([r.primary, r.baseline], [["Algorithm","name"],["Value","value","num"],["Weight","weight","num"],["Crates","crates","num"],["ops","ops","num"]])}
+        <div class="msg ${r.gap>0?"warn":"good"}">${r.gap>0?`The greedy loses <b>${r.gap.toLocaleString()}</b> value units against the exact load.`:"The greedy matches the exact load on this input."} Capacity ${r.capacity} kg.</div></div></div>
+        <div class="scroll" style="margin-top:8px">${cmpTable(r.table, [["Crate","crate"],["Category","category"],["Weight","weight","num"],["Value","value","num"],["DP",x=>x.dp?'<span class="badge ok">loaded</span>':""],["Greedy",x=>x.greedy?'<span class="badge h">loaded</span>':""]])}</div>`;
+      if (k === "B") inner = `<div class="grid g4" style="margin-bottom:8px"><div class="stat"><b>${r.reachable}/${r.locations}</b><span>locations reachable</span></div><div class="stat"><b>${r.closed.length}</b><span>roads closed</span></div><div class="stat"><b>${fmt(r.ops.dijkstra)}</b><span>Dijkstra ops</span></div><div class="stat"><b>${fmt(r.ops.bfs)}</b><span>BFS ops</span></div></div>
+        ${cmpTable(r.targets, [["Target",x=>`${x.label} (${x.target})`],["Cheapest cost",x=>x.cost===null?'<span class="badge no">unreachable</span>':fmt(x.cost),"num"],["Roads",x=>x.cost===null?"–":x.road_nos.length,"num"],["Fewest-roads cost","fewest_cost","num"],["Fewest roads","fewest_roads","num"],["Cheapest path",x=>`<span class="mono">${x.path.slice(0,24).join(" → ")}${x.path.length>24?" …":""}</span>`]])}
+        <div class="hint">Cost of a step u→v is minutes(u,v) + penalty(v). See the map tab for a drawing.</div>`;
+      if (k === "C" && r.primary) inner = `<div class="grid g2"><div>${bars("Rescue window value", [{label:"total value of staffed windows", primary:r.primary.value, baseline:r.baseline.value}], "value")}${legend(r.primary.name, r.baseline.name)}</div><div>
+        ${cmpTable([r.primary, r.count_dp, r.baseline], [["Algorithm","name"],["Value","value","num"],["Windows","count","num"]])}<div class="hint">${r.available} windows available, ${r.unavailable} unavailable today ((window_id + day) divisible by 5).</div></div></div>${timeline(r.timeline)}`;
+      if (k === "D" && r.count) inner = `<div class="grid g2"><div>${bars("Priority-weighted waiting", r.rows.map(x => ({label:x.name, primary:x.name==="binary heap"?x.weighted_wait:null, baseline:x.name!=="binary heap"?x.weighted_wait:null})), "priority × ticks")}</div><div>
+        ${cmpTable(r.rows, [["Method","name"],["Weighted wait","weighted_wait","num"],["Max wait","max_wait","num"],["ops","ops","num"]])}
+        <div class="msg ${r.same_order?"good":"bad"}">${r.count.toLocaleString()} alarms, one released per tick. Heap and scan give ${r.same_order?"the same":"DIFFERENT"} release order.</div></div></div>
+        <div class="scroll" style="margin-top:8px">${cmpTable(r.first, [["Tick","release_tick","num"],["Alarm","alarm","num"],["Priority","priority","num"],["Arrived","arrived","num"],["Waited",x=>x.release_tick-x.arrived,"num"]])}</div>`;
+      if (k === "E") inner = `<h3 style="font-size:14px;margin:4px 0">Phrase search in ${r.symbols.toLocaleString()} symbols</h3>${cmpTable(r.patterns, [["#","pattern_no"],["Pattern",x=>`<span class="mono">${esc(x.pattern)}</span>`],["Declared","declared","num"],["Found (KMP)","found","num"],["",x=>x.match?'<span class="badge ok">match</span>':'<span class="badge no">differs</span>'],["KMP ops","kmp_ops","num"],["Naive ops","naive_ops","num"]])}
+        <div class="grid g2" style="margin-top:10px"><div><h3 style="font-size:14px;margin:4px 0">Report comparison</h3><div class="msg ${r.edit.distance<=r.edit.bound?"good":"warn"}">Edit distance <b>${r.edit.distance}</b> (bound ${r.edit.bound}).</div><div class="scroll" style="max-height:200px">${cmpTable(r.edit.script, [["Edit",x=>esc(x[0])],["Position in A",x=>fmt(x[1]),"num"],["From",x=>`<span class="mono">${esc(x[2])}</span>`],["To",x=>`<span class="mono">${esc(x[3])}</span>`]])}</div></div>
+        <div><h3 style="font-size:14px;margin:4px 0">Compact code</h3>${bars("Bits to send the log", [{label:"total bits", primary:r.code.huffman_bits, baseline:r.code.fixed_bits}], "bits")}${legend("Huffman (prefix-free)", "fixed-length")}<div class="scroll" style="max-height:160px">${cmpTable(r.code.table, [["Symbol",x=>`<span class="mono">${esc(JSON.stringify(x.symbol))}</span>`],["Count","count","num"],["Code",x=>`<span class="mono">${x.code}</span>`]])}</div></div></div>`;
+      if (k === "F") inner = `${cmpTable([r.primary, r.baseline], [["Algorithm","name"],["Cable cost","cost","num"],["Roads","roads","num"],["ops","ops","num"]])}<div class="hint">Covers the ${r.reachable} locations reachable from the HQ on open roads. Tick “cable layout” on the map tab to draw it.</div>`;
+      if (k === "G") inner = `<div class="grid g2"><div><h3 style="font-size:14px;margin:4px 0">Matrix chain (${r.chain.matrices} matrices)</h3><div class="stat"><b>${fmt(r.chain.cost)}</b><span>fewest scalar multiplications</span></div><div class="mono" style="margin-top:6px;max-height:140px;overflow:auto">${esc(r.chain.order)}</div></div>
+        <div><h3 style="font-size:14px;margin:4px 0">Drum of length ${r.drum.length}</h3><div class="stat"><b>${fmt(r.drum.revenue)}</b><span>best total price${r.claims.drum_opt!=null?` · certified ${r.claims.drum_opt}`:""}</span></div><div class="hint">Cut into pieces: ${r.drum.cuts.join(" + ")}</div></div></div>`;
+      if (k === "H") inner = `<div class="grid g2">
+        <div class="stat"><b>${fmt(r.tour.length)}</b><span>tour length · ${esc(r.tour.method)} ${r.tour.optimal?'<span class="badge ok">optimal</span>':'<span class="badge h">heuristic</span>'} · nearest neighbour ${fmt(r.tour.nn_length)}${r.tour.claim!=null?` · certified ${r.tour.claim}`:""}</span></div>
+        <div class="stat"><b>${r.cover.size===null?"none":fmt(r.cover.size)}</b><span>sensor cover (k = ${r.cover.k}) · ${esc(r.cover.method)} · greedy ${r.cover.greedy_size}${r.cover.claim!=null?` · certified min ${r.cover.claim}`:""}</span></div>
+        <div class="stat"><b>${r.safety.satisfiable?"satisfiable":"unsatisfiable"}</b><span>${r.safety.switches} switches, ${r.safety.rules} rules · DPLL ops ${fmt(r.safety.ops)}</span>${r.safety.assignment?`<div class="mono">${r.safety.assignment}</div>`:""}</div>
+        <div class="stat"><b>${r.rations.feasible?"exact hit":"no exact sum"}</b><span>target ${r.rations.target} · ${r.rations.items.length} items · greedy ${r.rations.greedy_feasible?"also hits":"reaches "+r.rations.greedy_total}</span></div></div>
+        <div class="hint">The site plot on the map tab shows the tour.</div>`;
+      if (k === "I") inner = `<div class="grid g2"><div class="stat"><b>${r.pair.site_nos.length?`sites ${r.pair.site_nos.join(" & ")}`:"–"}</b><span>closest pair · squared distance ${fmt(r.pair.squared_distance)} · ops ${fmt(r.pair.ops)}</span></div>
+        <div class="stat">${r.product?`<b>${r.product.product_digits.toLocaleString()} digits</b><span>${r.product.digits.join(" × ")} digit numbers · Karatsuba ops ${fmt(r.product.karatsuba_ops)}${r.product.grade_school_ops?` · grade-school ops ${fmt(r.product.grade_school_ops)}`:""}</span><div class="mono">${r.product.head}…${r.product.tail}</div>`:"<b>–</b>"}</div></div>`;
+    }
+    html += card(k, M[k], r, inner);
+  }
+  $("#moduleOut").innerHTML = html;
+}
+function timeline(rows){
+  if (!rows || !rows.length) return "";
+  const lo = Math.min(...rows.map(r=>r.start)), hi = Math.max(...rows.map(r=>r.finish)), W = 900, rowH = 9;
+  const lanes = []; const placed = rows.map(r => { let l = lanes.findIndex(end => end <= r.start); if (l < 0){ l = lanes.length; lanes.push(0);} lanes[l] = r.finish; return {...r, lane:l}; });
+  const H = 30 + lanes.length * (rowH+3), x = t => 10 + (W-20) * (t-lo) / Math.max(1, hi-lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%"><text x="10" y="14" font-size="12" font-weight="600">Window timeline (first ${rows.length}): blue = chosen by DP, orange outline = chosen by greedy</text>`;
+  for (const r of placed){ const y = 22 + r.lane*(rowH+3);
+    s += `<rect x="${x(r.start)}" y="${y}" width="${Math.max(2,x(r.finish)-x(r.start))}" height="${rowH}" rx="2" fill="${r.dp?"var(--primary)":"#d5dce4"}" stroke="${r.greedy?"var(--baseline)":"none"}" stroke-width="2"><title>window ${r.id}: ${r.start}–${r.finish}, value ${r.value}</title></rect>`; }
+  return s + "</svg>";
+}
+
+// ---------------------------------------------------------------- map
+function layout(nodes, edges){
+  // deterministic force-directed layout (Fruchterman-Reingold), cached per case
+  const n = nodes.length, pos = nodes.map((_, i) => ({x: Math.cos(2*Math.PI*i/n)*(0.3+0.7*((i*7919)%97)/97), y: Math.sin(2*Math.PI*i/n)*(0.3+0.7*((i*104729)%89)/89)}));
+  const k = Math.sqrt(4 / n), iters = n > 300 ? 120 : 250;
+  for (let it = 0; it < iters; it++){
+    const disp = pos.map(() => ({x:0, y:0})), t = 0.1 * (1 - it/iters) + 0.005;
+    for (let i = 0; i < n; i++) for (let j = i+1; j < n; j++){
+      let dx = pos[i].x-pos[j].x, dy = pos[i].y-pos[j].y, d = Math.hypot(dx,dy) || 1e-4, f = k*k/d;
+      dx/=d; dy/=d; disp[i].x+=dx*f; disp[i].y+=dy*f; disp[j].x-=dx*f; disp[j].y-=dy*f;
+    }
+    for (const e of edges){ let dx = pos[e.u].x-pos[e.v].x, dy = pos[e.u].y-pos[e.v].y, d = Math.hypot(dx,dy)||1e-4, f = d*d/k; dx/=d; dy/=d;
+      disp[e.u].x-=dx*f; disp[e.u].y-=dy*f; disp[e.v].x+=dx*f; disp[e.v].y+=dy*f; }
+    for (let i = 0; i < n; i++){ const d = Math.hypot(disp[i].x, disp[i].y) || 1e-4; pos[i].x += disp[i].x/d*Math.min(d,t); pos[i].y += disp[i].y/d*Math.min(d,t); }
+  }
+  return pos;
+}
+let layoutCache = {};
+$("#mapBtn").onclick = drawMap;
+async function drawMap(){
+  const ov = S.overview;
+  if (!ov.network){ $("#mapBox").className = "empty"; $("#mapBox").innerHTML = `This case has ${ov.sizes.locations.toLocaleString()} locations; the map is drawn for up to ${ov.map_limit}. Use the Run modules tab for the route table.`; return; }
+  const day = +$("#mapDay").value, ti = +$("#mapTarget").value;
+  let out;
+  try{ out = await job("/api/run", {case_id:S.loaded, modules:["B","F"], day}, `Routing day ${day}`); } catch(e){ return; }
+  const B = out.results.B, F = out.results.F;
+  if (!B.ok){ $("#mapMsg").innerHTML = msgs([B.error], "bad"); return; }
+  const net = ov.network;
+  const pos = layoutCache[S.loaded] || (layoutCache[S.loaded] = layout(net.nodes, net.edges));
+  const W = 900, H = 560, pad = 30;
+  const xs = pos.map(p=>p.x), ys = pos.map(p=>p.y), minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const X = x => pad + (W-2*pad)*(x-minx)/Math.max(1e-9,maxx-minx), Y = y => pad + (H-2*pad)*(y-miny)/Math.max(1e-9,maxy-miny);
+  const closed = new Set(B.closed), target = B.targets[ti], route = new Set(target.road_nos), bfs = new Set($("#showBfs").checked ? target.fewest_road_nos : []);
+  const cable = new Set($("#showCable").checked && F.ok ? F.road_nos : []), unreach = new Set(B.unreachable), targets = new Set(B.targets.map(t=>t.target));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#fbfcfd;border:1px solid var(--line);border-radius:8px">`;
+  for (const e of net.edges){
+    let col = "#cfd6de", w = 1, dash = "";
+    if (cable.has(e.road_no)){ col = "#1b7a3a"; w = 2.2; }
+    if (bfs.has(e.road_no)){ col = "#9b59b6"; w = 3.5; dash = "6 4"; }
+    if (route.has(e.road_no)){ col = "var(--primary)"; w = 4; dash = ""; }
+    if (closed.has(e.road_no)){ col = "#b3261e"; w = 1.6; dash = "3 3"; }
+    s += `<line x1="${X(pos[e.u].x)}" y1="${Y(pos[e.u].y)}" x2="${X(pos[e.v].x)}" y2="${Y(pos[e.v].y)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"><title>road ${e.road_no}: ${e.u}–${e.v}, ${e.minutes} min, cable ${e.cable}${closed.has(e.road_no)?" (closed)":""}</title></line>`;
+  }
+  const big = net.nodes.length <= 120;
+  for (const nd of net.nodes){
+    const p = pos[nd.id], hq = nd.id === 0, tg = targets.has(nd.id);
+    const r = hq ? 9 : tg ? 7.5 : big ? 4.5 : 3, fill = hq ? "#0f2a3d" : tg ? "#d9822b" : unreach.has(nd.id) ? "#c9d1da" : "#6b7c8f";
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1"><title>location ${nd.id} (${esc(nd.type)}), penalty ${nd.penalty}</title></circle>`;
+    if (hq || tg || big) s += `<text x="${X(p.x)+r+2}" y="${Y(p.y)-r}" font-size="${hq||tg?12:9.5}" font-weight="${hq||tg?700:400}" fill="#334155">${hq?"HQ":nd.id}</text>`;
+  }
+  $("#mapBox").className = ""; $("#mapBox").innerHTML = s + "</svg>";
+  const info = target.cost === null ? [`Day ${day}: ${target.label} (location ${target.target}) is unreachable from the HQ. The trip would be skipped.`] : [];
+  $("#mapMsg").innerHTML = msgs([...info], "warn") + `<div class="msg info">Day ${day} (${esc(out.event)}): ${B.closed.length} roads closed, ${B.reachable}/${B.locations} locations reachable. Route to ${target.label}: cost ${fmt(target.cost)} over ${target.cost===null?"–":target.road_nos.length} roads; fewest-roads route costs ${fmt(target.fewest_cost)} over ${fmt(target.fewest_roads)} roads.${F.ok?` Cable: ${F.primary.cost.toLocaleString()} over ${F.primary.roads} roads.`:""}</div>`;
+}
+function sitesSvg(sites, tour, pair, nnOrder){
+  if (!sites || sites.length < 1) return '<div class="empty">This case has no sites.</div>';
+  const W = 900, H = 420, pad = 26, xs = sites.map(s=>s.x), ys = sites.map(s=>s.y);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const X = x => pad + (W-2*pad)*(x-minx)/Math.max(1,maxx-minx), Y = y => H - pad - (H-2*pad)*(y-miny)/Math.max(1,maxy-miny);
+  const by = Object.fromEntries(sites.map(s => [s.site_no, s]));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#fbfcfd;border:1px solid var(--line);border-radius:8px">`;
+  const path = (order, col, dash, w) => { if (!order || order.length < 2) return ""; const pts = [...order, order[0]].filter(i => by[i]).map(i => `${X(by[i].x)},${Y(by[i].y)}`).join(" "); return `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}" opacity=".9"/>`; };
+  if (nnOrder && sites.length <= 400) s += path(nnOrder, "var(--baseline)", "5 4", 1.4);
+  if (tour && sites.length <= 400) s += path(tour.order, "var(--primary)", "", 2);
+  for (const p of sites) s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${sites.length>500?2:3.5}" fill="${p.site_no===0?"#0f2a3d":"#6b7c8f"}"><title>site ${p.site_no} (${p.x}, ${p.y})</title></circle>`;
+  if (pair && pair.site_nos && pair.site_nos.length === 2){ const [a,b] = pair.site_nos.map(i => by[i]); if (a && b) s += `<circle cx="${X(a.x)}" cy="${Y(a.y)}" r="9" fill="none" stroke="#b3261e" stroke-width="2.5"/><circle cx="${X(b.x)}" cy="${Y(b.y)}" r="9" fill="none" stroke="#b3261e" stroke-width="2.5"/>`; }
+  s += "</svg>";
+  const lg = `<div class="legend"><span><i style="background:var(--primary)"></i>tour (module H)</span><span><i style="background:var(--baseline)"></i>nearest-neighbour baseline</span><span><i style="background:#b3261e"></i>closest pair (module I)</span><span><i style="background:#0f2a3d"></i>site 0 (start)</span></div>`;
+  return lg + s + (sites.length > 400 && tour ? '<div class="hint">Tours are drawn for up to 400 sites.</div>' : "");
+}
+
+// ---------------------------------------------------------------- campaign
+$("#campBtn").onclick = playCampaign;
+async function playCampaign(){
+  let c; try{ c = await job("/api/campaign", {case_id:S.loaded}, `Playing seven days on ${S.loaded}`); } catch(e){ return; }
+  const t = c.totals;
+  $("#campTotals").innerHTML = `<div class="grid g4">
+    <div class="stat"><b>${t.trips_made} / 7</b><span>trips made (${t.trips_skipped} skipped)</span></div>
+    <div class="stat"><b>${t.value_delivered.toLocaleString()}</b><span>value delivered · greedy ${t.baseline_value_delivered.toLocaleString()}</span></div>
+    <div class="stat"><b>${t.route_cost.toLocaleString()}</b><span>route cost · fewest-roads ${t.baseline_route_cost.toLocaleString()}</span></div>
+    <div class="stat"><b>${t.window_value.toLocaleString()}</b><span>window value · greedy ${t.baseline_window_value.toLocaleString()}</span></div></div>
+    <div class="msg good" style="margin-top:8px">Every day passed its invariant checks (routes on open roads, loads within capacity, compatible windows, one alarm per tick, cable spans every reachable location).</div>`;
+  const D = c.days, lab = D.map(d => "D" + d.day);
+  const ch = (title, f, unit) => bars(title, D.map((d,i) => ({label:lab[i], ...f(d)})), unit);
+  let html = `<div class="card"><div class="grid g2">
+    <div>${ch("Value loaded per day", d => ({primary:d.loading?.value ?? null, baseline:d.loading?.baseline_value ?? null}), "value")}${legend("knapsack DP","value/weight greedy")}</div>
+    <div>${ch("Trip cost per day", d => ({primary:d.route.trip_cost, baseline:d.route.baseline_fewest_roads_trip_cost}), "minutes + penalties")}${legend("Dijkstra","fewest roads (BFS)")}</div>
+    <div>${ch("Rescue window value per day", d => ({primary:d.windows.best_value, baseline:d.windows.baseline_greedy_value}), "value")}${legend("interval DP","earliest-finish greedy")}</div>
+    <div>${ch("Priority-weighted alarm wait", d => ({primary:d.alarms.priority_weighted_wait, baseline:d.alarms.fifo_priority_weighted_wait}), "priority × ticks")}${legend("priority heap","FIFO")}</div></div></div>`;
+  html += `<div class="grid g3">` + D.map(d => {
+    const skip = d.outcome !== "trip made", i = d.input;
+    return `<div class="day ${skip?"skip":""}"><h3>Day ${d.day} · ${esc(d.event)} ${skip?'<span class="badge no">trip skipped</span>':'<span class="badge ok">trip made</span>'}</h3>
+      <div class="ev">to location ${i.destination}; ${i.closed_roads} roads closed${i.closed_wave!==null?` (wave ${i.closed_wave})`:""}${i.minutes_x1_5?"; minutes ×1.5":""}${i.penalties_doubled?"; penalties doubled":""}${Object.keys(i.value_multipliers||{}).length?"; values "+Object.entries(i.value_multipliers).map(([k,v])=>`cat ${k} ×${v}`).join(", "):""}</div>
+      <div class="kv">
+        <span>Outcome</span><span>${esc(d.outcome)}</span>
+        <span>Route</span><span>${d.route.trip_cost===null?"–":`${d.route.trip_cost} (fewest roads ${d.route.baseline_fewest_roads_trip_cost})`}</span>
+        <span>Load</span><span>${d.loading?`${d.loading.value.toLocaleString()} in ${d.loading.crates} crates (greedy ${d.loading.baseline_value.toLocaleString()})`:"no loading"}</span>
+        <span>Windows</span><span>${d.windows.best_value} value, ${d.windows.best_value_count} windows (greedy ${d.windows.baseline_greedy_value})</span>
+        <span>Alarms</span><span>${d.alarms.count.toLocaleString()} released, weighted wait ${d.alarms.priority_weighted_wait.toLocaleString()}</span>
+        <span>Cable</span><span>${d.cable.cost.toLocaleString()} over ${d.cable.reachable} locations</span>
+      </div>
+      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">constraints checked (${d.constraints_checked.length})</summary><ul style="margin:4px 0 0 16px;padding:0;font-size:12.5px">${d.constraints_checked.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>`;
+  }).join("") + `</div>`;
+  $("#campOut").innerHTML = html;
+}
+
+// ---------------------------------------------------------------- experiments
+let EXP = null;
+async function loadExperiments(){
+  try{ EXP = await api("/api/results"); } catch(e){ return; }
+  if (!EXP.results.length){ $("#expNote").textContent = "No results yet: run python run_all.py (or python -m src.experiments)."; return; }
+  const names = [...new Set(EXP.results.map(r => r.experiment))];
+  $("#expSel").innerHTML = names.map(n => `<option>${esc(n)}</option>`).join("");
+  $("#expSel").onchange = showExperiment; showExperiment();
+  $("#fitTable").innerHTML = EXP.fits.length ? cmpTable(EXP.fits, Object.keys(EXP.fits[0]).map(k => [esc(k), k, /^(slope|base|r2|ci|pred|rel|measured|predicted)/i.test(k)?"num":""])) : '<div class="empty">fits.csv not found.</div>';
+}
+function showExperiment(){
+  const name = $("#expSel").value, rows = EXP.results.filter(r => r.experiment === name);
+  const plot = EXP.plots.find(p => p.replace(/\.svg$/, "") === name);
+  $("#expPlot").innerHTML = plot ? `<img src="/plots/${plot}" style="width:100%;border:1px solid var(--line);border-radius:8px" alt="plot of ${esc(name)}">` : '<div class="empty">No plot for this experiment.</div>';
+  $("#expTable").innerHTML = `<div class="scroll" style="max-height:420px">${cmpTable(rows, [["Algorithm","algorithm"],["Size","size","num"],["Median s",x=>x.time_s===""?"–":(+x.time_s).toPrecision(3),"num"],["IQR s",x=>x.time_iqr_s===""?"–":(+x.time_iqr_s).toPrecision(2),"num"],["ops","ops","num"],["Memory B","mem_bytes","num"],["Status",x=>x.status==="OK"?'<span class="badge ok">OK</span>':`<span class="badge no">${esc(x.status)}</span>`]])}</div>`;
+  $("#expNote").textContent = `${rows.length} runs. Module ${rows[0]?.module ?? ""}.`;
+}
+
+// ---------------------------------------------------------------- tabs
+$$("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(name){
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
+  $$("section[data-panel]").forEach(p => p.hidden = p.dataset.panel !== name);
+}
+// Deep links, e.g. /?case=2-47&tab=campaign or /?case=1-25&tab=map&day=2&target=1&cable=1
+// or /?case=2-47&tab=modules&modules=A,B,C&day=1. Used for demos and the report screenshots.
+async function deepLink(){
+  const q = new URLSearchParams(location.search), id = q.get("case");
+  if (!id){ document.body.dataset.ready = "1"; return; }
+  const row = await api("/api/cases").then(d => d.cases.find(r => r.case_id === id)).catch(() => null);
+  if (!row){ status(`Case '${esc(id)}' is not in the dataset.`, "err"); $("#search").value = id; document.body.dataset.ready = "1"; return; }
+  await chooseTier(row.tier, id);
+  const tab = q.get("tab") || "overview", day = q.get("day");
+  showTab(tab);
+  if (S.loaded && tab === "modules"){
+    if (q.get("modules")) $$("#modsel input").forEach(i => i.checked = q.get("modules").split(",").includes(i.value));
+    if (day) $("#daySel").value = day;
+    dayNote();
+    await runModules();
+  } else if (S.loaded && tab === "map"){
+    if (day) $("#mapDay").value = day;
+    if (q.get("target")) $("#mapTarget").value = q.get("target");
+    $("#showCable").checked = q.get("cable") === "1";
+    await drawMap();
+  } else if (S.loaded && tab === "campaign") await playCampaign();
+  else if (tab === "experiments" && q.get("exp") && EXP){ $("#expSel").value = q.get("exp"); showExperiment(); }
+  document.body.dataset.ready = "1";
+}
+start().then(deepLink);
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+module,experiment,algorithm,fit,points,quantity,measured,ci95_low,ci95_high,r2,predicted,relative_error
+A,cargo_load,knapsack_dp,log-log (log2 time vs log2 n),5,slope,2.0308,1.8813,2.1803,0.9984,2.0,0.0154
+A,cargo_load,ratio_greedy,log-log (log2 time vs log2 n),5,slope,1.1215,1.0482,1.1949,0.9987,1.1,0.0196
+B,route_planning,bfs_fewest_roads,log-log (log2 time vs log2 n),5,slope,1.0367,0.8724,1.2011,0.9926,1.1,0.0575
+B,route_planning,dijkstra_binary_heap,log-log (log2 time vs log2 n),5,slope,1.1434,1.1296,1.1571,1.0,1.1,0.0394
+C,rescue_windows,earliest_finish_greedy,log-log (log2 time vs log2 n),5,slope,1.1093,1.056,1.1625,0.9993,1.1,0.0084
+C,rescue_windows,weighted_interval_dp,log-log (log2 time vs log2 n),5,slope,1.1165,1.096,1.1369,0.9999,1.1,0.015
+D,alarm_queue,binary_heap,log-log (log2 time vs log2 n),5,slope,1.1658,1.1411,1.1905,0.9999,1.1,0.0598
+D,alarm_queue,linear_scan,log-log (log2 time vs log2 n),5,slope,1.9317,1.8709,1.9925,0.9997,2.0,0.0342
+E,compact_code,fixed_length,log-log (log2 time vs log2 n),5,slope,0.9875,0.8057,1.1692,0.9901,1.0,0.0125
+E,compact_code,huffman,log-log (log2 time vs log2 n),5,slope,0.9751,0.9244,1.0258,0.9992,1.0,0.0249
+E,phrase_search,kmp,log-log (log2 time vs log2 n),5,slope,0.8507,0.6747,1.0268,0.9875,1.0,0.1493
+E,phrase_search,naive_scan,log-log (log2 time vs log2 n),5,slope,0.6792,0.274,1.0843,0.9046,1.0,0.3208
+E,report_compare,edit_dp_full_table_script,log-log (log2 time vs log2 n),5,slope,2.0652,1.9568,2.1737,0.9992,2.0,0.0326
+E,report_compare,edit_dp_two_rows,log-log (log2 time vs log2 n),5,slope,2.0642,1.9863,2.1421,0.9996,2.0,0.0321
+F,cable_layout,kruskal_union_find,log-log (log2 time vs log2 n),5,slope,1.1131,1.0898,1.1363,0.9999,1.1,0.0119
+F,cable_layout,prim_binary_heap,log-log (log2 time vs log2 n),5,slope,1.1519,1.1287,1.1752,0.9999,1.1,0.0472
+G,drum_cut,rod_cut_dp,log-log (log2 time vs log2 n),5,slope,2.0299,1.9692,2.0906,0.9997,2.0,0.015
+G,drum_cut_small,plain_recursion,semi-log (log2 time vs n),5,base,1.9508,1.8569,2.0494,0.9984,2.0,0.0246
+G,drum_cut_small,rod_cut_dp,semi-log (log2 time vs n),5,base,1.1514,1.1142,1.1898,0.9842,,
+G,matrix_chain,matrix_chain_dp,log-log (log2 time vs log2 n),5,slope,2.8622,2.712,3.0123,0.9992,3.0,0.0459
+G,matrix_chain_small,matrix_chain_dp,semi-log (log2 time vs n),5,base,1.2757,1.2019,1.354,0.9826,,
+G,matrix_chain_small,plain_recursion,semi-log (log2 time vs n),5,base,2.9821,2.9204,3.0451,0.9999,3.0,0.006
+H,rations,descending_value_greedy,log-log (log2 time vs log2 n),5,slope,1.1845,1.1419,1.227,0.9996,1.1,0.0768
+H,rations,subset_sum_dp,log-log (log2 time vs log2 n),5,slope,3.0284,1.3718,4.6851,0.9186,2.0,0.5142
+H,safety_rules,brute_force,semi-log (log2 time vs n),3,base,1.9853,1.9019,2.0723,1.0,2.0,0.0074
+H,safety_rules,dpll,semi-log (log2 time vs n),5,base,1.0818,1.0747,1.089,0.9979,,
+H,sensor_cover,bounded_search_tree,semi-log (log2 time vs n),5,base,1.0509,1.0287,1.0736,0.9481,1.05,0.0009
+H,sensor_cover,max_degree_greedy,semi-log (log2 time vs n),5,base,1.022,1.0062,1.038,0.8681,,
+H,tour,held_karp,semi-log (log2 time vs n),5,base,2.3545,2.2728,2.4391,0.9995,2.4,0.019
+H,tour,nearest_neighbor,semi-log (log2 time vs n),5,base,1.1745,1.141,1.2089,0.9905,,
+I,closest_sites,all_pairs,log-log (log2 time vs log2 n),5,slope,2.0264,1.9478,2.1051,0.9996,2.0,0.0132
+I,closest_sites,divide_and_conquer,log-log (log2 time vs log2 n),5,slope,1.1389,1.0784,1.1994,0.9992,1.15,0.0096
+I,long_multiplication,grade_school,log-log (log2 time vs log2 n),5,slope,2.0537,1.9677,2.1398,0.9995,2.0,0.0269
+I,long_multiplication,karatsuba,log-log (log2 time vs log2 n),5,slope,1.6437,1.58,1.7075,0.9996,1.58,0.0403

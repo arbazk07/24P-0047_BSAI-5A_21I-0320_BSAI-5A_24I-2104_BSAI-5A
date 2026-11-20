@@ -125,4 +125,3 @@ def check_global_variety(cases):
         errors.append(f"Only {route_cases} Tier S cases have an expensive fewest-road route")
 
     return errors
-

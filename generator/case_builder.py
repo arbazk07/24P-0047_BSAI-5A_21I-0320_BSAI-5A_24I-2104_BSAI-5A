@@ -267,4 +267,3 @@ def build_case(case_no, group_seed=GROUP_NUMBER):
         )
         
     return case_data
-
