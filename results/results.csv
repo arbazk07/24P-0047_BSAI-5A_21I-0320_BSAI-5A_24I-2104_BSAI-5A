@@ -1,0 +1,193 @@
+case_id,tier,module,algorithm,run,elapsed_ms,peak_kib,objective,baseline_objective,exact,notes
+19-00,S,cargo,knapsack_dp,1,1.205300,1.438,150,,True,
+19-00,S,cargo,knapsack_dp,2,0.128400,1.406,150,,True,
+19-00,S,cargo,knapsack_dp,3,0.145100,1.406,150,,True,
+19-00,S,cargo,value_per_weight_greedy,1,0.299700,1.219,150,150,False,
+19-00,S,cargo,value_per_weight_greedy,2,0.025900,1.078,150,150,False,
+19-00,S,cargo,value_per_weight_greedy,3,0.022400,1.031,150,150,False,
+19-00,S,routing,dijkstra,1,0.213800,3.477,,,True,minimum travel time
+19-00,S,routing,dijkstra,2,0.167900,3.422,,,True,minimum travel time
+19-00,S,routing,dijkstra,3,0.164100,3.422,,,True,minimum travel time
+19-00,S,routing,bfs_fewest_roads,1,0.143400,4.164,,,False,minimum road count
+19-00,S,routing,bfs_fewest_roads,2,0.130100,4.164,,,False,minimum road count
+19-00,S,routing,bfs_fewest_roads,3,0.218800,4.164,,,False,minimum road count
+19-00,S,windows,weighted_interval_dp,1,0.047800,1.758,404,,True,
+19-00,S,windows,weighted_interval_dp,2,0.037800,1.758,404,,True,
+19-00,S,windows,weighted_interval_dp,3,0.034700,1.758,404,,True,
+19-00,S,windows,earliest_finish_greedy,1,0.010200,0.289,8,404,False,"maximizes count, not value"
+19-00,S,windows,earliest_finish_greedy,2,0.007300,0.289,8,404,False,"maximizes count, not value"
+19-00,S,windows,earliest_finish_greedy,3,0.006200,0.289,8,404,False,"maximizes count, not value"
+19-00,S,radio,kmp,1,0.047800,0.195,2,,True,
+19-00,S,radio,kmp,2,0.040100,0.195,2,,True,
+19-00,S,radio,kmp,3,0.037900,0.195,2,,True,
+19-00,S,radio,edit_distance_dp,1,0.118900,0.695,1,,True,
+19-00,S,radio,edit_distance_dp,2,0.105100,0.695,1,,True,
+19-00,S,radio,edit_distance_dp,3,0.103800,0.695,1,,True,
+19-00,S,cable,kruskal,1,0.026400,0.852,510,,True,
+19-00,S,cable,kruskal,2,0.021700,0.852,510,,True,
+19-00,S,cable,kruskal,3,0.020100,0.852,510,,True,
+19-00,S,cable,prim,1,0.075800,2.203,510,510,True,
+19-00,S,cable,prim,2,0.058800,2.203,510,510,True,
+19-00,S,cable,prim,3,0.054600,2.203,510,510,True,
+19-00,S,pipeline,matrix_chain_dp,1,0.144800,1.977,20410,,True,
+19-00,S,pipeline,matrix_chain_dp,2,0.066000,1.383,20410,,True,
+19-00,S,pipeline,matrix_chain_dp,3,0.060100,1.383,20410,,True,
+19-00,S,drums,rod_cut_dp,1,0.115400,1.164,803,,True,
+19-00,S,drums,rod_cut_dp,2,0.097400,1.102,803,,True,
+19-00,S,drums,rod_cut_dp,3,0.093300,1.102,803,,True,
+19-00,S,tour,held_karp,1,0.099900,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-00,S,tour,held_karp,2,0.101800,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-00,S,tour,held_karp,3,0.083100,2.391,2670,,True,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-00,S,sensor_cover,exact_enumeration,1,0.309900,0.922,3,,True,exact for <=15 nodes; greedy otherwise
+19-00,S,sensor_cover,exact_enumeration,2,0.089200,0.922,3,,True,exact for <=15 nodes; greedy otherwise
+19-00,S,sensor_cover,exact_enumeration,3,0.084600,0.922,3,,True,exact for <=15 nodes; greedy otherwise
+19-00,S,rations,subset_sum_dp,1,0.581700,24.945,193,,True,
+19-00,S,rations,subset_sum_dp,2,0.537300,24.945,193,,True,
+19-00,S,rations,subset_sum_dp,3,0.547900,24.945,193,,True,
+19-00,S,rations,descending_value_greedy,1,0.011300,0.289,191,193,False,
+19-00,S,rations,descending_value_greedy,2,0.006800,0.289,191,193,False,
+19-00,S,rations,descending_value_greedy,3,0.005800,0.289,191,193,False,
+19-20,M,cargo,knapsack_dp,1,283.884600,68.812,7203,,True,
+19-20,M,cargo,knapsack_dp,2,283.124600,68.812,7203,,True,
+19-20,M,cargo,knapsack_dp,3,285.189400,68.812,7203,,True,
+19-20,M,cargo,value_per_weight_greedy,1,0.202900,16.695,7197,7203,False,
+19-20,M,cargo,value_per_weight_greedy,2,0.140500,15.758,7197,7203,False,
+19-20,M,cargo,value_per_weight_greedy,3,0.135200,15.734,7197,7203,False,
+19-20,M,routing,dijkstra,1,1.616000,61.844,,,True,minimum travel time
+19-20,M,routing,dijkstra,2,1.396800,48.227,,,True,minimum travel time
+19-20,M,routing,dijkstra,3,1.334300,33.914,,,True,minimum travel time
+19-20,M,routing,bfs_fewest_roads,1,1.098700,33.695,,,False,minimum road count
+19-20,M,routing,bfs_fewest_roads,2,1.290100,48.070,,,False,minimum road count
+19-20,M,routing,bfs_fewest_roads,3,1.060000,33.758,,,False,minimum road count
+19-20,M,windows,weighted_interval_dp,1,0.247500,7.727,100,,True,
+19-20,M,windows,weighted_interval_dp,2,0.204600,7.727,100,,True,
+19-20,M,windows,weighted_interval_dp,3,0.198900,7.727,100,,True,
+19-20,M,windows,earliest_finish_greedy,1,0.045800,2.914,1,100,False,"maximizes count, not value"
+19-20,M,windows,earliest_finish_greedy,2,0.043300,2.914,1,100,False,"maximizes count, not value"
+19-20,M,windows,earliest_finish_greedy,3,0.042300,2.914,1,100,False,"maximizes count, not value"
+19-20,M,radio,kmp,1,0.678100,0.227,8,,True,
+19-20,M,radio,kmp,2,0.663600,0.227,8,,True,
+19-20,M,radio,kmp,3,0.651700,0.227,8,,True,
+19-20,M,radio,edit_distance_dp,1,3.405900,2.633,1,,True,
+19-20,M,radio,edit_distance_dp,2,3.389300,2.633,1,,True,
+19-20,M,radio,edit_distance_dp,3,3.560600,2.633,1,,True,
+19-20,M,cable,kruskal,1,0.169500,5.070,2974,,True,
+19-20,M,cable,kruskal,2,0.221900,5.070,2974,,True,
+19-20,M,cable,kruskal,3,0.201100,5.070,2974,,True,
+19-20,M,cable,prim,1,0.665600,32.367,2974,2974,True,
+19-20,M,cable,prim,2,0.499600,25.961,2974,2974,True,
+19-20,M,cable,prim,3,0.504600,25.961,2974,2974,True,
+19-20,M,pipeline,matrix_chain_dp,1,22.920000,57.260,914018,,True,
+19-20,M,pipeline,matrix_chain_dp,2,23.856400,58.752,914018,,True,
+19-20,M,pipeline,matrix_chain_dp,3,26.039500,58.752,914018,,True,
+19-20,M,drums,rod_cut_dp,1,6.498600,18.594,6574,,True,
+19-20,M,drums,rod_cut_dp,2,7.698400,18.594,6574,,True,
+19-20,M,drums,rod_cut_dp,3,6.838300,18.594,6574,,True,
+19-20,M,tour,nearest_neighbor,1,0.172900,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-20,M,tour,nearest_neighbor,2,0.112600,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-20,M,tour,nearest_neighbor,3,0.109100,4.555,4312,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-20,M,sensor_cover,max_degree_greedy,1,0.207500,5.398,10,,False,exact for <=15 nodes; greedy otherwise
+19-20,M,sensor_cover,max_degree_greedy,2,0.198600,5.398,10,,False,exact for <=15 nodes; greedy otherwise
+19-20,M,sensor_cover,max_degree_greedy,3,0.186700,5.398,10,,False,exact for <=15 nodes; greedy otherwise
+19-20,M,rations,subset_sum_dp,1,8.827100,163.281,845,,True,
+19-20,M,rations,subset_sum_dp,2,10.174300,163.281,845,,True,
+19-20,M,rations,subset_sum_dp,3,8.968900,163.281,845,,True,
+19-20,M,rations,descending_value_greedy,1,0.024300,0.445,845,845,False,
+19-20,M,rations,descending_value_greedy,2,0.015000,0.445,845,845,False,
+19-20,M,rations,descending_value_greedy,3,0.013500,0.445,845,845,False,
+19-40,L,cargo,knapsack_dp,1,12533.744200,980.988,42818,,True,
+19-40,L,cargo,knapsack_dp,2,12124.976200,980.988,42818,,True,
+19-40,L,cargo,knapsack_dp,3,12278.024200,980.988,42818,,True,
+19-40,L,cargo,value_per_weight_greedy,1,1.124700,61.422,42818,42818,False,
+19-40,L,cargo,value_per_weight_greedy,2,1.121700,61.445,42818,42818,False,
+19-40,L,cargo,value_per_weight_greedy,3,1.372900,61.422,42818,42818,False,
+19-40,L,routing,dijkstra,1,102.516400,9228.148,,,True,minimum travel time
+19-40,L,routing,dijkstra,2,87.330700,9129.125,,,True,minimum travel time
+19-40,L,routing,dijkstra,3,89.674900,9111.781,,,True,minimum travel time
+19-40,L,routing,bfs_fewest_roads,1,86.324900,9112.375,,,False,minimum road count
+19-40,L,routing,bfs_fewest_roads,2,85.299700,9129.812,,,False,minimum road count
+19-40,L,routing,bfs_fewest_roads,3,88.812200,9112.438,,,False,minimum road count
+19-40,L,windows,weighted_interval_dp,1,12.844500,193.055,4827,,True,
+19-40,L,windows,weighted_interval_dp,2,12.358000,193.055,4827,,True,
+19-40,L,windows,weighted_interval_dp,3,12.653200,193.055,4827,,True,
+19-40,L,windows,earliest_finish_greedy,1,1.180000,98.148,73,4827,False,"maximizes count, not value"
+19-40,L,windows,earliest_finish_greedy,2,1.270800,98.148,73,4827,False,"maximizes count, not value"
+19-40,L,windows,earliest_finish_greedy,3,1.143800,98.148,73,4827,False,"maximizes count, not value"
+19-40,L,radio,kmp,1,2.859600,0.352,18,,True,
+19-40,L,radio,kmp,2,3.251000,0.352,18,,True,
+19-40,L,radio,kmp,3,2.899700,0.352,18,,True,
+19-40,L,radio,edit_distance_dp,1,9.448900,4.508,1,,True,
+19-40,L,radio,edit_distance_dp,2,10.043200,4.508,1,,True,
+19-40,L,radio,edit_distance_dp,3,9.752000,4.508,1,,True,
+19-40,L,cable,kruskal,1,1.810900,62.969,52936,,True,
+19-40,L,cable,kruskal,2,1.787500,62.969,52936,,True,
+19-40,L,cable,kruskal,3,1.781300,62.969,52936,,True,
+19-40,L,cable,prim,1,4.425100,182.383,52936,52936,True,
+19-40,L,cable,prim,2,4.659500,182.383,52936,52936,True,
+19-40,L,cable,prim,3,4.545200,182.383,52936,52936,True,
+19-40,L,pipeline,matrix_chain_dp,1,903.714100,699.790,845230,,True,
+19-40,L,pipeline,matrix_chain_dp,2,925.500800,699.696,845230,,True,
+19-40,L,pipeline,matrix_chain_dp,3,933.945700,699.696,845230,,True,
+19-40,L,drums,rod_cut_dp,1,190.010100,97.734,29015,,True,
+19-40,L,drums,rod_cut_dp,2,182.879400,97.734,29015,,True,
+19-40,L,drums,rod_cut_dp,3,182.533400,97.734,29015,,True,
+19-40,L,tour,nearest_neighbor,1,12.950700,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-40,L,tour,nearest_neighbor,2,13.202600,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-40,L,tour,nearest_neighbor,3,13.500200,60.961,17344,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-40,L,sensor_cover,max_degree_greedy,1,4.169300,74.484,76,,False,exact for <=15 nodes; greedy otherwise
+19-40,L,sensor_cover,max_degree_greedy,2,4.446100,74.484,76,,False,exact for <=15 nodes; greedy otherwise
+19-40,L,sensor_cover,max_degree_greedy,3,4.130000,74.484,76,,False,exact for <=15 nodes; greedy otherwise
+19-40,L,rations,subset_sum_dp,1,88.072400,783.562,2334,,True,
+19-40,L,rations,subset_sum_dp,2,71.624300,783.562,2334,,True,
+19-40,L,rations,subset_sum_dp,3,98.389800,783.562,2334,,True,
+19-40,L,rations,descending_value_greedy,1,0.045900,1.016,2334,2334,False,
+19-40,L,rations,descending_value_greedy,2,0.030900,1.016,2334,2334,False,
+19-40,L,rations,descending_value_greedy,3,0.028500,1.016,2334,2334,False,
+19-46,X,cargo,knapsack_dp,1,1681.306300,232.426,84100,,True,
+19-46,X,cargo,knapsack_dp,2,1826.686600,232.426,84100,,True,
+19-46,X,cargo,knapsack_dp,3,1918.732800,232.426,84100,,True,
+19-46,X,cargo,value_per_weight_greedy,1,3.267200,116.938,84100,84100,False,
+19-46,X,cargo,value_per_weight_greedy,2,2.408100,116.984,84100,84100,False,
+19-46,X,cargo,value_per_weight_greedy,3,2.157100,116.938,84100,84100,False,
+19-46,X,routing,dijkstra,1,136.463700,13073.070,,,True,minimum travel time
+19-46,X,routing,dijkstra,2,153.623600,13089.719,,,True,minimum travel time
+19-46,X,routing,dijkstra,3,157.603400,13072.375,,,True,minimum travel time
+19-46,X,routing,bfs_fewest_roads,1,135.293800,13072.969,,,False,minimum road count
+19-46,X,routing,bfs_fewest_roads,2,134.553300,13090.406,,,False,minimum road count
+19-46,X,routing,bfs_fewest_roads,3,138.789000,13073.031,,,False,minimum road count
+19-46,X,windows,weighted_interval_dp,1,10.459000,124.922,4155,,True,
+19-46,X,windows,weighted_interval_dp,2,10.137900,124.922,4155,,True,
+19-46,X,windows,weighted_interval_dp,3,14.105600,124.922,4155,,True,
+19-46,X,windows,earliest_finish_greedy,1,0.974200,46.484,65,4155,False,"maximizes count, not value"
+19-46,X,windows,earliest_finish_greedy,2,1.014100,46.484,65,4155,False,"maximizes count, not value"
+19-46,X,windows,earliest_finish_greedy,3,0.725200,46.484,65,4155,False,"maximizes count, not value"
+19-46,X,radio,kmp,1,6.754800,0.664,53,,True,
+19-46,X,radio,kmp,2,7.792700,0.664,53,,True,
+19-46,X,radio,kmp,3,6.910300,0.664,53,,True,
+19-46,X,radio,edit_distance_dp,1,13.195600,3.945,1,,True,
+19-46,X,radio,edit_distance_dp,2,12.369400,3.945,1,,True,
+19-46,X,radio,edit_distance_dp,3,10.114500,3.945,1,,True,
+19-46,X,cable,kruskal,1,3.069000,77.734,63552,,True,
+19-46,X,cable,kruskal,2,2.391700,77.734,63552,,True,
+19-46,X,cable,kruskal,3,2.269300,77.734,63552,,True,
+19-46,X,cable,prim,1,6.542900,451.164,63552,63552,True,
+19-46,X,cable,prim,2,7.548300,451.164,63552,63552,True,
+19-46,X,cable,prim,3,8.003700,451.164,63552,63552,True,
+19-46,X,pipeline,matrix_chain_dp,1,4724.704300,1980.568,1276212,,True,
+19-46,X,pipeline,matrix_chain_dp,2,4509.973000,1980.475,1276212,,True,
+19-46,X,pipeline,matrix_chain_dp,3,4482.043900,1980.475,1276212,,True,
+19-46,X,drums,rod_cut_dp,1,198.679200,98.016,40828,,True,
+19-46,X,drums,rod_cut_dp,2,192.124500,98.016,40828,,True,
+19-46,X,drums,rod_cut_dp,3,187.759900,98.016,40828,,True,
+19-46,X,tour,nearest_neighbor,1,25.231700,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-46,X,tour,nearest_neighbor,2,24.395000,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-46,X,tour,nearest_neighbor,3,23.058200,103.602,21748,,False,Held-Karp for <=10 sites; nearest-neighbor otherwise
+19-46,X,sensor_cover,max_degree_greedy,1,2.729800,20.523,55,,False,exact for <=15 nodes; greedy otherwise
+19-46,X,sensor_cover,max_degree_greedy,2,2.715400,20.523,55,,False,exact for <=15 nodes; greedy otherwise
+19-46,X,sensor_cover,max_degree_greedy,3,2.746100,20.523,55,,False,exact for <=15 nodes; greedy otherwise
+19-46,X,rations,subset_sum_dp,1,84.595800,637.742,2058,,True,
+19-46,X,rations,subset_sum_dp,2,73.843600,638.297,2058,,True,
+19-46,X,rations,subset_sum_dp,3,77.796100,638.297,2058,,True,
+19-46,X,rations,descending_value_greedy,1,0.068600,1.000,2057,2058,False,
+19-46,X,rations,descending_value_greedy,2,0.048300,1.000,2057,2058,False,
+19-46,X,rations,descending_value_greedy,3,0.039600,1.000,2057,2058,False,
