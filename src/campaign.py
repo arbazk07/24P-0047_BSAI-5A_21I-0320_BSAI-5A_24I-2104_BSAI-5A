@@ -27,7 +27,11 @@ from src.decisions.pipeline import matrix_chain_order, rod_cut
 from src.decisions.radio import kmp_occurrences, levenshtein_distance
 from src.decisions.routing import dijkstra, fewest_roads
 from src.decisions.scheduling import earliest_finish_greedy, weighted_interval_schedule
-from src.decisions.serials import closest_serial_pair
+from src.decisions.serials import (
+    closest_serial_pair,
+    grade_school_multiply,
+    karatsuba_multiply,
+)
 from src.validation import require_valid_dataset
 
 
@@ -209,6 +213,19 @@ def run_case(case):
         lambda: greedy_rations(case["rations"], metadata["rations_target"]),
     )
     serials = _timed(timings, "serial_closest_pair", lambda: closest_serial_pair(case["crates"]))
+    if serials["serials"]:
+        left, right = serials["serials"]
+        grade_school = _timed(timings, "serial_grade_school", lambda: grade_school_multiply(left, right))
+        karatsuba = _timed(timings, "serial_karatsuba", lambda: karatsuba_multiply(left, right, cutoff_digits=2))
+        serials["multiplication"] = {
+            "left": left,
+            "right": right,
+            "grade_school": grade_school,
+            "karatsuba": karatsuba,
+            "matches": grade_school == karatsuba,
+        }
+        if grade_school != karatsuba:
+            warnings.append("grade-school and Karatsuba serial multiplication disagree")
 
     if not tour["optimal"]:
         warnings.append("tour is a nearest-neighbor heuristic; its length is not certified optimal")

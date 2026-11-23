@@ -39,6 +39,7 @@ def test_tier_s_engine_results_match_exported_claims(cases):
     assert result["sensor_cover"]["size"] == claims["cover_min"]
     assert result["safety"]["satisfiable"]
     assert result["rations"]["primary"]["feasible"]
+    assert result["serials"]["multiplication"]["matches"]
 
 
 def test_landslide_closures_surface_unreachable_target(cases):
