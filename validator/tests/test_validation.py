@@ -15,3 +15,4 @@ def test_corrupted_fixtures_are_rejected_by_multiple_groups():
     for path in (ROOT / "validator/tests/invalid_cases").glob("*.xlsx"):
         failed = [name for name, messages in validate_workbook(path).items() if messages]
         assert len(failed) >= 5
+

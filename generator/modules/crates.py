@@ -105,3 +105,4 @@ def calculate_capacity(crates, rng):
         raise ValueError("Unable to calculate a valid cargo capacity")
 
     return rng.randint(lower_bound, upper_bound)
+

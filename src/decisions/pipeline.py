@@ -125,3 +125,4 @@ def rod_cut_naive_revenue(price_rows, length):
         return max(prices[cut] + solve(current - cut) for cut in range(1, current + 1))
 
     return solve(length)
+

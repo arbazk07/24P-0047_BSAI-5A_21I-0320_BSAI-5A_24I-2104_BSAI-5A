@@ -23,3 +23,4 @@
 | Umar Jamil (24I-2104), BSAI-5A | Repository history records the group’s completed generator and test suite; it does not attribute individual files or tasks. | Tour, cable, pipeline/drum, safety and ration algorithms with baselines and result analysis. |
 
 Iteration 1 commits are all attributed to the same GitHub account, so the project cannot support a truthful person-by-person contribution split. Confirm and replace these team-level summaries with each member’s actual work before submission. Iteration 2 responsibilities above are proposals. The exact definition of serial-number module I and the accepted approach for large L/X tours require instructor clarification.
+

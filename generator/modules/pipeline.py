@@ -20,3 +20,4 @@ def validate_pipeline_dimensions(dimensions):
         return False
 
     return all(2 <= x["dim"] <= 100 for x in dimensions)
+

@@ -37,3 +37,4 @@ Use exact outputs for Tier S when response time permits and an optimum is import
 ## Reproducibility
 
 Install `requirements.txt`, then run the validator, campaign, experiments, tests, and `package_phase2.py` in the README order. All generated outputs come from the repository’s fixed Phase 1 workbook and deterministic case ordering.
+

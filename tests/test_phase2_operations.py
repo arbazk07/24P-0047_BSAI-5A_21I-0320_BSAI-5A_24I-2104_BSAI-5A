@@ -82,3 +82,4 @@ def test_subset_sum_beats_greedy_counterexample():
 def test_ration_dp_rejects_invalid_rows():
     with pytest.raises(ValueError):
         subset_sum_rations([{"item": 0, "value": 0}], 0)
+

@@ -17,3 +17,4 @@ def require_valid_dataset(path):
     if failures:
         raise ValueError("Dataset validation failed:\n" + "\n".join(failures))
     return True
+

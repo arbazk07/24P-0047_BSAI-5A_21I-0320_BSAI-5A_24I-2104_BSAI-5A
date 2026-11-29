@@ -25,3 +25,4 @@ def linear_scan_alarms(incidents):
         selected = min(candidates, key=lambda a: (-a["priority"], a["alarm_id"]))
         result.append(selected); remaining.remove(selected)
     return result
+

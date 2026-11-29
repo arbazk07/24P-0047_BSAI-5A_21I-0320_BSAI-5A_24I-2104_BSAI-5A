@@ -50,3 +50,4 @@ def prim(node_count, roads, weight_key="cable"):
             for _,_,v in graph[stack.pop()]:
                 if v not in reached: reached.add(v); stack.append(v)
     return {"cost":total,"road_nos":chosen,"components":components,"connected":components<=1}
+

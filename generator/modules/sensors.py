@@ -65,3 +65,4 @@ def validate_sensor_cover(edges, cover_rows, node_count):
             return False
 
     return True
+

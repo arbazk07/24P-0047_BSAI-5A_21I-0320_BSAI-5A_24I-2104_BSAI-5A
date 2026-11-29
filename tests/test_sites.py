@@ -34,3 +34,4 @@ def test_tour_length_is_positive():
     order = [x["site_no"] for x in sorted(tour, key=lambda x: x["step"])]
 
     assert tour_length(sites, order) > 0
+

@@ -43,3 +43,4 @@ def test_invalid_wave_count():
 
     with pytest.raises(ValueError):
         generate_waves(sample_roads(), random.Random(19), 1, 1)
+

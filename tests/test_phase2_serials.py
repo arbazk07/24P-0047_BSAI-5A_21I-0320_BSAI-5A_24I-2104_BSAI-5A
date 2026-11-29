@@ -37,3 +37,4 @@ def test_serial_operations_reject_invalid_input():
         grade_school_multiply("7", 2)
     with pytest.raises(ValueError):
         karatsuba_multiply(1, 2, cutoff_digits=0)
+

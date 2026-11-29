@@ -27,3 +27,4 @@ def test_sensor_edges_have_no_duplicates():
 def test_edges_have_no_self_loops():
     edges, _ = generate_sensor_graph(random.Random(19), 12)
     assert all(x["u"] < x["v"] for x in edges)
+

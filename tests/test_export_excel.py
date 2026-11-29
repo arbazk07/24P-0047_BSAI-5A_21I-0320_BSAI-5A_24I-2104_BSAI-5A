@@ -18,3 +18,4 @@ def test_export_has_exact_sheet_order_headers_and_tier_s_claims():
         assert {row[0] for row in workbook["claims"].iter_rows(min_row=2, values_only=True)} == {f"19-{i:02d}" for i in range(20)}
     finally:
         output.unlink(missing_ok=True)
+

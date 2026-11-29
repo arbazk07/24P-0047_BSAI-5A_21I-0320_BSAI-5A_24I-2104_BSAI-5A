@@ -277,3 +277,4 @@ def greedy_rations(items, target):
             remaining -= row["value"]
             chosen.append(row["item"])
     return {"method": "descending_value_greedy", "feasible": remaining == 0, "item_ids": chosen, "total": target - remaining}
+

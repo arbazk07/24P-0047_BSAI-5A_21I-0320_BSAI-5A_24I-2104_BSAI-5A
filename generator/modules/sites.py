@@ -71,3 +71,4 @@ def validate_tour(sites, tour):
         and len(order) == len(set(order))
         and set(order) == {site["site_no"] for site in sites}
     )
+

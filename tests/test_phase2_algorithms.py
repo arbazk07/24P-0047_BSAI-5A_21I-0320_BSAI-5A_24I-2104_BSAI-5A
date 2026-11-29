@@ -75,3 +75,4 @@ def test_kruskal_matches_prim_and_exhaustive_small_graph():
 def test_cable_handles_disconnected_network_as_forest():
     result = kruskal(3, [{"road_no":0,"u":0,"v":1,"cable":2}])
     assert result["components"] == 2 and not result["connected"]
+

@@ -66,3 +66,4 @@ def test_fault_injection_rejects_bad_crate_weight(cases):
 def test_invalid_workbook_is_rejected_before_campaign_execution():
     with pytest.raises(ValueError):
         require_valid_dataset("validator/tests/invalid_cases/invalid_a.xlsx")
+

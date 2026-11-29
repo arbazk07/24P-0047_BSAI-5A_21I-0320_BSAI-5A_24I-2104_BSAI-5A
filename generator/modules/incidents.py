@@ -47,3 +47,4 @@ def validate_incidents(incidents, tier="S"):
             return False
 
     return True
+

@@ -47,3 +47,4 @@ def validate_rations(rows, target):
     )
 
     return target > 0 and planted_total == target
+

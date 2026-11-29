@@ -13,3 +13,4 @@ Predictions were recorded before the benchmark command was run. The run used fix
 | Exact subset-sum will find the planted ration target. | The solver found a feasible exact selection for the validated campaign. | Supported |
 
 Detailed raw measurements are in `results/results.csv`; aggregate observations are in `results/comparison.md`.
+

@@ -33,3 +33,4 @@ def test_ticks_are_nondecreasing():
 
     assert ticks == sorted(ticks)
     assert ticks[0] == 0
+

@@ -37,3 +37,4 @@ def earliest_finish_greedy(windows):
         if row["start"] >= finish:
             chosen.append(row["window_id"]); finish = row["finish"]
     return chosen
+

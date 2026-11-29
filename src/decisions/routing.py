@@ -73,3 +73,4 @@ def fewest_roads(node_count, roads, source=0, closed_roads=()):
             nodes.append(parent); edges.append(road_no); current = parent
         results[target] = {"roads": hops, "path": list(reversed(nodes)), "road_nos": list(reversed(edges))}
     return results
+

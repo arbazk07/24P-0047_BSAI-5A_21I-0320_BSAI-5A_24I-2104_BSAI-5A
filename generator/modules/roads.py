@@ -87,3 +87,4 @@ def is_connected(locations, roads):
                 stack.append(neighbor)
 
     return len(visited) == len(locations)
+

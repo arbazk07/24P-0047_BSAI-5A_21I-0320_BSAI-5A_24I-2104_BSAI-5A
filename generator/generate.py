@@ -20,3 +20,4 @@ def generate(output_path=None):
 
 if __name__ == "__main__":
     print(f"Generated {generate()}")
+

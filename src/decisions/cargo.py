@@ -38,3 +38,4 @@ def greedy_value_per_weight(crates, capacity):
             chosen.append(crate["crate_id"])
     lookup = {x["crate_id"]: x for x in crates}
     return {"value": sum(lookup[i]["value"] for i in chosen), "weight": sum(lookup[i]["weight"] for i in chosen), "crate_ids": chosen}
+

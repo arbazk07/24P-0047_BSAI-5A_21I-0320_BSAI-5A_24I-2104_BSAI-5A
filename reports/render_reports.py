@@ -88,3 +88,4 @@ def make_pdf(source, destination):
 if __name__ == "__main__":
     make_pdf(ROOT / "approach.md", ROOT / "approach.pdf")
     make_pdf(ROOT / "proposal.md", ROOT / "proposal.pdf")
+

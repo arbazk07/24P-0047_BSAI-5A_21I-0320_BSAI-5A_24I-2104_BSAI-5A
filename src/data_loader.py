@@ -36,3 +36,4 @@ def load_cases(path):
     for row in tables["claims"]:
         cases[row["case_id"]]["claims"] = {k: v for k, v in row.items() if k != "case_id"}
     return [cases[cid] for cid in sorted(cases)]
+

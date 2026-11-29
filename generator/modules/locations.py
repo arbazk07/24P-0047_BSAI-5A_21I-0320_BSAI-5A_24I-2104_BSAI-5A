@@ -50,3 +50,4 @@ def generate_locations(rng, count=8):
         })
 
     return locations
+

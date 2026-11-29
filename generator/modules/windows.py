@@ -72,3 +72,4 @@ def validate_windows(windows):
             return False
 
     return True
+

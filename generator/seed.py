@@ -46,3 +46,4 @@ def make_rng(group_seed, case_no, module_name):
     numeric_seed = int(digest, 16)
 
     return random.Random(numeric_seed)
+

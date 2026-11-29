@@ -32,3 +32,4 @@ def test_drum_prices_are_not_proportional():
     prices = generate_drum_prices(random.Random(19), 20)
     ratios = {x["price"] / x["length"] for x in prices}
     assert len(ratios) > 1
+

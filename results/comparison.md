@@ -10,3 +10,4 @@ Fixed representative cases: 19-00 (S), 19-20 (M), 19-40 (L), and 19-46 (X). Each
 | X | 11.414200 |
 
 Exact dynamic programs are used where their state space is practical. Tour and cover rows explicitly label heuristic results on larger cases; their objectives are feasible outcomes, not optimality certificates.
+

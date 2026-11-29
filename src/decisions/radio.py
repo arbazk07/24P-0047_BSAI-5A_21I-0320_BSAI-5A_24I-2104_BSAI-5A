@@ -34,3 +34,4 @@ def levenshtein_distance(left, right):
             current.append(min(current[-1] + 1, previous[j] + 1, previous[j - 1] + (a != b)))
         previous = current
     return previous[-1]
+

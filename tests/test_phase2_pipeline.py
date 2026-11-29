@@ -44,3 +44,4 @@ def test_rod_cut_rejects_incomplete_or_invalid_price_table():
         rod_cut([{"length": 1, "price": 2}, {"length": 1, "price": 3}])
     with pytest.raises(ValueError):
         rod_cut([{"length": 1, "price": 0}])
+
